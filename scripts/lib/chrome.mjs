@@ -389,7 +389,7 @@ export const ORGANIZATION = {
   sameAs: [
     'https://www.facebook.com/adlerrochefort',
     'https://www.instagram.com/adlerrochefort/',
-    'https://www.linkedin.com/company/adler-rochefort',
+    'https://www.linkedin.com/company/adler-rochefort', 'https://x.com/adlerrochefort',
   ],
 };
 

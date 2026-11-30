@@ -34,7 +34,7 @@ NODE = {
                 "addressLocality": "Lisboa", "postalCode": "1990-019", "addressCountry": "PT"},
     "identifier": {"@type": "PropertyValue", "name": "ASF registration", "value": "425591790/3"},
     "sameAs": ["https://www.facebook.com/adlerrochefort", "https://www.instagram.com/adlerrochefort/",
-               "https://www.linkedin.com/company/adler-rochefort"],
+               "https://www.linkedin.com/company/adler-rochefort", "https://x.com/adlerrochefort"],
 }
 BLOCK = '<script type="application/ld+json">\n' + json.dumps(NODE, ensure_ascii=False, indent=2) + "\n</script>\n"
 ORG_TYPES = {"InsuranceAgency", "Organization", "FinancialService", "LocalBusiness", "InsuranceBroker"}

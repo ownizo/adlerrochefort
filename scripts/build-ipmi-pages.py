@@ -96,7 +96,7 @@ def enhance_hub(lang, dest_pages):
     if not any(n.get("@type") == "Person" for n in graph):
         graph.append(B.person_ld())
     same_as = ["https://www.facebook.com/adlerrochefort", "https://www.instagram.com/adlerrochefort/",
-               "https://www.linkedin.com/company/adler-rochefort", "https://www.trustpilot.com/review/adlerrochefort.com",
+               "https://www.linkedin.com/company/adler-rochefort", "https://x.com/adlerrochefort", "https://www.trustpilot.com/review/adlerrochefort.com",
                "https://www.ncaportugal.pt/post/adler-rochefort"]
     for n in graph:
         if n.get("@type") == "InsuranceAgency":

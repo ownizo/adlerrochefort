@@ -250,7 +250,7 @@ function schema(p) {
       { '@type': 'Organization', name: 'NCA Portugal' },
       { '@type': 'Organization', name: 'British-Portuguese Chamber of Commerce' },
     ],
-    sameAs: ['https://www.facebook.com/adlerrochefort', 'https://www.instagram.com/adlerrochefort/', 'https://www.linkedin.com/company/adler-rochefort'],
+    sameAs: ['https://www.facebook.com/adlerrochefort', 'https://www.instagram.com/adlerrochefort/', 'https://www.linkedin.com/company/adler-rochefort', 'https://x.com/adlerrochefort'],
   };
   const graph = [
     org,
