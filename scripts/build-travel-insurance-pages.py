@@ -4,8 +4,8 @@ one per site language (November 2026).
 
 Each page is cloned from that language's short-term-stays page (same nav,
 footer, styles and scripts); head metadata, hreflang, JSON-LD, breadcrumb and
-<main> are replaced. Copy: scripts/travel_content*.py. The quote tool is
-public/js/ar-travel-quote.js, served by netlify/functions/travel-quote.mjs.
+<main> are replaced. Copy: scripts/travel_content*.py. The comparison is the
+HelloSafe widget, loaded by public/js/ar-travel-quote.js (no server-side API).
 
 Also links each page from that language's short-stay page and IPMI hub, and
 adds the pages to sitemap-pages.xml and llms.txt. Idempotent.
@@ -244,7 +244,6 @@ def build(lang):
   {author}
   <section class="tq-box" id="tq" aria-labelledby="tq-h">
     <h2 id="tq-h">{esc(t['tool_h'])}</h2>
-    <p>{esc(t['tool_p'])}</p>
     <div id="ar-tq" data-lang="{lang}" data-locale="{LOCALE[lang]}" data-residence="{RESIDENCE[lang]}"></div>
     <noscript><p><a href="#ipmi-pedido">{esc(t['btn_advice'])}</a></p></noscript>
   </section>
@@ -301,8 +300,7 @@ def build(lang):
     out = re.sub(r'<script id="ar-ipmi-intl-js">.*?</script>\n?', "", out, count=1, flags=re.S)
     out = re.sub(r'<style id="ar-travel-css">.*?</style>\n?', "", out, flags=re.S)
     out = out.replace("</head>", CSS, 1)
-    js = (f'<script type="application/json" id="ar-tq-i18n">{ui_json(lang, t)}</script>\n'
-          '<script defer src="/js/ar-travel-quote.js?v=20261121"></script>\n</body>')
+    js = '<script defer src="/js/ar-travel-quote.js?v=20261130"></script>\n</body>'
     out = out.replace("</body>", js, 1)
     write(page + "index.html", out)
 

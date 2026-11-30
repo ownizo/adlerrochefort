@@ -185,7 +185,6 @@ def build(lang, key):
     rel = "".join(f'<li><a href="{h}">{esc(x)}</a></li>' for h, x in d.get("related", []))
     tool = f"""  <section class="tq-box" id="tq" aria-labelledby="tq-h">
     <h2 id="tq-h">{esc(u['tool_h'])}</h2>
-    <p>{esc(u['tool_p'])}</p>
     <div id="ar-tq" data-lang="{lang}" data-locale="{LOCALE[lang]}" data-residence="{residence}"{attrs}></div>
     <noscript><p><a href="#ipmi-pedido">{esc(t['btn_advice'])}</a></p></noscript>
   </section>"""
