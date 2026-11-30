@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { belowHomeThreshold } from "./submission-created.mjs";
+import { belowHomeThreshold } from "../submission-created.mjs";
 
 test("home leads below the €700,000 rebuild threshold are flagged", () => {
   assert.equal(belowHomeThreshold({ "rebuild-value": "Under €700,000 (below our threshold)" }), true);
