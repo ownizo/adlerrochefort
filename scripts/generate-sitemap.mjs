@@ -86,8 +86,10 @@ try {
 const uncommitted = new Set();
 if (gitDates.size) {
   try {
-    for (const line of git(['diff', 'HEAD', '--name-only', '--ignore-all-space', '--', 'public']).split('\n')) {
-      const file = line.trim();
+    // --numstat, not --name-only: --name-only still lists a file whose only
+    // change is whitespace, which would stamp a reindented page with today.
+    for (const line of git(['diff', 'HEAD', '--numstat', '--ignore-all-space', '--', 'public']).split('\n')) {
+      const file = line.split('\t')[2]?.trim();
       if (file) uncommitted.add(file);
     }
     for (const line of git(['ls-files', '--others', '--exclude-standard', '--', 'public']).split('\n')) {

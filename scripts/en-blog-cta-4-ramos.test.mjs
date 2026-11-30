@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { isRetired } from './lib/retired.mjs';
 
 // EN blog articles routed to the 4 already-solid EN quote wizards.
 const RAMO_MAP = {
@@ -34,7 +35,10 @@ const SLA_48_72 = new Set(['professional-liability-insurance-portugal']);
 test('EN blog CTAs link straight to their EN pillar wizard, with the short article form', () => {
   const failures = [];
   for (const [page, slugs] of Object.entries(RAMO_MAP)) {
+    // A retired pillar takes its articles' routing with it; retired articles are gone.
+    if (isRetired(`/en/${page}/`)) continue;
     for (const slug of slugs) {
+      if (isRetired(`/en/blog/${slug}/`)) continue;
       const path = `public/en/blog/${slug}/index.html`;
       const html = readFileSync(path, 'utf8');
       // Oct 2026: the short article form (scripts/apply-short-blog-forms.mjs) is back by
@@ -45,7 +49,10 @@ test('EN blog CTAs link straight to their EN pillar wizard, with the short artic
       if (!linkRe.test(html)) failures.push(`${path}: missing ?source=blog:<slug> link to /en/${page}/`);
       if (html.includes('Get 3 quotes within 24 hours')) failures.push(`${path}: still has the generic "Get 3 quotes within 24 hours" title`);
       if (SLA_48_72.has(page)) {
-        if (!html.includes('Reply within 48 to 72 business hours')) failures.push(`${path}: expected the 48-72h SLA, matching the professional-liability pillar`);
+        // Liability proposals are risk-specific: the CTA either gives the
+        // pillar's 48-72h SLA or says response times vary. Never the 24h one.
+        if (!html.includes('Reply within 48 to 72 business hours') && !html.includes('response times may vary')) failures.push(`${path}: expected the 48-72h SLA or the "response times may vary" wording`);
+        if (html.includes('Reply within 24 business hours')) failures.push(`${path}: promises the 24h SLA, which liability proposals cannot meet`);
       } else {
         if (!html.includes('Reply within 24 business hours')) failures.push(`${path}: expected the 24h SLA, matching its pillar`);
       }
