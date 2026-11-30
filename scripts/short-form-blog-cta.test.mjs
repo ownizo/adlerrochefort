@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { live } from './lib/retired.mjs';
 
 // PT blog articles that don't map to any specific ramo pillar — routed to
 // the homepage's generic "analise-gratuita" hero form instead.
-const SHORT_FORM_ARTICLE_PATHS = [
+const SHORT_FORM_ARTICLE_PATHS = live([
   'public/blog/20-anos-turismo-seguros-hotelaria/index.html',
   'public/blog/seguro-titulo-imovel-portugal/index.html',
-];
+]);
 
 test('PT catch-all blog CTAs link straight to the homepage\'s generic "analise-gratuita" form, with the short article form and the correct 24h SLA', () => {
   const failures = [];

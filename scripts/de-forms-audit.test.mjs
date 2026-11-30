@@ -3,6 +3,10 @@ const stripQuick = (h) => h.replace(/<!-- ar-quick-contact -->[\s\S]*?<\/form>/g
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { live, isRetired } from './lib/retired.mjs';
+
+// Retired pages are deleted on every build (scripts/enforce-retired.mjs);
+// the lists below are filtered through live() so they are not checked.
 
 // The German cluster's shared "de-angebot-anfrage" catch-all form (homepage +
 // every page that has not yet had its own dedicated wizard carved out —
@@ -10,7 +14,7 @@ import { readFileSync } from 'node:fs';
 // scripts/generate-de-cluster.mjs and the comment next to "de-angebot-anfrage"
 // in netlify/functions/submission-created.mjs. Deliberately shared across
 // these pages, unlike the dedicated per-ramo wizards below — not a bug.
-const SHARED_FORM_PATHS = [
+const SHARED_FORM_PATHS = live([
   'public/de/versicherung-portugal/index.html',
   'public/de/anwartschaftsversicherung-portugal/index.html',
   'public/de/isv-befreiung-fahrzeugimport-portugal/index.html',
@@ -37,7 +41,7 @@ const SHARED_FORM_PATHS = [
   'public/de/versicherung-quinta-do-lago/index.html',
   'public/de/versicherung-vilamoura/index.html',
   'public/de/vorerkrankungen-krankenversicherung-portugal/index.html',
-];
+]);
 
 test('the shared de-angebot-anfrage form (homepage + 15 other pages) collects an optional "Firma" field, matching the PT/EN short-form pattern', () => {
   const failures = [];
@@ -64,7 +68,7 @@ test('the backend renders the "firma" field with an English label in the notific
 // (scripts/apply-quote-info.mjs). Pages carrying <!-- ar-quote-info --> no longer
 // have a wizard to audit; the checks below apply only where one remains.
 const replaced = (html) => html.includes('<!-- ar-quote-info -->');
-const DEDICATED_WIZARD_PATHS = [
+const DEDICATED_WIZARD_PATHS = live([
   'public/de/autoversicherung-portugal/index.html',
   'public/de/berufshaftpflicht-freiberufler-portugal/index.html',
   'public/de/hausversicherung-portugal/index.html',
@@ -72,7 +76,7 @@ const DEDICATED_WIZARD_PATHS = [
   'public/de/lebensversicherung-portugal/index.html',
   'public/de/private-clients-portugal/index.html',
   'public/de/berufshaftpflicht-therapeuten-wellness-portugal/index.html',
-];
+]);
 
 test('every dedicated DE wizard has an exclusive form-name and enforces the 18-year-old rule on the policyholder', () => {
   const failures = [];
@@ -123,8 +127,9 @@ test('the German cluster collects no clinical/health data on any form — health
 });
 
 test('the DE life insurance and Private Clients wizards collect the fields the spec requires', () => {
-  const lebens = readFileSync('public/de/lebensversicherung-portugal/index.html', 'utf8');
-  if (!replaced(lebens)) assert.match(lebens, /id="de-vida-capital"[^>]*name="capital"/, 'Lebensversicherung must collect the desired capital');
+  const lebensPath = 'public/de/lebensversicherung-portugal/index.html';
+  const lebens = isRetired(lebensPath) ? null : readFileSync(lebensPath, 'utf8');
+  if (lebens && !replaced(lebens)) assert.match(lebens, /id="de-vida-capital"[^>]*name="capital"/, 'Lebensversicherung must collect the desired capital');
 
   const pc = readFileSync('public/de/private-clients-portugal/index.html', 'utf8');
   if (!replaced(pc)) for (const [name, label] of [['nome', 'name'], ['nif', 'NIF'], ['telefone', 'phone'], ['morada', 'address'], ['email', 'email']]) {
@@ -187,7 +192,7 @@ test('every DE page with a hand-authored form is declared dedicatedForm, so the 
 
   // The converse: nothing may claim dedicatedForm for a form it doesn't carry.
   for (const page of PAGES) {
-    if (!page.dedicatedForm) continue;
+    if (!page.dedicatedForm || isRetired(page.url)) continue;
     const html = readFileSync(`public${page.url}index.html`, 'utf8');
     if (replaced(html)) continue;
     if (!html.includes(`<form name="${page.dedicatedForm}"`)) {

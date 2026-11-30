@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { MARKETS } from './lib/market-registry.mjs';
+import { isRetired } from './lib/retired.mjs';
+import { HANDLED_FORMS } from '../netlify/functions/submission-created.mjs';
 
 // Especificação v2, Parte 4. The five market clusters (PL/SE/DK/ZH/IL) each
 // share one lead form across four pages — the hub, the guide, the moving page
@@ -18,9 +20,14 @@ const CORE = ['name', 'email', 'phone', 'insurance_type'];
 const SHORT_ONLY = ['company'];
 const LONG_ONLY = ['localidade', 'country', 'residence_status', 'start_date', 'preferred_language'];
 
+const hubUrl = (market) => `/${market.key}/`;
+
 function sharedFormPages(market) {
   // A page with its own wizard has its own form-name and is not part of this.
-  return market.pages.filter((p) => !p.wizard);
+  // Nov 2026 (#310, one-stop-shop on every homepage): the hub carries the
+  // "<key>-free-analysis" hero form instead, checked separately below.
+  // Retired pages are deleted on every build and are not checked.
+  return market.pages.filter((p) => !p.wizard && p.url !== hubUrl(market) && !isRetired(p.url));
 }
 
 function formBlock(url) {
@@ -32,6 +39,13 @@ function formBlock(url) {
 
 for (const market of MARKETS) {
   const pages = sharedFormPages(market);
+
+  test(`${market.key}: the hub carries the "${market.key}-free-analysis" form and the backend handles it`, () => {
+    const html = readFileSync(`public${hubUrl(market)}index.html`, 'utf8');
+    const name = `${market.key}-free-analysis`;
+    assert.match(html, new RegExp(`<form\\b[^>]*name="${name}"`), `${hubUrl(market)}: no ${name} form`);
+    assert.ok(HANDLED_FORMS[name], `${name} missing from submission-created.mjs HANDLED_FORMS`);
+  });
 
   test(`${market.key}: all ${pages.length} pages sharing "${market.formName}" carry the same form shape — no per-page exception`, () => {
     const shapes = pages.map((p) => {

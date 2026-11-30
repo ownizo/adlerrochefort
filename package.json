@@ -26,5 +26,8 @@
     "@supabase/supabase-js": "^2.102.0",
     "resend": "^4.0.0",
     "satori": "^0.26.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
   }
 }

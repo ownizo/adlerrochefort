@@ -44,7 +44,9 @@ test('a whitespace-only edit does not move a page\'s lastmod', (t) => {
   try {
     const i = original.indexOf('<body');
     writeFileSync(abs, original.slice(0, i) + '  ' + original.slice(i));
-    assert.equal(git(['diff', '--name-only', '--ignore-all-space', '--', PAGE]), '',
+    // --name-only lists a file even when -w hides every change, so ask for
+    // the patch itself: it is empty only when the edit is whitespace-only.
+    assert.equal(git(['diff', '--ignore-all-space', '--', PAGE]), '',
       'the edit must be whitespace-only for this test to mean anything');
     run();
     assert.equal(lastmodForBlogIndex(), committed,

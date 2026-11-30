@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { live } from './lib/retired.mjs';
 
 // PT blog articles whose CTA routes straight to the habitação pillar wizard.
-const HABITACAO_ARTICLE_PATHS = [
+const HABITACAO_ARTICLE_PATHS = live([
   'public/blog/alojamento-local-propriedade-horizontal-condominio/index.html',
   'public/blog/multirriscos-habitacao/index.html',
   'public/blog/obrigacoes-administrador-condominio-seguro/index.html',
@@ -14,7 +15,7 @@ const HABITACAO_ARTICLE_PATHS = [
   'public/blog/seguro-habitacao-legalizacao/index.html',
   // Duvidoso resolved: "Alojamento Local é habitação" — hybrid AL/RC article.
   'public/blog/seguro-rc-multirriscos-alojamento-local/index.html',
-];
+]);
 
 test('PT habitação blog CTAs link straight to the pillar wizard, with the short article form, the positioning box mirrored from the pillar, and the correct 24h SLA', () => {
   const failures = [];
