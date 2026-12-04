@@ -48,6 +48,7 @@
     var msg = event.data;
     if (!msg || msg.type !== 'hellosafe:embed:event') return;
     var data = msg.data || {};
+    sendToCrm(msg.name, data);
     // The site uses gtag.js (GA4), which reads gtag() calls rather than plain dataLayer objects.
     if (typeof window.gtag === 'function') window.gtag('event', 'hellosafe_' + msg.name, data);
     else { window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({ event: 'hellosafe_' + msg.name }, data)); }
@@ -66,6 +67,22 @@
       window.gtag('event', 'purchase', p);
     }
   });
+
+  // Comparator funnel in the CRM (admin.adlerrochefort.com → Site visits), cookie-free and without personal
+  // data, linked to this page view by ar-analytics-tracker.js (window.arVisit; absent when opted out).
+  function sendToCrm(name, data) {
+    if (['quote_viewed', 'offer_clicked', 'sale_confirmed'].indexOf(name) === -1) return;
+    if (!window.arVisit || location.hostname.replace(/^www\./, '') !== 'adlerrochefort.com') return;
+    var body = JSON.stringify({
+      action: 'widget-event', event: name, visitId: window.arVisit.visitId, sessionId: window.arVisit.sessionId,
+      path: location.pathname, url: location.href, tripType: root.getAttribute('data-intent') || '', data: data
+    });
+    var url = 'https://admin.adlerrochefort.com/api/site-track';
+    try {
+      if (name === 'sale_confirmed' && navigator.sendBeacon) { navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'cors', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+    } catch (e) {}
+  }
 
   function pick(d, keys) {
     for (var i = 0; i < keys.length; i++) {
