@@ -300,7 +300,7 @@ def build(lang):
     out = re.sub(r'<script id="ar-ipmi-intl-js">.*?</script>\n?', "", out, count=1, flags=re.S)
     out = re.sub(r'<style id="ar-travel-css">.*?</style>\n?', "", out, flags=re.S)
     out = out.replace("</head>", CSS, 1)
-    js = '<script defer src="/js/ar-travel-quote.js?v=20261130"></script>\n</body>'
+    js = '<script defer src="/js/ar-travel-quote.js?v=20261204"></script>\n</body>'
     out = out.replace("</body>", js, 1)
     write(page + "index.html", out)
 

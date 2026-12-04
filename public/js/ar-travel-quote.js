@@ -42,13 +42,36 @@
   s.setAttribute('data-height', '780');
   root.appendChild(s);
 
-  // Widget events (quote_viewed, offer_clicked, sale_confirmed) → GA4 as hellosafe_<name>.
+  // Widget events (quote_viewed, offer_clicked, sale_confirmed) → GA4 as hellosafe_<name>; a sale also as "purchase".
   window.addEventListener('message', function (event) {
     if (event.origin !== 'https://hellosafe.com') return;
     var msg = event.data;
     if (!msg || msg.type !== 'hellosafe:embed:event') return;
+    var data = msg.data || {};
     // The site uses gtag.js (GA4), which reads gtag() calls rather than plain dataLayer objects.
-    if (typeof window.gtag === 'function') window.gtag('event', 'hellosafe_' + msg.name, msg.data || {});
-    else { window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({ event: 'hellosafe_' + msg.name }, msg.data)); }
+    if (typeof window.gtag === 'function') window.gtag('event', 'hellosafe_' + msg.name, data);
+    else { window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({ event: 'hellosafe_' + msg.name }, data)); }
+    // A confirmed sale also goes out as GA4's standard "purchase" event (key event, revenue).
+    if (msg.name === 'sale_confirmed' && typeof window.gtag === 'function') {
+      var value = Number(pick(data, ['amount', 'value', 'price', 'total', 'premium']));
+      var currency = pick(data, ['currency', 'currencyCode', 'currency_code']);
+      var orderId = pick(data, ['orderNumber', 'order_number', 'orderId', 'order_id', 'reference', 'saleId', 'sale_id', 'id']);
+      var insurer = pick(data, ['insurer', 'insurerName', 'insurer_name', 'provider']);
+      var item = { item_name: 'Travel insurance', item_category: intent || 'travel' };
+      if (insurer) item.item_brand = String(insurer);
+      var p = { items: [item] };
+      if (orderId) p.transaction_id = String(orderId);
+      if (isFinite(value)) p.value = value;
+      if (currency) p.currency = String(currency).toUpperCase();
+      window.gtag('event', 'purchase', p);
+    }
   });
+
+  function pick(d, keys) {
+    for (var i = 0; i < keys.length; i++) {
+      var v = d[keys[i]];
+      if (v !== undefined && v !== null && v !== '') return v;
+    }
+    return undefined;
+  }
 })();
