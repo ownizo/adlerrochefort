@@ -66,6 +66,10 @@
     }
   } catch (_) {}
 
+  // Shared with ar-travel-quote.js, which links the HelloSafe comparator events to this page view
+  // (CRM funnel). Not set when this browser is opted out of counting, so those events are skipped too.
+  window.arVisit = { visitId: visitId, sessionId: sessionId };
+
   function postJSON(payload, useBeacon) {
     var endpoint = "/api/metrics/track";
 
