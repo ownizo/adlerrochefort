@@ -32,6 +32,7 @@ import {
   statusView,
   sendMcpLeadToCrm,
 } from "./lib/mcp-requests.mjs";
+import { TRAVEL_TOOLS, TravelInputError, atlasConfigured } from "./lib/mcp-travel.mjs";
 
 export const config = { path: ["/mcp", "/api/mcp"] };
 
@@ -45,6 +46,7 @@ const CORS = {
 };
 
 const productByTool = new Map(PRODUCTS.map((p) => [p.tool, p]));
+const travelByName = new Map(TRAVEL_TOOLS.map((t) => [t.name, t]));
 
 const TOOLS = [
   ...PRODUCTS.map((p) => ({
@@ -54,6 +56,7 @@ const TOOLS = [
     inputSchema: productInputSchema(p),
     annotations: { title: p.label.en, readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   })),
+  ...TRAVEL_TOOLS.map(({ name, title, description, inputSchema, annotations }) => ({ name, title, description, inputSchema, annotations })),
   { ...STATUS_TOOL, annotations: { title: STATUS_TOOL.title, readOnlyHint: true, openWorldHint: false } },
   { ...ABOUT_TOOL, annotations: { title: ABOUT_TOOL.title, readOnlyHint: true, openWorldHint: false } },
 ];
@@ -171,6 +174,15 @@ async function handle(msg, ctx) {
       const args = msg.params?.arguments ?? {};
       try {
         if (productByTool.has(name)) return ok(await callQuoteTool(productByTool.get(name), args, ctx.agent));
+        if (travelByName.has(name)) {
+          try {
+            const r = await travelByName.get(name).run(args, ctx);
+            return ok({ ...text(r.text), ...(r.structured ? { structuredContent: r.structured } : {}), ...(r.isError ? { isError: true } : {}) });
+          } catch (err) {
+            if (err instanceof TravelInputError) return ok(toolError(err.message));
+            throw err;
+          }
+        }
         if (name === STATUS_TOOL.name) return ok(await callStatusTool(args));
         if (name === ABOUT_TOOL.name) return ok(text(ABOUT));
         return fail(-32602, `Unknown tool: ${name}`);
@@ -197,6 +209,7 @@ export default async (req) => {
       name: "Adler & Rochefort MCP",
       description: "Servidor MCP público para pedidos de cotação de seguros (Portugal e Espanha) e consulta do estado dos pedidos. Use POST (Streamable HTTP, JSON-RPC).",
       tools: TOOLS.map((t) => t.name),
+      travel_quotes_configured: atlasConfigured(),
     });
   }
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);

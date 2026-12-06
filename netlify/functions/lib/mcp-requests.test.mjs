@@ -65,3 +65,19 @@ test("códigos AR-XXXXXX", () => {
   assert.ok(isCodigo(c), c);
   assert.ok(!isCodigo("AR-12"));
 });
+
+test("seguro de viagem: validação da viagem e formatação das ofertas", async () => {
+  const { buildTrip, formatOffer, TRAVEL_TOOLS, TravelInputError, signV2 } = await import("./mcp-travel.mjs");
+  assert.deepEqual(TRAVEL_TOOLS.map((t) => t.name), ["comparar_seguro_viagem", "detalhes_oferta_viagem", "link_compra_seguro_viagem"]);
+  const { trip, currency } = buildTrip({ residence_country: "pt", destination_countries: ["jp", "JP"], start_date: "2027-03-03", end_date: "2027-03-17", traveller_ages: [40, 38] });
+  assert.equal(trip.countryResidence, "PT");
+  assert.deepEqual(trip.arrivalCountries, ["JP"]);
+  assert.equal(currency, "EUR");
+  assert.equal(trip.intent, "forTourism");
+  assert.throws(() => buildTrip({ residence_country: "PT", destination_countries: ["JP"], start_date: "2027-03-17", end_date: "2027-03-03", traveller_ages: [40] }), TravelInputError);
+  assert.throws(() => buildTrip({ residence_country: "PT", destination_countries: ["JP"], start_date: "2027-03-03", end_date: "2027-03-17", traveller_ages: [40], cancellation_cover: true }), TravelInputError);
+  const o = formatOffer({ id: 7, position: 1, name: "Basic", insurer: { name: "X" }, price: { amount: 50, currency: "EUR" }, guarantees: { medical: { state: "included", value: "1M", franchise: null } } });
+  assert.equal(o.offer_id, 7);
+  assert.deepEqual(o.cover.medical, { state: "included", value: "1M" });
+  assert.match(signV2("s", "1", "POST", "/p", "{}"), /^v2=[0-9a-f]{64}$/);
+});

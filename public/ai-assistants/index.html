@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adler &amp; Rochefort for AI assistants — MCP server for insurance quotes</title>
-<meta name="description" content="Public MCP server of Adler & Rochefort, ASF-registered insurance agent in Portugal and Spain: request insurance quotes and track their status from any AI assistant.">
+<meta name="description" content="Public MCP server of Adler & Rochefort, ASF-registered insurance agent in Portugal and Spain: request insurance quotes, track their status and compare live travel insurance prices from any AI assistant.">
 <link rel="canonical" href="https://adlerrochefort.com/ai-assistants/">
 <link rel="icon" href="/images/favicon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
@@ -51,6 +51,9 @@
       <tr><td><code>solicitar_cotacao_saude_domestica</code></td><td>Quote request for a domestic health plan. No health data is collected.</td><td>Portugal</td></tr>
       <tr><td><code>solicitar_cotacao_rc_profissional</code></td><td>Quote request for professional liability: therapists, yoga and Pilates instructors, doctors, lawyers, psychologists, IT and more.</td><td>Portugal, Spain</td></tr>
       <tr><td><code>solicitar_cotacao_perda_rendas</code></td><td>Quote request for landlord rent guarantee insurance.</td><td>Portugal</td></tr>
+      <tr><td><code>comparar_seguro_viagem</code></td><td>Live travel insurance quotes from several insurers (HelloSafe marketplace), for travellers resident in any country.</td><td>Any</td></tr>
+      <tr><td><code>detalhes_oferta_viagem</code></td><td>Full cover details of one travel insurance offer: guarantees, excesses, IPID and policy terms.</td><td>Any</td></tr>
+      <tr><td><code>link_compra_seguro_viagem</code></td><td>Purchase link for the chosen travel offer. The traveller enters their details and pays on HelloSafe; nothing is charged by the tool.</td><td>Any</td></tr>
       <tr><td><code>consultar_estado_pedido</code></td><td>Returns the current stage of a request and a progress bar, using the request code and the client's email.</td><td>—</td></tr>
       <tr><td><code>sobre_adler_rochefort</code></td><td>Registration, insurers we work with, languages and certifications.</td><td>—</td></tr>
     </tbody>
@@ -63,13 +66,15 @@
     <li>The client can ask their assistant for the status at any time. Stages: request received, waiting for information from the client, under analysis, waiting for the insurer's reply, proposal sent, waiting for documents to issue the policy, policy issued.</li>
     <li>If we need more information, the client receives one email listing exactly what is missing.</li>
   </ol>
-  <p class="note">The server never quotes prices, never collects health data, bank details or copies of documents, and never sells insurance on the spot. Documents are requested later, directly by Adler &amp; Rochefort.</p>
+  <p>Travel insurance works differently: <code>comparar_seguro_viagem</code> returns live prices and the traveller buys directly from HELLO SAFE SAS (HelloSafe), insurance broker, ORIAS 21008038, which handles payment, personal data and after-sales service. Adler &amp; Rochefort is paid a commission by HelloSafe; the traveller pays the same price.</p>
+  <p class="note">For every other product the server never quotes prices, never collects health data, bank details or copies of documents, and never sells insurance on the spot. Documents are requested later, directly by Adler &amp; Rochefort.</p>
 
   <h2>Example prompts</h2>
   <ul>
     <li>"I need insurance for my villa in Lagos, Portugal — it's our main home, built in 2015, about 400 m²."</li>
     <li>"Get me a quote to insure a 2023 Porsche 911 GT3 worth €250,000 in Marbella."</li>
     <li>"We're moving from the US to Lisbon next spring — I'd like international health insurance for two adults."</li>
+    <li>"Compare travel insurance for two adults living in Portugal going to Japan from 3 to 17 March."</li>
     <li>"What's the status of my insurance request AR-7K3P9Q? My email is …"</li>
   </ul>
 

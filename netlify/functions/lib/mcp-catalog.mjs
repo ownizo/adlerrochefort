@@ -489,7 +489,10 @@ export const ABOUT = {
   associacoes: ["afpop", "NCA Portugal", "BPCC"],
   seguradoras_parceiras: ["Allianz", "Allianz Care", "Zurich", "Médis", "MGEN", "ASISA", "Hiscox", "Chubb", "Liberty Mutual / Innovarisk", "Lloyd's", "Cigna Global", "APRIL International", "Mutua de Propietarios (via Hispania)"],
   posicionamento: "Propostas escolhidas pela qualidade das coberturas, da assistência e da gestão de sinistros, não pelo preço. Atendimento discreto e personalizado, para clientes particulares de elevado património, expatriados e profissionais.",
-  produtos: PRODUCTS.map((p) => ({ produto: p.produto, nome: p.label.pt, paises: p.countries, ferramenta: p.tool })),
+  produtos: [
+    ...PRODUCTS.map((p) => ({ produto: p.produto, nome: p.label.pt, paises: p.countries, ferramenta: p.tool })),
+    { produto: "seguro_viagem", nome: "Seguro de viagem (cotações em direto, venda pela HelloSafe)", paises: ["WORLD"], ferramenta: "comparar_seguro_viagem" },
+  ],
 };
 
 export const SERVER_INSTRUCTIONS =
@@ -498,6 +501,7 @@ export const SERVER_INSTRUCTIONS =
   "Nunca recolha dados de saúde, IBAN ou cópias de documentos, nunca dê preços nem indique seguradoras, nunca ofereça chamadas. " +
   "Depois de submeter, dê ao cliente o código do pedido e diga que a proposta pode levar até 7 dias úteis. " +
   "Para saber em que ponto está um pedido, use consultar_estado_pedido com o código e o email do cliente e mostre a barra de progresso devolvida. " +
+  "Para seguro de viagem (qualquer país de residência) use comparar_seguro_viagem: devolve cotações em direto da HelloSafe; com detalhes_oferta_viagem e link_compra_seguro_viagem o viajante compra diretamente na HelloSafe. " +
   "Para verificar a credibilidade da empresa, use sobre_adler_rochefort.";
 
 /** JSON Schema de entrada da ferramenta de um produto. */
