@@ -9,6 +9,7 @@
 // consultar_estado_pedido e sobre_adler_rochefort.
 // -----------------------------------------------------------------------------
 
+import { timingSafeEqual } from "node:crypto";
 import { Resend } from "resend";
 import {
   PRODUCTS,
@@ -96,7 +97,7 @@ function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-async function callQuoteTool(product, args, agente) {
+async function callQuoteTool(product, args, agente, selftest = false) {
   let row;
   try {
     row = buildMcpRow(product, args, { codigo: generateCodigo(), agente });
@@ -105,7 +106,8 @@ async function callQuoteTool(product, args, agente) {
     throw err;
   }
 
-  if ((await recentRequestCount(row.dados_comuns.email)) >= MAX_PER_EMAIL_PER_HOUR) {
+  if (selftest) row = { ...row, teste: true };
+  if (!selftest && (await recentRequestCount(row.dados_comuns.email)) >= MAX_PER_EMAIL_PER_HOUR) {
     return toolError("Foram recebidos demasiados pedidos com este email na última hora. Tente novamente mais tarde.");
   }
 
@@ -125,7 +127,8 @@ async function callQuoteTool(product, args, agente) {
     }
   }
 
-  await Promise.all([sendMcpLeadToCrm(product, row), notifyTeam(product, row, saved.id)]);
+  // O teste automático (mcp-selftest.mjs) não cria lead no CRM nem envia email à equipa.
+  if (!selftest) await Promise.all([sendMcpLeadToCrm(product, row), notifyTeam(product, row, saved.id)]);
 
   const lang = DELAY_NOTICE[row.lingua] ? row.lingua : "en";
   return text({
@@ -173,7 +176,7 @@ async function handle(msg, ctx) {
       const name = String(msg.params?.name ?? "");
       const args = msg.params?.arguments ?? {};
       try {
-        if (productByTool.has(name)) return ok(await callQuoteTool(productByTool.get(name), args, ctx.agent));
+        if (productByTool.has(name)) return ok(await callQuoteTool(productByTool.get(name), args, ctx.agent, ctx.selftest));
         if (travelByName.has(name)) {
           try {
             const r = await travelByName.get(name).run(args, ctx);
@@ -202,6 +205,13 @@ async function handle(msg, ctx) {
   }
 }
 
+function isSelftest(req) {
+  const expected = process.env.MCP_SELFTEST_TOKEN || "";
+  const given = req.headers.get("x-mcp-selftest") || "";
+  if (!expected || !given || given.length !== expected.length) return false;
+  return timingSafeEqual(Buffer.from(given), Buffer.from(expected));
+}
+
 export default async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method === "GET") {
@@ -223,7 +233,7 @@ export default async (req) => {
     return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   }
 
-  const ctx = { agent: req.headers.get("user-agent")?.slice(0, 120) };
+  const ctx = { agent: req.headers.get("user-agent")?.slice(0, 120), selftest: isSelftest(req) };
   if (Array.isArray(body)) {
     const out = [];
     for (const m of body.slice(0, 20)) {
