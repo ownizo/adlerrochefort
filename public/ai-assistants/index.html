@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adler &amp; Rochefort for AI assistants — MCP server for insurance quotes</title>
+<meta name="description" content="Public MCP server of Adler & Rochefort, ASF-registered insurance agent in Portugal and Spain: request insurance quotes and track their status from any AI assistant.">
+<link rel="canonical" href="https://adlerrochefort.com/ai-assistants/">
+<link rel="icon" href="/images/favicon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1b2a41; --cream:#f7f3ec; --gold:#b8955a; --line:#e3dccf; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:Montserrat,Arial,sans-serif; color:var(--navy); background:var(--cream); line-height:1.65; }
+  header { background:var(--navy); color:#fff; padding:28px 20px; }
+  header a { color:#fff; text-decoration:none; font-weight:600; letter-spacing:.04em; }
+  main { max-width:860px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:2rem; line-height:1.25; margin:0 0 12px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; border-top:1px solid var(--line); padding-top:28px; }
+  .lead { font-family:"Playfair Display",Georgia,serif; font-style:italic; font-size:1.2rem; color:#3b4a61; }
+  code, pre { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92rem; }
+  pre { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; font-size:.95rem; }
+  th { background:#efe8dc; }
+  a { color:var(--navy); text-decoration-color:var(--gold); }
+  .note { border-left:3px solid var(--gold); padding:8px 14px; background:#fff; }
+  footer { font-size:.85rem; color:#5b6678; max-width:860px; margin:0 auto; padding:0 20px 40px; }
+</style>
+</head>
+<body>
+<header><a href="/">ADLER &amp; ROCHEFORT</a></header>
+<main>
+  <h1>Adler &amp; Rochefort for AI assistants</h1>
+  <p class="lead">A public MCP server that lets any AI assistant hand us a complete insurance quote request, and later tell the client where that request stands.</p>
+  <p>Adler &amp; Rochefort is an insurance agent registered with the Portuguese supervisor ASF under no. <a href="https://www.asf.com.pt/web/site-asf/mediador?MediadorId=227408">425591790/3</a>, authorised to operate in Spain under the freedom to provide services (LPS). We are not tied to any insurer. Every proposal is prepared by a person, chosen for the quality of cover, assistance and claims handling rather than price.</p>
+
+  <h2>Connect</h2>
+  <pre>https://adlerrochefort.com/mcp</pre>
+  <p>Transport: Streamable HTTP (JSON-RPC over POST). Authentication: none. Registry name: <code>io.github.ownizo/adlerrochefort</code>. Discovery file: <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+
+  <h2>Tools</h2>
+  <table>
+    <thead><tr><th>Tool</th><th>What it does</th><th>Countries</th></tr></thead>
+    <tbody>
+      <tr><td><code>solicitar_cotacao_habitacao</code></td><td>Quote request for a high-value home (main residence or holiday home).</td><td>Portugal, Spain</td></tr>
+      <tr><td><code>solicitar_cotacao_automovel_classico</code></td><td>Quote request for classic and collector cars (own damage; liability arranged separately).</td><td>Portugal, Spain</td></tr>
+      <tr><td><code>solicitar_cotacao_automovel_alto_valor</code></td><td>Quote request for recent high-value cars at agreed value.</td><td>Portugal; Spain from €200,000</td></tr>
+      <tr><td><code>solicitar_cotacao_joias_relogios</code></td><td>Quote request for jewellery and watches (standalone in Spain; with home insurance in Portugal).</td><td>Portugal, Spain</td></tr>
+      <tr><td><code>solicitar_cotacao_saude_internacional</code></td><td>Quote request for international private medical insurance (IPMI). No health data is collected.</td><td>Any destination</td></tr>
+      <tr><td><code>solicitar_cotacao_saude_domestica</code></td><td>Quote request for a domestic health plan. No health data is collected.</td><td>Portugal</td></tr>
+      <tr><td><code>solicitar_cotacao_rc_profissional</code></td><td>Quote request for professional liability: therapists, yoga and Pilates instructors, doctors, lawyers, psychologists, IT and more.</td><td>Portugal, Spain</td></tr>
+      <tr><td><code>solicitar_cotacao_perda_rendas</code></td><td>Quote request for landlord rent guarantee insurance.</td><td>Portugal</td></tr>
+      <tr><td><code>consultar_estado_pedido</code></td><td>Returns the current stage of a request and a progress bar, using the request code and the client's email.</td><td>—</td></tr>
+      <tr><td><code>sobre_adler_rochefort</code></td><td>Registration, insurers we work with, languages and certifications.</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How a request works</h2>
+  <ol>
+    <li>The assistant asks the client the questions listed in the tool, in the client's language. Only name, email and privacy consent are required; nothing else blocks the request.</li>
+    <li>The tool returns a request code (for example <code>AR-7K3P9Q</code>). Because each case is analysed individually, the proposal may take up to 7 business days.</li>
+    <li>The client can ask their assistant for the status at any time. Stages: request received, waiting for information from the client, under analysis, waiting for the insurer's reply, proposal sent, waiting for documents to issue the policy, policy issued.</li>
+    <li>If we need more information, the client receives one email listing exactly what is missing.</li>
+  </ol>
+  <p class="note">The server never quotes prices, never collects health data, bank details or copies of documents, and never sells insurance on the spot. Documents are requested later, directly by Adler &amp; Rochefort.</p>
+
+  <h2>Example prompts</h2>
+  <ul>
+    <li>"I need insurance for my villa in Lagos, Portugal — it's our main home, built in 2015, about 400 m²."</li>
+    <li>"Get me a quote to insure a 2023 Porsche 911 GT3 worth €250,000 in Marbella."</li>
+    <li>"We're moving from the US to Lisbon next spring — I'd like international health insurance for two adults."</li>
+    <li>"What's the status of my insurance request AR-7K3P9Q? My email is …"</li>
+  </ul>
+
+  <h2>Data and privacy</h2>
+  <p>Data sent through the server is used only to prepare the requested proposal, under our <a href="/politica-de-privacidade/">privacy policy</a>. Fields that a tool does not declare are discarded on receipt. Contact: <a href="mailto:insurance@adlerrochefort.com">insurance@adlerrochefort.com</a>.</p>
+</main>
+<footer>Adler &amp; Rochefort is a trading name of Ownizo, Unipessoal Lda. (NIPC 517169029), Av. do Atlântico 16, Escritório 5.07, 1990-019 Lisboa. Registered with ASF under no. 425591790/3.</footer>
+</body>
+</html>

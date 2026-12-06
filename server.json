@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ownizo/adlerrochefort",
+  "title": "Adler & Rochefort insurance quotes",
+  "description": "Insurance quote requests in Portugal and Spain from an ASF-registered agent, with status tracking.",
+  "version": "1.0.0",
+  "websiteUrl": "https://adlerrochefort.com/ai-assistants/",
+  "icons": [
+    { "src": "https://adlerrochefort.com/images/mcp-icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
+    { "src": "https://adlerrochefort.com/images/favicon-192.png", "mimeType": "image/png", "sizes": ["192x192"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://adlerrochefort.com/mcp" }
+  ],
+  "repository": {
+    "url": "https://github.com/ownizo/adlerrochefort",
+    "source": "github"
+  }
+}
