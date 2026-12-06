@@ -924,7 +924,7 @@ ${footerLangs(market, page)}
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">${iso(market, '&copy; 2026 Adler &amp; Rochefort')} · ${ft.copy}</div>
+    <div class="footer-copy">${iso(market, '&copy; 2027 Adler &amp; Rochefort')} · ${ft.copy}</div>
     <div class="footer-legal">
       <a href="/en/privacy-policy" hreflang="en">${ft.privacy}</a>
       <a href="/en/terms-and-conditions" hreflang="en">${ft.terms}</a>

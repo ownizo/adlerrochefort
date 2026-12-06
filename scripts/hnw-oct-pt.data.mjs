@@ -13,7 +13,7 @@ export const PT = [
     slug: 'allianz-care-vs-cigna-global-seguro-saude-internacional',
     tag: 'Saúde Internacional',
     title: 'Allianz Care ou Cigna Global: seguro de saúde internacional para famílias em Portugal e Espanha',
-    metaTitle: 'Allianz Care vs Cigna Global: saúde internacional (2026)',
+    metaTitle: 'Allianz Care vs Cigna Global: saúde internacional (2027)',
     description: 'Allianz Care ou Cigna Global? Como se comparam os dois seguros de saúde internacionais para famílias em Portugal e Espanha: níveis, EUA, módulos e aceitação.',
     excerpt: 'Dois dos seguros de saúde internacionais sobre os quais mais nos perguntam, lado a lado: como estão construídos, o que cobrem e a que família serve cada um.',
     keywords: 'allianz care vs cigna global, cigna global portugal, allianz care portugal, seguro de saúde internacional, seguro saúde internacional portugal, seguro saúde internacional espanha, seguro saúde com cobertura nos EUA, ipmi portugal',

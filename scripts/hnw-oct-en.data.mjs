@@ -21,7 +21,7 @@ export const EN = [
     heroLabel: 'Allianz Care &middot; Cigna Global',
     gradient: 'linear-gradient(135deg,#1F2A36 0%,#2F4A5E 55%,#7C97A8 100%)',
     title: 'Allianz Care vs Cigna Global: international health insurance for families in Portugal and Spain',
-    metaTitle: 'Allianz Care vs Cigna Global in Portugal &amp; Spain (2026)',
+    metaTitle: 'Allianz Care vs Cigna Global in Portugal &amp; Spain (2027)',
     description: 'Allianz Care or Cigna Global? How the two international health plans compare for families living in Portugal or Spain: tiers, US cover, modules, underwriting.',
     excerpt: 'Two of the international health plans families in Portugal and Spain ask us about most, set side by side: how each is built, what it covers and who each one suits.',
     keywords: 'allianz care vs cigna global, cigna global portugal, allianz care portugal, international health insurance portugal, international health insurance spain, ipmi portugal, expat health insurance with us cover, cigna global spain, allianz care spain',
