@@ -58,8 +58,8 @@ const TOOLS = [
     annotations: { title: p.label.en, readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   })),
   ...TRAVEL_TOOLS.map(({ name, title, description, inputSchema, annotations }) => ({ name, title, description, inputSchema, annotations })),
-  { ...STATUS_TOOL, annotations: { title: STATUS_TOOL.title, readOnlyHint: true, openWorldHint: false } },
-  { ...ABOUT_TOOL, annotations: { title: ABOUT_TOOL.title, readOnlyHint: true, openWorldHint: false } },
+  { ...STATUS_TOOL, annotations: { title: STATUS_TOOL.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+  { ...ABOUT_TOOL, annotations: { title: ABOUT_TOOL.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
 ];
 
 function json(data, status = 200) {
