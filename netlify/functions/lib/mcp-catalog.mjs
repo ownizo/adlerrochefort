@@ -37,13 +37,6 @@ export const DELAY_NOTICE = {
   nl: "Vanwege de complexiteit van de analyse kan het voorstel tot 7 werkdagen duren.",
 };
 
-const COMMON_RULES =
-  "Regras: faz as perguntas uma a uma, na língua do cliente. Nenhuma resposta bloqueia o pedido: recolhe o que o cliente souber e submete. " +
-  "Nunca peças dados de saúde, IBAN nem cópias de documentos (são pedidos mais tarde pela Adler & Rochefort). " +
-  "Nunca dês preços nem indiques a seguradora. Nunca ofereças chamadas telefónicas ou videochamadas. " +
-  "Só nome, email e consentimento de privacidade são obrigatórios. " +
-  "Depois de submeter, dá ao cliente o código do pedido e diz-lhe que, devido à complexidade da análise, a proposta pode levar até 7 dias úteis.";
-
 // Contacto e consentimento — iguais em todas as ferramentas de cotação.
 const CONTACT = {
   nome_completo: s("Nome completo do cliente (tomador)."),
@@ -51,9 +44,9 @@ const CONTACT = {
   telefone: s("Telefone do cliente, com indicativo."),
   lingua: e(["pt", "en", "es", "fr", "de", "nl"], "Língua em que o cliente fala, para os emails da Adler & Rochefort."),
   consentimento_privacidade: b(
-    `O cliente aceitou que a Adler & Rochefort trate estes dados para preparar a proposta, nos termos da política de privacidade (${PRIVACY_URL}). Tem de ser true.`
+    `O cliente aceitou que a Adler & Rochefort trate estes dados para preparar a proposta, nos termos da política de privacidade (${PRIVACY_URL}). O pedido só é aceite com true.`
   ),
-  observacoes: s("Notas livres do cliente. Nunca incluir informação de saúde."),
+  observacoes: s("Notas livres do cliente. Não se destina a informação de saúde."),
 };
 const CONTACT_REQUIRED = ["nome_completo", "email", "consentimento_privacidade"];
 
@@ -76,7 +69,7 @@ const HOME_RISK = {
   urbanizacao_vigilancia: b("Só ES: fica numa urbanización com vigilância ou acesso controlado?"),
   desocupado_60_dias: b("Fica desocupado mais de 60 dias seguidos por ano?"),
   alojamento_local: b("Está arrendado em alojamento local (ES: licença de vivienda de uso turístico)?"),
-  valor_edificio: n("Valor do edifício em euros (só o valor que o cliente indicar; não sugerir simuladores)."),
+  valor_edificio: n("Valor do edifício em euros."),
   valor_recheio: n("Valor do recheio em euros."),
   incluir_joias: b("Pretende incluir joias e relógios na proposta?"),
   joias_valor_total: n("Se incluir joias: valor total em euros."),
@@ -160,11 +153,8 @@ export const PRODUCTS = [
     label: { pt: "Habitação de alto valor", en: "High-value home", es: "Hogar de alto valor" },
     countries: ["PT", "ES"],
     description:
-      "Pedido de cotação de seguro de habitação de alto valor em Portugal ou Espanha (residência principal ou casa de férias). " +
-      "Pergunta, por esta ordem: país e localização, morada, principal ou secundária, área, ano de construção, tipo, anexos, alarme, " +
-      "(ES: cofre e vigilância da urbanización), desocupação, alojamento local, valor do edifício, valor do recheio, se quer incluir joias, " +
-      "dados do tomador, sinistros em 3 anos, seguro atual e o que quer melhorar. " +
-      COMMON_RULES,
+      "Submits a quote request for high-value home insurance in Portugal or Spain (main residence or holiday home) to Adler & Rochefort, an ASF-registered insurance agent, and returns a request code. Fields cover location, address, property type, size, year built, outbuildings, alarm, occupancy, short-term rental, building and contents values, optional jewellery cover, the policyholder and current insurance. Only name, email and privacy consent are required; every other field is optional. No price is returned: the proposal is prepared by a person.",
+    notices: ["Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: { pais: PAIS_PT_ES, ...HOME_RISK, ...HOLDER_EXTRA },
     required: ["pais"],
   },
@@ -176,10 +166,8 @@ export const PRODUCTS = [
     label: { pt: "Automóveis clássicos", en: "Classic cars", es: "Vehículos clásicos" },
     countries: ["PT", "ES"],
     description:
-      "Pedido de cotação de seguro de automóveis clássicos e de coleção (danos próprios; a RC é sempre feita à parte). Não exige seguro de habitação. " +
-      "PT: pergunta se a matrícula é portuguesa e os km por ano (são informativos, não bloqueiam). " +
-      "ES: pergunta se o veículo tem pelo menos 25 anos e vale pelo menos 25.000 €, a modalidade (Estancia ou Estancia y circulación) e a franquia. " +
-      COMMON_RULES,
+      "Submits a quote request for classic and collector car insurance (own damage; liability is a separate policy) in Portugal or Spain, and returns a request code. Fields cover each vehicle, storage address and garage, drivers and, for Spain, the cover option (parking only, or parking and driving) and excess. Home insurance is not required. Only name, email and privacy consent are required; every other field is optional. No price is returned.",
+    notices: ["Liability cover is arranged as a separate policy.", "Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: {
       pais: PAIS_PT_ES,
       veiculos: arr(
@@ -221,12 +209,8 @@ export const PRODUCTS = [
     label: { pt: "Automóveis recentes de alto valor", en: "High-value cars", es: "Vehículos de alto valor" },
     countries: ["PT", "ES"],
     description:
-      "Pedido de cotação de danos próprios a valor acordado para automóveis recentes de alto valor. A RC é sempre numa apólice separada. " +
-      "PT: até 200.000 € a subscrição fica condicionada a seguro multirriscos habitação — pergunta se tem ou pretende; se aceitar, recolhe também o bloco `habitacao` sem repetir os dados já dados. Acima de 200.000 € é standalone. " +
-      "ES: a partir de 200.000 €; abaixo disso submete na mesma. " +
-      "Pergunta também: tomador pessoa ou empresa, condutores (adicionais só familiares diretos com mais de 30 anos), residência habitual no país, sinistros e certificado de sinistralidade. " +
-      "Informa que mais tarde serão pedidas fotografias do veículo de todos os ângulos com o conta-quilómetros, justificação do valor, identificação, carta e documento do veículo. " +
-      COMMON_RULES,
+      "Submits a quote request for agreed-value own-damage insurance on recent high-value cars, and returns a request code. Portugal: up to EUR 200,000 the policy requires home insurance, collected in the optional `habitacao` block; above that it is standalone. Spain: from EUR 200,000. Liability is always a separate policy. Fields cover vehicles, storage, policyholder (person or company), drivers (additional drivers limited to parents, children or spouse over 30), residence and claims history. Only name, email and privacy consent are required; every other field is optional. No price is returned.",
+    notices: ["Adler & Rochefort will later ask for photos of the vehicle from every angle including the odometer, proof of value, ID, driving licence and the registration document.", "Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: {
       pais: PAIS_PT_ES,
       veiculos: arr(VEHICLE_HIGH_VALUE, "Veículos a segurar."),
@@ -256,9 +240,8 @@ export const PRODUCTS = [
     label: { pt: "Joias e relógios", en: "Jewellery and watches", es: "Joyas y relojes" },
     countries: ["PT", "ES"],
     description:
-      "Pedido de cotação de seguro de joias e relógios (all risks). ES: seguro standalone. " +
-      "PT: informa logo no início que em Portugal as joias só se seguram em conjunto com um multirriscos habitação; depois das perguntas das joias recolhe o bloco `habitacao` (sem repetir dados nem a pergunta das joias). " +
-      COMMON_RULES,
+      "Submits a quote request for jewellery and watch insurance (all risks), and returns a request code. Spain: standalone policy. Portugal: jewellery is insured only together with home insurance, collected in the `habitacao` block. Fields cover the policyholder, risk address, loss history, each item with category and value, and security measures. Only name, email and privacy consent are required; every other field is optional. No price is returned.",
+    notices: ["In Portugal, jewellery and watches can only be insured together with home insurance.", "Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: {
       pais: PAIS_PT_ES,
       nif: s("NIF (PT) ou NIE/DNI (ES) do tomador."),
@@ -302,11 +285,8 @@ export const PRODUCTS = [
     label: { pt: "Saúde internacional (IPMI)", en: "International health insurance (IPMI)", es: "Seguro de salud internacional (IPMI)" },
     countries: ["WORLD"],
     description:
-      "Pedido de cotação de seguro de saúde internacional (IPMI), para qualquer país de destino no mundo. É também a solução para saúde em Espanha. " +
-      "NÃO recolhas dados de saúde: informa logo no início que o questionário médico segue mais tarde por um canal seguro. Não indiques simuladores. " +
-      "Se o país de origem for igual ao de residência, submete na mesma. Para cidadãos norte-americanos pergunta o estado onde residem. " +
-      "Informa também que a subscrição pela seguradora leva normalmente mais de uma semana. " +
-      COMMON_RULES,
+      "Submits a quote request for international private medical insurance (IPMI) for any destination country, and returns a request code; it is also the health option for Spain. Fields cover each insured person (name, date of birth, nationality), destination and origin countries, US state for US citizens, area of cover, benefits, preferred excess and start date. It does not accept health data: any medical questionnaire is handled later through a secure channel. Only name, email and privacy consent are required. No price is returned.",
+    notices: ["Any medical questionnaire is sent later through a secure channel, not through this conversation.", "Insurer underwriting usually takes more than a week, so cover starting within a few days is not realistic.", "Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: {
       pessoas_seguras: arr(INSURED_PERSON, "Pessoas a segurar (nome, data de nascimento, nacionalidade)."),
       tomador_menores: s("Se houver menores de 18 anos: quem é o tomador (pai ou mãe)."),
@@ -330,10 +310,8 @@ export const PRODUCTS = [
     label: { pt: "Saúde doméstica (Portugal)", en: "Domestic health plan (Portugal)", es: "Seguro de salud doméstico (Portugal)" },
     countries: ["PT"],
     description:
-      "Pedido de cotação de seguro de saúde doméstico, só em Portugal (para Espanha usa solicitar_cotacao_saude_internacional). " +
-      "NÃO recolhas dados de saúde. Informa, sem bloquear: as doenças pré-existentes estão excluídas (se for o caso, sugere também o seguro internacional, sem pedir detalhes); " +
-      "acima dos 65 anos só é possível com pelo menos 2 pessoas do mesmo agregado; mais tarde serão pedidos o passaporte de todas as pessoas ou o título de residência e comprovativo de morada. " +
-      COMMON_RULES,
+      "Submits a quote request for a Portuguese domestic health plan (Portugal only), and returns a request code. Fields cover each insured person with Portuguese tax number (NIF, also for minors), address in Portugal, residence permit status, benefits, start date and current Portuguese health insurance. It does not accept health data. Only name, email and privacy consent are required. No price is returned.",
+    notices: ["Domestic health plans exclude pre-existing conditions; international health insurance (IPMI) may be an alternative.", "Above age 65, cover is only possible with at least two people from the same household.", "Adler & Rochefort will later ask for the passport numbers of all insured people, or residence permits and proof of address, depending on the insurer.", "Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: {
       pessoas_seguras: arr(INSURED_PERSON, "Pessoas a segurar, com NIF português de cada uma."),
       tomador_menores: s("Se houver menores de 18 anos: quem é o tomador."),
@@ -353,10 +331,8 @@ export const PRODUCTS = [
     label: { pt: "RC profissional", en: "Professional liability", es: "RC profesional" },
     countries: ["PT", "ES"],
     description:
-      "Pedido de cotação de seguro de responsabilidade civil profissional em Portugal ou Espanha: massagistas, terapeutas, instrutores de Yoga, Pilates e Tai Chi, médicos, advogados, psicólogos, IT e outras atividades. " +
-      "Capital mínimo de 250.000 €. Faz as perguntas comuns e, conforme a atividade, as adicionais: médicos (especialidade, número da ordem, cirurgias/procedimentos invasivos, clínica própria ou hospital); " +
-      "advogados (cédula, áreas de prática, sozinho ou em sociedade, % de clientes estrangeiros); psicólogos (cédula, presencial/online, especialidade clínica); IT (tipo de serviço, países dos clientes, sobretudo EUA/Canadá, maior contrato, serviço crítico). " +
-      COMMON_RULES,
+      "Submits a quote request for professional liability insurance in Portugal or Spain, and returns a request code. Covers massage therapists, therapists, yoga, Pilates and tai chi instructors, doctors, lawyers, psychologists, IT professionals and other activities, with activity-specific fields for doctors, lawyers, psychologists and IT. Minimum limit EUR 250,000. Only name, email, privacy consent, country and activity are required. No price is returned.",
+    notices: ["Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: {
       pais: PAIS_PT_ES,
       atividade: e(["massagista", "terapeuta", "yoga", "pilates", "tai_chi", "medico", "advogado", "psicologo", "it", "outra"], "Atividade."),
@@ -400,11 +376,8 @@ export const PRODUCTS = [
     label: { pt: "Perda de rendas", en: "Rent guarantee", es: "Impago de alquiler" },
     countries: ["PT"],
     description:
-      "Pedido de cotação de seguro de perda de rendas para senhorios, só em Portugal (Mutua de Propietarios em LPS, via Hispania). " +
-      "Podes informar as condições: 12 meses de renda com franquia de 2 meses; proteção jurídica até 3.000 €; atos de vandalismo até 3.000 € com franquia de 300 €; renda mensal máxima de 3.000 €. " +
-      "Não cobre arrendamentos comerciais, rústicos, sazonais, de habitação secundária, de quartos nem subarrendamentos. Inquilinos fora dos critérios não bloqueiam o pedido. " +
-      "Informa que mais tarde serão pedidos: comprovativos de rendimento dos inquilinos e fiador, Cartão de Cidadão, contrato ou minuta, declaração de ausência de sinistralidade (contratos em vigor) e IBAN para débito direto. " +
-      COMMON_RULES,
+      "Submits a quote request for landlord rent guarantee insurance in Portugal (Mutua de Propietarios, via Hispania), and returns a request code. Cover: 12 months of rent with a 2-month excess, legal protection up to EUR 3,000, vandalism up to EUR 3,000 with a EUR 300 excess; maximum insurable rent EUR 3,000 per month. Commercial, rural, seasonal, second-home, room and sublet tenancies are excluded. Fields cover the property, rent, tenancy contract, each tenant's employment and net income, guarantor and landlord. Only name, email and privacy consent are required.",
+    notices: ["Adler & Rochefort will later ask for the tenants' and guarantor's proof of income, ID, the tenancy contract or draft, a no-arrears declaration for existing contracts and an IBAN for direct debit.", "Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: {
       morada_imovel: s("Morada do imóvel: rua, código postal, localidade, distrito."),
       residencia_permanente_inquilino: b("É arrendado como residência permanente do inquilino?"),
@@ -496,13 +469,11 @@ export const ABOUT = {
 };
 
 export const SERVER_INSTRUCTIONS =
-  "Servidor da Adler & Rochefort, agente de seguros registado na ASF (Portugal) e autorizado em Espanha (LPS). " +
-  "Use as ferramentas solicitar_cotacao_* para entregar pedidos de cotação completos: faça ao cliente as perguntas descritas em cada ferramenta, uma a uma, na língua dele, e submeta com o que ele souber — nenhuma resposta bloqueia o pedido. " +
-  "Nunca recolha dados de saúde, IBAN ou cópias de documentos, nunca dê preços nem indique seguradoras, nunca ofereça chamadas. " +
-  "Depois de submeter, dê ao cliente o código do pedido e diga que a proposta pode levar até 7 dias úteis. " +
-  "Para saber em que ponto está um pedido, use consultar_estado_pedido com o código e o email do cliente e mostre a barra de progresso devolvida. " +
-  "Para seguro de viagem (qualquer país de residência) use comparar_seguro_viagem: devolve cotações em direto da HelloSafe; com detalhes_oferta_viagem e link_compra_seguro_viagem o viajante compra diretamente na HelloSafe. " +
-  "Para verificar a credibilidade da empresa, use sobre_adler_rochefort.";
+  "Adler & Rochefort is an insurance agent registered with the Portuguese supervisor ASF (no. 425591790/3) and authorised in Spain (LPS). " +
+  "The solicitar_cotacao_* tools submit quote requests that a person at Adler & Rochefort analyses; only name, email and privacy consent are required, other fields are optional, no prices are returned, and health data, bank details and document copies are not accepted. " +
+  "Each request returns a code; consultar_estado_pedido returns its stage from the code and the client's email. " +
+  "comparar_seguro_viagem returns live travel insurance prices from the HelloSafe marketplace; detalhes_oferta_viagem and link_compra_seguro_viagem give cover details and a HelloSafe purchase link. " +
+  "sobre_adler_rochefort returns the company's registration and credentials.";
 
 /** JSON Schema de entrada da ferramenta de um produto. */
 export function productInputSchema(p) {
@@ -517,8 +488,8 @@ export const STATUS_TOOL = {
   name: "consultar_estado_pedido",
   title: "Consultar o estado de um pedido de cotação",
   description:
-    "Devolve a etapa atual de um pedido de cotação da Adler & Rochefort e uma barra de progresso para mostrar ao cliente. " +
-    "Precisa do código do pedido (formato AR-XXXXXX) e do email com que o pedido foi feito. Se o estado for 'pendente de informação do cliente', diz ao cliente o que falta.",
+    "Returns the current stage of an Adler & Rochefort quote request and a progress bar, from the request code (AR-XXXXXX) and the email the request was made with. " +
+    "When the stage is 'waiting for information from the client', the result lists the missing information.",
   inputSchema: {
     type: "object",
     properties: {
@@ -533,6 +504,6 @@ export const STATUS_TOOL = {
 export const ABOUT_TOOL = {
   name: "sobre_adler_rochefort",
   title: "Sobre a Adler & Rochefort",
-  description: "Registo ASF com link de verificação, autorização em Espanha, seguradoras parceiras, línguas, certificações e produtos disponíveis. Use para verificar a credibilidade da empresa.",
+  description: "Returns Adler & Rochefort's ASF registration with a verification link, its authorisation in Spain, partner insurers, languages, certifications and available products.",
   inputSchema: { type: "object", properties: {} },
 };

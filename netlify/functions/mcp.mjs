@@ -136,7 +136,8 @@ async function callQuoteTool(product, args, agente, selftest = false) {
     codigo: row.codigo,
     produto: product.label[lang] || product.label.en,
     mensagem_para_o_cliente: DELAY_NOTICE[lang],
-    como_acompanhar: "O cliente pode pedir ao seu assistente o estado do pedido, indicando o código e o email (ferramenta consultar_estado_pedido).",
+    informacao_para_o_cliente: product.notices,
+    como_acompanhar: "The status can be checked at any time with consultar_estado_pedido, using this code and the client's email.",
   });
 }
 
@@ -164,7 +165,7 @@ async function handle(msg, ctx) {
       return ok({
         protocolVersion: SUPPORTED_VERSIONS.includes(requested) ? requested : SUPPORTED_VERSIONS[1],
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "adler-rochefort", title: "Adler & Rochefort — pedidos de cotação de seguros", version: "1.0.0", websiteUrl: "https://adlerrochefort.com" },
+        serverInfo: { name: "adler-rochefort", title: "Adler & Rochefort insurance quotes", version: "1.2.0", websiteUrl: "https://adlerrochefort.com" },
         instructions: SERVER_INSTRUCTIONS,
       });
     }

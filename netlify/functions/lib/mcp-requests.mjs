@@ -12,7 +12,7 @@
 
 import { productInputSchema, STATUS_STEPS, STATUS_LABELS, DELAY_NOTICE } from "./mcp-catalog.mjs";
 
-const PRIVACY_POLICY_VERSION = "2026-03-05"; // igual a quote-requests-sync.mjs
+const PRIVACY_POLICY_VERSION = "2026-12-06"; // igual a quote-requests-sync.mjs
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_STR = 2000;
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sem 0/O/1/I

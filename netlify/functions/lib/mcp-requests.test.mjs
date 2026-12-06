@@ -13,7 +13,8 @@ test("catálogo tem 8 produtos com ferramentas únicas e schemas válidos", () =
     const schema = productInputSchema(p);
     assert.equal(schema.type, "object");
     for (const r of schema.required) assert.ok(schema.properties[r], `${p.tool}: required ${r} sem propriedade`);
-    assert.match(p.description, /7 dias úteis/);
+    assert.ok(p.notices.some((n) => /7 business days/.test(n)), p.tool);
+    assert.ok(!/\b(nunca|never|pergunta|ask the|faz as)\b/i.test(p.description), `${p.tool}: descrição com instruções ao assistente`);
   }
 });
 

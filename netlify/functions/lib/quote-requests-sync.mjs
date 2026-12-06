@@ -45,7 +45,7 @@ import { normalizePlate } from "./plate.mjs";
 // TEM de ser atualizada em conjunto sempre que essa data mudar — de outra
 // forma uma linha gravada passa a apontar para uma versão da política que já
 // não é a que está publicada.
-const PRIVACY_POLICY_VERSION = "2026-03-05";
+const PRIVACY_POLICY_VERSION = "2026-12-06";
 
 function firstNonEmpty(values) {
   for (const v of values) {
