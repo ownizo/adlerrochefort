@@ -13,10 +13,13 @@ import { timingSafeEqual } from "node:crypto";
 import { Resend } from "resend";
 import {
   PRODUCTS,
+  PRODUCTS_NO_HEALTH,
   ABOUT,
+  ABOUT_NO_HEALTH,
   ABOUT_TOOL,
   STATUS_TOOL,
   SERVER_INSTRUCTIONS,
+  SERVER_INSTRUCTIONS_NO_HEALTH,
   DELAY_NOTICE,
   productInputSchema,
 } from "./lib/mcp-catalog.mjs";
@@ -35,7 +38,8 @@ import {
 } from "./lib/mcp-requests.mjs";
 import { TRAVEL_TOOLS, TravelInputError, atlasConfigured } from "./lib/mcp-travel.mjs";
 
-export const config = { path: ["/mcp", "/api/mcp"] };
+// /mcp/chatgpt: variante sem produtos de saúde, exigida pela revisão da app do ChatGPT.
+export const config = { path: ["/mcp", "/api/mcp", "/mcp/chatgpt", "/api/mcp/chatgpt"] };
 
 const SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MAX_BODY = 64 * 1024;
@@ -46,21 +50,39 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization, MCP-Protocol-Version, Mcp-Session-Id",
 };
 
-const productByTool = new Map(PRODUCTS.map((p) => [p.tool, p]));
 const travelByName = new Map(TRAVEL_TOOLS.map((t) => [t.name, t]));
 
-const TOOLS = [
-  ...PRODUCTS.map((p) => ({
-    name: p.tool,
-    title: `Pedido de cotação — ${p.label.pt}`,
-    description: p.description,
-    inputSchema: productInputSchema(p),
-    annotations: { title: p.label.en, readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
-  })),
-  ...TRAVEL_TOOLS.map(({ name, title, description, inputSchema, annotations }) => ({ name, title, description, inputSchema, annotations })),
-  { ...STATUS_TOOL, annotations: { title: STATUS_TOOL.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
-  { ...ABOUT_TOOL, annotations: { title: ABOUT_TOOL.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
-];
+function buildTools(products) {
+  return [
+    ...products.map((p) => ({
+      name: p.tool,
+      title: `Pedido de cotação — ${p.label.pt}`,
+      description: p.description,
+      inputSchema: productInputSchema(p),
+      annotations: { title: p.label.en, readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+    })),
+    ...TRAVEL_TOOLS.map(({ name, title, description, inputSchema, annotations }) => ({ name, title, description, inputSchema, annotations })),
+    { ...STATUS_TOOL, annotations: { title: STATUS_TOOL.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+    { ...ABOUT_TOOL, annotations: { title: ABOUT_TOOL.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+  ];
+}
+
+const VARIANTS = {
+  full: {
+    productByTool: new Map(PRODUCTS.map((p) => [p.tool, p])),
+    tools: buildTools(PRODUCTS),
+    about: ABOUT,
+    instructions: SERVER_INSTRUCTIONS,
+  },
+  noHealth: {
+    productByTool: new Map(PRODUCTS_NO_HEALTH.map((p) => [p.tool, p])),
+    tools: buildTools(PRODUCTS_NO_HEALTH),
+    about: ABOUT_NO_HEALTH,
+    instructions: SERVER_INSTRUCTIONS_NO_HEALTH,
+  },
+};
+
+const variantFor = (req) => (new URL(req.url).pathname.replace(/\/+$/, "").endsWith("/chatgpt") ? VARIANTS.noHealth : VARIANTS.full);
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -166,18 +188,18 @@ async function handle(msg, ctx) {
         protocolVersion: SUPPORTED_VERSIONS.includes(requested) ? requested : SUPPORTED_VERSIONS[1],
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "adler-rochefort", title: "Adler & Rochefort insurance quotes", version: "1.2.0", websiteUrl: "https://adlerrochefort.com" },
-        instructions: SERVER_INSTRUCTIONS,
+        instructions: ctx.v.instructions,
       });
     }
     case "ping":
       return ok({});
     case "tools/list":
-      return ok({ tools: TOOLS });
+      return ok({ tools: ctx.v.tools });
     case "tools/call": {
       const name = String(msg.params?.name ?? "");
       const args = msg.params?.arguments ?? {};
       try {
-        if (productByTool.has(name)) return ok(await callQuoteTool(productByTool.get(name), args, ctx.agent, ctx.selftest));
+        if (ctx.v.productByTool.has(name)) return ok(await callQuoteTool(ctx.v.productByTool.get(name), args, ctx.agent, ctx.selftest));
         if (travelByName.has(name)) {
           try {
             const r = await travelByName.get(name).run(args, ctx);
@@ -188,7 +210,7 @@ async function handle(msg, ctx) {
           }
         }
         if (name === STATUS_TOOL.name) return ok(await callStatusTool(args));
-        if (name === ABOUT_TOOL.name) return ok(text(ABOUT));
+        if (name === ABOUT_TOOL.name) return ok(text(ctx.v.about));
         return fail(-32602, `Unknown tool: ${name}`);
       } catch (err) {
         console.error(`[mcp] tool ${name} failed`, err?.message || err);
@@ -215,11 +237,12 @@ function isSelftest(req) {
 
 export default async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  const v = variantFor(req);
   if (req.method === "GET") {
     return json({
       name: "Adler & Rochefort MCP",
       description: "Servidor MCP público para pedidos de cotação de seguros (Portugal e Espanha) e consulta do estado dos pedidos. Use POST (Streamable HTTP, JSON-RPC).",
-      tools: TOOLS.map((t) => t.name),
+      tools: v.tools.map((t) => t.name),
       travel_quotes_configured: atlasConfigured(),
     });
   }
@@ -234,7 +257,7 @@ export default async (req) => {
     return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   }
 
-  const ctx = { agent: req.headers.get("user-agent")?.slice(0, 120), selftest: isSelftest(req) };
+  const ctx = { v, agent: req.headers.get("user-agent")?.slice(0, 120), selftest: isSelftest(req) };
   if (Array.isArray(body)) {
     const out = [];
     for (const m of body.slice(0, 20)) {

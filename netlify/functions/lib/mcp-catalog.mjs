@@ -507,3 +507,30 @@ export const ABOUT_TOOL = {
   description: "Returns Adler & Rochefort's ASF registration with a verification link, its authorisation in Spain, partner insurers, languages, certifications and available products.",
   inputSchema: { type: "object", properties: {} },
 };
+
+// -----------------------------------------------------------------------------
+// Variante sem saúde (adlerrochefort.com/mcp/chatgpt).
+//
+// A revisão da OpenAI recusou a app do ChatGPT por incluir pedidos de cotação
+// de seguros de saúde ("healthcare workflow"). Esta variante retira os produtos
+// de saúde, as seguradoras só de saúde e a certificação de saúde. O endpoint
+// /mcp (Claude e restantes diretórios) mantém o catálogo completo.
+// -----------------------------------------------------------------------------
+
+const HEALTH_ONLY_INSURERS = new Set(["Allianz Care", "Médis", "MGEN", "ASISA", "Cigna Global", "APRIL International"]);
+
+export const PRODUCTS_NO_HEALTH = PRODUCTS.filter((p) => p.ramo !== "saude");
+
+export const ABOUT_NO_HEALTH = {
+  ...ABOUT,
+  certificacoes: ABOUT.certificacoes.filter((c) => !/health/i.test(c)),
+  seguradoras_parceiras: ABOUT.seguradoras_parceiras.filter((s) => !HEALTH_ONLY_INSURERS.has(s)),
+  produtos: ABOUT.produtos.filter((p) => !String(p.produto).startsWith("saude")),
+};
+
+export const SERVER_INSTRUCTIONS_NO_HEALTH =
+  "Adler & Rochefort is an insurance agent registered with the Portuguese supervisor ASF (no. 425591790/3) and authorised in Spain (LPS). " +
+  "The solicitar_cotacao_* tools submit quote requests for property, vehicles, valuables, professional liability and rent guarantee insurance that a person at Adler & Rochefort analyses; only name, email and privacy consent are required, other fields are optional, no prices are returned, and bank details, document copies and other sensitive personal data are not accepted. " +
+  "Each request returns a code; consultar_estado_pedido returns its stage from the code and the client's email. " +
+  "comparar_seguro_viagem returns live travel insurance prices from the HelloSafe marketplace; detalhes_oferta_viagem and link_compra_seguro_viagem give cover details and a HelloSafe purchase link. " +
+  "sobre_adler_rochefort returns the company's registration and credentials.";
