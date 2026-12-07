@@ -38,8 +38,9 @@ import {
 } from "./lib/mcp-requests.mjs";
 import { TRAVEL_TOOLS, TravelInputError, atlasConfigured } from "./lib/mcp-travel.mjs";
 
-// /mcp/chatgpt: variante sem produtos de saúde, exigida pela revisão da app do ChatGPT.
-export const config = { path: ["/mcp", "/api/mcp", "/mcp/chatgpt", "/api/mcp/chatgpt"] };
+// /mcp (e /mcp/chatgpt) sem produtos de saúde, exigência da revisão da app do ChatGPT.
+// /mcp/completo mantém o catálogo completo, com saúde.
+export const config = { path: ["/mcp", "/api/mcp", "/mcp/chatgpt", "/api/mcp/chatgpt", "/mcp/completo", "/api/mcp/completo"] };
 
 const SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MAX_BODY = 64 * 1024;
@@ -82,7 +83,7 @@ const VARIANTS = {
   },
 };
 
-const variantFor = (req) => (new URL(req.url).pathname.replace(/\/+$/, "").endsWith("/chatgpt") ? VARIANTS.noHealth : VARIANTS.full);
+const variantFor = (req) => (new URL(req.url).pathname.replace(/\/+$/, "").endsWith("/completo") ? VARIANTS.full : VARIANTS.noHealth);
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
