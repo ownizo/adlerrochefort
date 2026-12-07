@@ -47,8 +47,6 @@
       <tr><td><code>solicitar_cotacao_automovel_classico</code></td><td>Quote request for classic and collector cars (own damage; liability arranged separately).</td><td>Portugal, Spain</td></tr>
       <tr><td><code>solicitar_cotacao_automovel_alto_valor</code></td><td>Quote request for recent high-value cars at agreed value.</td><td>Portugal; Spain from €200,000</td></tr>
       <tr><td><code>solicitar_cotacao_joias_relogios</code></td><td>Quote request for jewellery and watches (standalone in Spain; with home insurance in Portugal).</td><td>Portugal, Spain</td></tr>
-      <tr><td><code>solicitar_cotacao_saude_internacional</code></td><td>Quote request for international private medical insurance (IPMI). No health data is collected.</td><td>Any destination</td></tr>
-      <tr><td><code>solicitar_cotacao_saude_domestica</code></td><td>Quote request for a domestic health plan. No health data is collected.</td><td>Portugal</td></tr>
       <tr><td><code>solicitar_cotacao_rc_profissional</code></td><td>Quote request for professional liability: therapists, yoga and Pilates instructors, doctors, lawyers, psychologists, IT and more.</td><td>Portugal, Spain</td></tr>
       <tr><td><code>solicitar_cotacao_perda_rendas</code></td><td>Quote request for landlord rent guarantee insurance.</td><td>Portugal</td></tr>
       <tr><td><code>comparar_seguro_viagem</code></td><td>Live travel insurance quotes from several insurers (HelloSafe marketplace), for travellers resident in any country.</td><td>Any</td></tr>
@@ -67,13 +65,12 @@
     <li>If we need more information, the client receives one email listing exactly what is missing.</li>
   </ol>
   <p>Travel insurance works differently: <code>comparar_seguro_viagem</code> returns live prices and the traveller buys directly from HELLO SAFE SAS (HelloSafe), insurance broker, ORIAS 21008038, which handles payment, personal data and after-sales service. Adler &amp; Rochefort is paid a commission by HelloSafe; the traveller pays the same price.</p>
-  <p class="note">For every other product the server never quotes prices, never collects health data, bank details or copies of documents, and never sells insurance on the spot. Documents are requested later, directly by Adler &amp; Rochefort.</p>
+  <p class="note">For every other product the server never quotes prices, never collects bank details, copies of documents or other sensitive personal data, and never sells insurance on the spot. Documents are requested later, directly by Adler &amp; Rochefort.</p>
 
   <h2>Example prompts</h2>
   <ul>
     <li>"I need insurance for my villa in Lagos, Portugal — it's our main home, built in 2015, about 400 m²."</li>
     <li>"Get me a quote to insure a 2023 Porsche 911 GT3 worth €250,000 in Marbella."</li>
-    <li>"We're moving from the US to Lisbon next spring — I'd like international health insurance for two adults."</li>
     <li>"Compare travel insurance for two adults living in Portugal going to Japan from 3 to 17 March."</li>
     <li>"What's the status of my insurance request AR-7K3P9Q? My email is …"</li>
   </ul>
