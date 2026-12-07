@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PRODUCTS, productInputSchema, STATUS_STEPS } from "./mcp-catalog.mjs";
-import { buildMcpRow, sanitize, statusView, generateCodigo, isCodigo, RequestError } from "./mcp-requests.mjs";
+import { buildMcpRow, sanitize, statusView, generateCodigo, isCodigo, RequestError, computeAlerts } from "./mcp-requests.mjs";
 
 const byProduto = (p) => PRODUCTS.find((x) => x.produto === p);
 const contact = { nome_completo: "Ana Teste", email: " Ana@Example.com ", consentimento_privacidade: true };
@@ -81,4 +81,12 @@ test("seguro de viagem: validação da viagem e formatação das ofertas", async
   assert.equal(o.offer_id, 7);
   assert.deepEqual(o.cover.medical, { state: "included", value: "1M" });
   assert.match(signV2("s", "1", "POST", "/p", "{}"), /^v2=[0-9a-f]{64}$/);
+});
+
+test("clássico PT posterior a 2000 gera alerta sem bloquear", () => {
+  const prod = PRODUCTS.find((p) => p.produto === "automovel_classico");
+  const a = computeAlerts(prod, { pais: "PT", veiculos: [{ ano: 2003 }] });
+  assert.ok(a.some((x) => x.includes("posterior a 2000")));
+  assert.equal(computeAlerts(prod, { pais: "PT", veiculos: [{ ano: 2000 }] }).some((x) => x.includes("2000")), false);
+  assert.equal(computeAlerts(prod, { pais: "ES", veiculos: [{ ano: 2003 }] }).some((x) => x.includes("2000")), false);
 });

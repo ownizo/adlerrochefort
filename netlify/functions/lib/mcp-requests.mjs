@@ -95,6 +95,7 @@ export function computeAlerts(product, data) {
       if (pais === "PT" && data.residente_portugal === false) alerts.push("Cliente sem morada de residência em Portugal.");
       break;
     case "automovel_classico":
+      if (pais === "PT" && veiculos.some((v) => v.ano != null && v.ano > 2000)) alerts.push("PT: veículo posterior a 2000 (clássicos só até ao ano 2000).");
       if (pais === "PT" && veiculos.some((v) => v.matricula_portuguesa === false)) alerts.push("PT: veículo sem matrícula portuguesa (Innovarisk só aceita matrícula portuguesa).");
       if (pais === "PT" && veiculos.some((v) => (v.km_anuais ?? 0) > 3000)) alerts.push("PT: mais de 3.000 km/ano num veículo.");
       if (pais === "ES" && veiculos.some((v) => v.mais_25_anos === false)) alerts.push("ES: veículo com menos de 25 anos.");

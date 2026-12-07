@@ -167,14 +167,14 @@ export const PRODUCTS = [
     countries: ["PT", "ES"],
     description:
       "Submits a quote request for classic and collector car insurance (own damage; liability is a separate policy) in Portugal or Spain, and returns a request code. Fields cover each vehicle, storage address and garage, drivers and, for Spain, the cover option (parking only, or parking and driving) and excess. Home insurance is not required. Only name, email and privacy consent are required; every other field is optional. No price is returned.",
-    notices: ["Liability cover is arranged as a separate policy.", "Due to the complexity of the analysis, the proposal may take up to 7 business days."],
+    notices: ["In Portugal, this cover is for vehicles built in 2000 or earlier.", "Liability cover is arranged as a separate policy.", "Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: {
       pais: PAIS_PT_ES,
       veiculos: arr(
         obj(
           {
             marca_modelo: s("Marca e modelo."),
-            ano: n("Ano."),
+            ano: n("Ano de fabrico (PT: até 2000, inclusive)."),
             matricula: s("Matrícula."),
             matricula_portuguesa: b("Só PT: a matrícula é portuguesa?"),
             km_atuais: n("Km atuais."),
