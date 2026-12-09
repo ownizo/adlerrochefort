@@ -117,6 +117,10 @@ const FIELD_LABELS = {
 // field name tidied up — better a rough label than a silently dropped answer.
 const QUOTE_LABELS = {
   ramo: "Ramo",
+  localidade_imovel: "Localidade do imóvel",
+  renda_mensal: "Renda mensal (€)",
+  situacao_contrato: "Contrato de arrendamento",
+  situacao_inquilinos: "Situação profissional do(s) inquilino(s)",
   nome: "Nome",
   email: "Email",
   telefone: "Telefone / WhatsApp",
@@ -1115,6 +1119,21 @@ export const HANDLED_FORMS = {
     heading: "Novo pedido — Private Clients",
     page: "/private-clients/",
     branch: "Private Clients",
+  },
+  // Dez. 2026: seguro de perda de rendas (Mutua de Propietarios, via
+  // Hispania) — página PT e página EN, um formulário dedicado cada uma.
+  "cotacao-perda-rendas": {
+    quote: true,
+    heading: "Novo pedido de proposta — Perda de rendas",
+    page: "/seguros/perda-de-rendas/",
+    branch: "Perda de rendas",
+  },
+  "rent-guarantee-quote": {
+    quote: true,
+    en: true,
+    heading: "New rent guarantee quote request",
+    page: "/en/rent-guarantee-insurance-portugal/",
+    branch: "Perda de rendas",
   },
   "cotacao-rc-profissional": {
     quote: true,
