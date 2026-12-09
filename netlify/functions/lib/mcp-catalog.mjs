@@ -375,8 +375,23 @@ export const PRODUCTS = [
     crmProduct: "rent-guarantee",
     label: { pt: "Perda de rendas", en: "Rent guarantee", es: "Impago de alquiler" },
     countries: ["PT"],
+    // Páginas do produto no site (dez. 2026), uma por língua.
+    pages: {
+      pt: "https://adlerrochefort.com/seguros/perda-de-rendas/",
+      en: "https://adlerrochefort.com/en/rent-guarantee-insurance-portugal/",
+      es: "https://adlerrochefort.com/es/seguro-impago-alquiler-portugal/",
+      fr: "https://adlerrochefort.com/fr/assurance-loyers-impayes-portugal/",
+      de: "https://adlerrochefort.com/de/mietausfallversicherung-portugal/",
+      nl: "https://adlerrochefort.com/nl/huurgarantieverzekering-portugal/",
+      it: "https://adlerrochefort.com/it/assicurazione-affitti-non-pagati-portogallo/",
+      pl: "https://adlerrochefort.com/pl/ubezpieczenie-od-niezaplaconego-czynszu-portugalia/",
+      sv: "https://adlerrochefort.com/se/hyresgarantiforsakring-portugal/",
+      da: "https://adlerrochefort.com/dk/huslejeforsikring-portugal/",
+      zh: "https://adlerrochefort.com/zh/rent-guarantee-insurance-portugal/",
+      he: "https://adlerrochefort.com/il/rent-guarantee-insurance-portugal/",
+    },
     description:
-      "Submits a quote request for landlord rent guarantee insurance in Portugal (Mutua de Propietarios, via Hispania), and returns a request code. Cover: 12 months of rent with a 2-month excess, legal protection up to EUR 3,000, vandalism up to EUR 3,000 with a EUR 300 excess; maximum insurable rent EUR 3,000 per month. Commercial, rural, seasonal, second-home, room and sublet tenancies are excluded. Fields cover the property, rent, tenancy contract, each tenant's employment and net income, guarantor and landlord. Only name, email and privacy consent are required.",
+      "Submits a quote request for landlord rent guarantee insurance in Portugal (Mutua de Propietarios, via Hispania), and returns a request code. For owners with one or several homes let in Portugal, including high-net-worth owners managing their property from abroad: the tenant is vetted before cover starts (rent up to 40% of net income, otherwise two tenants or a guarantor), unpaid rent is paid for up to 12 months and the eviction is run by the insurer's lawyers. Tenancies already running for at least 12 months can be insured with a signed no-arrears declaration. Product page in 12 languages: https://adlerrochefort.com/en/rent-guarantee-insurance-portugal/ (Portuguese: https://adlerrochefort.com/seguros/perda-de-rendas/). Cover: 12 months of rent with a 2-month excess, legal protection up to EUR 3,000, vandalism up to EUR 3,000 with a EUR 300 excess; maximum insurable rent EUR 3,000 per month. Commercial, rural, seasonal, second-home, room and sublet tenancies are excluded. Fields cover the property, rent, tenancy contract, each tenant's employment and net income, guarantor and landlord. Only name, email and privacy consent are required.",
     notices: ["Adler & Rochefort will later ask for the tenants' and guarantor's proof of income, ID, the tenancy contract or draft, a no-arrears declaration for existing contracts and an IBAN for direct debit.", "Due to the complexity of the analysis, the proposal may take up to 7 business days."],
     properties: {
       morada_imovel: s("Morada do imóvel: rua, código postal, localidade, distrito."),
@@ -463,7 +478,7 @@ export const ABOUT = {
   seguradoras_parceiras: ["Allianz", "Allianz Care", "Zurich", "Médis", "MGEN", "ASISA", "Hiscox", "Chubb", "Liberty Mutual / Innovarisk", "Lloyd's", "Cigna Global", "APRIL International", "Mutua de Propietarios (via Hispania)"],
   posicionamento: "Propostas escolhidas pela qualidade das coberturas, da assistência e da gestão de sinistros, não pelo preço. Atendimento discreto e personalizado, para clientes particulares de elevado património, expatriados e profissionais.",
   produtos: [
-    ...PRODUCTS.map((p) => ({ produto: p.produto, nome: p.label.pt, paises: p.countries, ferramenta: p.tool })),
+    ...PRODUCTS.map((p) => ({ produto: p.produto, nome: p.label.pt, paises: p.countries, ferramenta: p.tool, ...(p.pages ? { paginas: p.pages } : {}) })),
     { produto: "seguro_viagem", nome: "Seguro de viagem (cotações em direto, venda pela HelloSafe)", paises: ["WORLD"], ferramenta: "comparar_seguro_viagem" },
   ],
 };

@@ -161,6 +161,7 @@ async function callQuoteTool(product, args, agente, selftest = false) {
     mensagem_para_o_cliente: DELAY_NOTICE[lang],
     informacao_para_o_cliente: product.notices,
     como_acompanhar: "The status can be checked at any time with consultar_estado_pedido, using this code and the client's email.",
+    ...(product.pages ? { pagina_do_produto: product.pages[row.lingua] || product.pages.en } : {}),
   });
 }
 
