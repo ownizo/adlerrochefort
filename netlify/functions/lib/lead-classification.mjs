@@ -252,7 +252,9 @@ const FORM_CLASSIFICATION = {
   'private-clients-review': { entityType: 'individual', market: 'PT', product: 'private-clients' },
   // Dez. 2026: perda de rendas — mesmo `product` que o MCP (crmProduct).
   'cotacao-perda-rendas': { entityType: 'individual', market: 'PT', product: 'rent-guarantee' },
-  'rent-guarantee-quote': { entityType: 'individual', market: 'PT', language: 'EN', product: 'rent-guarantee' },
+  // Formulário partilhado pelas páginas EN/NL/FR/DE/ES/IT/PL/SV/DA/ZH/HE: a
+  // língua vem do campo `lang` de cada página.
+  'rent-guarantee-quote': { entityType: 'individual', market: 'PT', product: 'rent-guarantee' },
   // Phase 12: the 2 "no quote CTA" blog pages — business-development
   // contacts, not insurance leads, so CRM sync is skipped for them (only
   // 'individual' leads sync — see the comment on HANDLED_FORMS). Still

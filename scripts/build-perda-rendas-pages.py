@@ -18,7 +18,11 @@ Run: python3 scripts/build-perda-rendas-pages.py
 """
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from perda_rendas_i18n import T as I18N, TENANCY_VALUES, TENANT_VALUES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent / "public"
 SITE = "https://adlerrochefort.com"
@@ -47,26 +51,27 @@ HOMES = {
 }
 
 
-def langsel_items(current, home_note):
+def lang_path(lang):
+    if lang == "pt-PT":
+        return PT_PATH
+    if lang == "en":
+        return EN_PATH
+    return I18N[lang]["path"]
+
+
+def langsel_items(current, home_note=None):
     out = []
     for lang, d, hl, label in LANGS:
-        if lang == "pt-PT":
-            href, note = PT_PATH, ""
-        elif lang == "en":
-            href, note = EN_PATH, ""
-        else:
-            href, note = HOMES[lang], f'<span class="ar-langsel-note">{home_note}</span>'
         cur = ' aria-current="true"' if lang == current else ""
-        out.append(f'<li><a href="{href}" lang="{lang}" dir="{d}" hreflang="{hl}"{cur}><span>{label}</span>{note}</a></li>')
+        out.append(f'<li><a href="{lang_path(lang)}" lang="{lang}" dir="{d}" hreflang="{hl}"{cur}><span>{label}</span></a></li>')
     return "\n          ".join(out)
 
 
 def noscript_items(current):
     out = []
     for lang, d, hl, label in LANGS:
-        href = PT_PATH if lang == "pt-PT" else EN_PATH if lang == "en" else HOMES[lang]
         cur = ' aria-current="true"' if lang == current else ""
-        out.append(f'<li><a href="{href}" lang="{lang}"{cur}>{label}</a></li>')
+        out.append(f'<li><a href="{lang_path(lang)}" lang="{lang}"{cur}>{label}</a></li>')
     return "\n          ".join(out)
 
 
@@ -74,7 +79,7 @@ def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 
-def build(template, out_path, *, lang_code, current, home_note, title, desc, path, main, jsonld, og_locale=None):
+def build(template, out_path, *, lang_code, current, home_note, title, desc, path, main, jsonld, og_locale=None, extra_head=""):
     s = (ROOT / template).read_text(encoding="utf-8")
     url = SITE + path
 
@@ -87,14 +92,10 @@ def build(template, out_path, *, lang_code, current, home_note, title, desc, pat
     s = re.sub(r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter:title" content="{esc(title)}">', s)
     s = re.sub(r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{esc(desc)}">', s)
 
-    # hreflang: PT <-> EN only (product exists for Portugal; other languages
-    # point at their home pages from the language selector).
+    # hreflang: every language version of this product page.
     s = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', "", s)
-    alts = (
-        f'<link rel="alternate" hreflang="pt-PT" href="{SITE}{PT_PATH}">\n'
-        f'<link rel="alternate" hreflang="en-GB" href="{SITE}{EN_PATH}">\n'
-        f'<link rel="alternate" hreflang="x-default" href="{SITE}{EN_PATH}">\n'
-    )
+    alts = "".join(f'<link rel="alternate" hreflang="{hl}" href="{SITE}{lang_path(lang)}">\n' for lang, d, hl, label in LANGS)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{EN_PATH}">\n'
     s = re.sub(r'<link rel="canonical" href="[^"]*">\n', f'<link rel="canonical" href="{url}">\n' + alts, s, count=1)
 
     # structured data: drop the template's, add ours
@@ -109,8 +110,16 @@ def build(template, out_path, *, lang_code, current, home_note, title, desc, pat
     s = re.sub(r'(<ul class="ar-langsel-menu"[^>]*>)(.*?)(</ul>)', lambda m: m.group(1) + "\n          " + items + "\n        " + m.group(3), s, flags=re.S)
     s = re.sub(r'(<ul class="footer-col-links footer-langs ar-langsel-fallback">)(.*?)(</ul>)', lambda m: m.group(1) + "\n          " + noscript_items(current) + "\n        " + m.group(3), s, flags=re.S)
 
+    # breadcrumb that some templates render between the nav and <main>
+    i = s.find("<main")
+    pre, post = s[:i], s[i:]
+    pre = re.sub(r'<nav class="breadcrumb"[^>]*>.*?</nav>\s*$', "", pre, flags=re.S)
+    s = pre + post
+
     # main
     s = re.sub(r"<main[^>]*>.*?</main>", lambda m: main, s, count=1, flags=re.S)
+    if extra_head:
+        s = s.replace("</head>", extra_head + "\n</head>", 1)
 
     out = ROOT / out_path.strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -230,6 +239,12 @@ PT_MAIN = f"""<main>
 <div class="ar-author"><div class="ar-author-inner"><picture><source srcset="/images/hugo-goncalves-avatar.webp" type="image/webp"><img src="/images/hugo-goncalves-avatar.jpg" alt="Hugo Gonçalves" width="48" height="48" loading="lazy" decoding="async"></picture><p class="ar-author-text">Revisto por <strong>Hugo Gonçalves</strong>, fundador e especialista em gestão de risco da Adler &amp; Rochefort · Licenciado em Gestão de Empresas (University of Hertfordshire) · Formação contínua no Chartered Insurance Institute (CII), Londres.</p></div></div>
 
 <section class="lp-section">
+  <h2>As rendas fazem parte do seu património</h2>
+  <p>Para quem tem um ou vários imóveis arrendados em Portugal — muitas vezes geridos à distância ou a partir do estrangeiro — um inquilino que deixa de pagar custa muito mais do que uma renda: são meses de rendimento perdido, um despejo em tribunal e, por vezes, um imóvel devolvido com danos. Este seguro coloca uma seguradora especializada e os seus advogados entre si e esse risco: o inquilino é analisado antes de assinar, as rendas são pagas até 12 meses e o despejo é conduzido por si.</p>
+</section>
+
+<section class="lp-section" style="background:var(--cream2);max-width:none;">
+  <div style="max-width:1100px;margin:0 auto;">
   <h2>O que o seguro cobre</h2>
   <p>As quatro garantias são contratadas em conjunto, numa única apólice anual.</p>
   <div class="lp-grid">
@@ -238,13 +253,12 @@ PT_MAIN = f"""<main>
     <div class="lp-card"><h3>Atos de vandalismo</h3><p>Danos causados pelo inquilino na estrutura do imóvel, até <strong>3.000 €</strong>, com franquia de 300 €. Aplica-se quando a seguradora tenha indemnizado as rendas em falta.</p></div>
     <div class="lp-card"><h3>Ligação a profissionais</h3><p>Acesso a canalizadores, eletricistas, serralheiros, pintores e outros profissionais qualificados para reparações no imóvel, alguns com serviço urgente 24 horas. O custo do serviço fica a cargo do proprietário.</p></div>
   </div>
+  </div>
 </section>
 
-<section class="lp-section" style="background:var(--cream2);max-width:none;">
-  <div style="max-width:1100px;margin:0 auto;">
+<section class="lp-section">
   <h2>A franquia de dois meses e a caução</h2>
   <p>Os dois primeiros meses de renda em falta ficam a cargo do proprietário. Na prática, quando o inquilino entregou uma caução — que nos contratos de arrendamento costuma corresponder a dois meses de renda —, esse período fica em grande parte coberto por ela, e a franquia quase não se sente.</p>
-  </div>
 </section>
 
 <section class="lp-section">
@@ -306,8 +320,8 @@ PT_MAIN = f"""<main>
   <div style="max-width:1100px;margin:0 auto;">
   <h2>Custo e pagamento</h2>
   <ul class="lp-list">
-    <li><strong>Prémio:</strong> 4,5% da renda anual, impostos incluídos, com um prémio mínimo de 185,31 € por ano. Uma renda de 1.000 € por mês corresponde a cerca de 540 € por ano.</li>
-    <li><strong>Pagamento</strong> por débito direto. Anual até 400 €; acima disso, também semestral (+2%) ou trimestral (+4%).</li>
+    <li><strong>Prémio:</strong> 4,5% da renda anual, impostos incluídos.</li>
+    <li><strong>Pagamento</strong> por débito direto. Anual; acima de 400 €, também semestral (+2%) ou trimestral (+4%).</li>
     <li><strong>Duração</strong> de um ano, com renovação automática. Na renovação, a renda segura e os limites são atualizados pelo índice de preços no consumidor.</li>
   </ul>
   </div>
@@ -401,7 +415,7 @@ EN_MAIN = f"""<main id="main">
   <p class="lp-form-sub">Start with the essentials. We will then ask by email for the tenant's details and documents. As these are specific proposals that need a detailed analysis of the risk, response times may vary.</p>
   <form name="rent-guarantee-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/en/thank-you/">
     <input type="hidden" name="form-name" value="rent-guarantee-quote"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="utm_term" value="">
-    <input type="hidden" name="ramo" value="Rent guarantee">
+    <input type="hidden" name="ramo" value="Rent guarantee"><input type="hidden" name="lang" value="EN">
     <input type="hidden" name="source" value="landing:rent-guarantee-insurance-portugal">
     <input type="hidden" name="source_url" value="{SITE}{EN_PATH}">
     <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
@@ -425,6 +439,11 @@ EN_MAIN = f"""<main id="main">
 </section>
 <!-- AR-AUTHOR -->
 <div class="ar-author"><div class="ar-author-inner"><picture><source srcset="/images/hugo-goncalves-avatar.webp" type="image/webp"><img src="/images/hugo-goncalves-avatar.jpg" alt="Hugo Gonçalves" width="48" height="48" loading="lazy" decoding="async"></picture><p class="ar-author-text">Reviewed by <strong>Hugo Gonçalves</strong>, Founder &amp; Risk Management Specialist at Adler &amp; Rochefort · BA in Business Management (University of Hertfordshire) · Ongoing professional development with the Chartered Insurance Institute (CII), London.</p></div></div>
+
+<section class="lp-section">
+  <h2>Rental income is part of your wealth</h2>
+  <p>For owners with one or several properties let in Portugal — often managed from a distance or from abroad — a tenant who stops paying costs far more than one month's rent: it means months of lost income, an eviction run through the Portuguese courts and, at times, a property handed back damaged. This policy puts a specialist insurer and its lawyers between you and that risk: the tenant is vetted before signing, the rent is paid for up to 12 months, and the eviction is handled for you.</p>
+</section>
 
 <section class="lp-section">
   <h2>What the policy covers</h2>
@@ -503,8 +522,8 @@ EN_MAIN = f"""<main id="main">
   <div style="max-width:1100px;margin:0 auto;">
   <h2>Cost and payment</h2>
   <ul class="lp-list">
-    <li><strong>Premium:</strong> 4.5% of the annual rent, taxes included, with a minimum premium of €185.31 a year. Rent of €1,000 a month works out at about €540 a year.</li>
-    <li><strong>Payment</strong> by direct debit. Annual up to €400; above that, also half-yearly (+2%) or quarterly (+4%).</li>
+    <li><strong>Premium:</strong> 4.5% of the annual rent, taxes included.</li>
+    <li><strong>Payment</strong> by direct debit. Annual; above €400, also half-yearly (+2%) or quarterly (+4%).</li>
     <li><strong>One-year term</strong>, renewing automatically. At renewal, the insured rent and limits are updated in line with consumer price inflation.</li>
   </ul>
   </div>
@@ -538,6 +557,149 @@ EN_MAIN = f"""<main id="main">
 </main>"""
 
 
+# ---------------------------------------------------------------------------
+# Restantes línguas: componente com estilo próprio (.rgx), para ficar igual
+# às páginas PT/EN dentro do chrome (nav/rodapé) de cada língua.
+# ---------------------------------------------------------------------------
+HOME_LABEL = {"nl": "Home", "fr": "Accueil", "de": "Startseite", "es": "Inicio", "it": "Home", "pl": "Strona główna",
+              "sv": "Startsida", "da": "Forside", "zh-CN": "首页", "he": "דף הבית"}
+LANG_DIR = {"nl": "/nl/", "fr": "/fr/", "de": "/de/", "es": "/es/", "it": "/it/", "pl": "/pl/", "sv": "/se/",
+            "da": "/dk/", "zh-CN": "/zh/", "he": "/il/"}
+
+RGX_CSS = """<style id="rgx-style">
+.rgx{--rgx-ink:#292929;--rgx-ink2:#333332;--rgx-muted:#6B6763;--rgx-cream:#F7F6F5;--rgx-cream2:#EBE9E8;--rgx-border:#D1CFCE;--rgx-accent:#FF6300;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--rgx-ink2);font-size:16px;line-height:1.65}
+.rgx *{box-sizing:border-box}
+.rgx h1,.rgx h2,.rgx h3{font-family:Inter,system-ui,sans-serif;color:var(--rgx-ink);letter-spacing:-.01em;margin:0;text-align:start;text-transform:none}
+.rgx p{margin:0 0 12px}
+.rgx a{color:inherit}
+.rgx-crumb{max-width:1300px;margin:0 auto;padding:18px 44px 14px;font-size:14px;color:var(--rgx-muted)}
+.rgx-crumb a{text-decoration:none;color:var(--rgx-muted)}.rgx-crumb span{margin:0 8px}
+.rgx-hero{background:#292929;border-radius:32px;margin:0 16px;padding:56px 60px;color:#fff;background-image:radial-gradient(1200px 400px at 100% 0,rgba(255,99,0,.18),transparent 60%)}
+.rgx-hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
+.rgx-eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:16px}
+.rgx-hero h1{color:#fff;font-size:clamp(32px,4.2vw,54px);line-height:1.1;font-weight:500;margin-bottom:22px}
+.rgx-hero h1 em{font-style:normal;color:var(--rgx-accent)}
+.rgx-hero .rgx-sub{color:rgba(255,255,255,.85);font-size:17px;line-height:1.7;margin-bottom:28px}
+.rgx-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.rgx-btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;line-height:1.2}
+.rgx-btn-primary{background:var(--rgx-accent);color:#fff!important}
+.rgx-btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3);color:#fff!important}
+.rgx-trust{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.rgx-card-form{background:#fff;color:var(--rgx-ink2);border-radius:24px;padding:30px 30px 24px}
+.rgx-card-form h2{font-size:21px;font-weight:600;margin-bottom:6px}
+.rgx-card-form .rgx-fsub{font-size:13px;color:var(--rgx-muted);margin-bottom:18px;line-height:1.55}
+.rgx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rgx-f{display:flex;flex-direction:column}.rgx-f.full{grid-column:1/-1}
+.rgx-f label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rgx-muted);margin-bottom:6px}
+.rgx-f input,.rgx-f select,.rgx-f textarea{width:100%;padding:11px 13px;border:1px solid var(--rgx-border);border-radius:12px;background:var(--rgx-cream);font:inherit;font-size:14px;color:var(--rgx-ink)}
+.rgx-f textarea{min-height:76px;resize:vertical}
+.rgx-ok{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--rgx-ink2);margin:14px 0 4px;text-transform:none;letter-spacing:0;font-weight:400}
+.rgx-ok input{margin-top:3px;width:auto;flex:0 0 auto}
+.rgx-submit{width:100%;margin-top:12px;padding:14px;border:0;border-radius:999px;background:var(--rgx-ink);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.rgx-micro{font-size:12px;color:var(--rgx-muted);margin:10px 0 0}
+.rgx-sec{max-width:1100px;margin:0 auto;padding:56px 28px}
+.rgx-sec.tint{max-width:none;background:var(--rgx-cream2);border-radius:32px;margin:0 16px}
+.rgx-sec.tint>.rgx-in{max-width:1044px;margin:0 auto}
+.rgx-sec h2{font-size:clamp(26px,3vw,36px);font-weight:500;line-height:1.2;margin-bottom:16px}
+.rgx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.rgx-card{background:#fff;border:1px solid var(--rgx-cream2);border-radius:20px;padding:24px 26px}
+.rgx-card h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.rgx-card p{font-size:15px;margin:0}
+.rgx ul.rgx-list{list-style:disc;padding-inline-start:22px;margin:8px 0 0}
+.rgx ul.rgx-list li{margin:0 0 10px;padding:0;border:0;display:list-item}
+.rgx ul.rgx-list li:before{content:none}
+.rgx-faq details{border-bottom:1px solid var(--rgx-border);padding:16px 0}
+.rgx-faq summary{cursor:pointer;font-weight:600;color:var(--rgx-ink);list-style:revert}
+.rgx-faq details p{margin:10px 0 0}
+.rgx-note{font-size:13px;color:var(--rgx-muted);background:var(--rgx-cream);border:1px solid var(--rgx-cream2);border-radius:16px;padding:18px 22px}
+.rgx-author{max-width:1100px;margin:24px auto 0;padding:0 24px}
+@media (max-width:900px){.rgx-hero{padding:36px 22px;border-radius:24px;margin:0 8px}.rgx-hero-inner{grid-template-columns:1fr;gap:32px}.rgx-grid2{grid-template-columns:1fr}.rgx-sec{padding:40px 20px}.rgx-sec.tint{margin:0 8px;border-radius:24px}.rgx-crumb{padding:14px 20px}}
+html[dir="rtl"] .rgx,.rgx[dir="rtl"]{text-align:right}
+</style>"""
+
+
+def esc_attr(x):
+    return x.replace("&", "&amp;").replace('"', "&quot;")
+
+
+def render_generic(code, L):
+    from urllib.parse import quote
+    dir_attr = ' dir="rtl"' if code == "he" else ""
+    wa = "https://wa.me/351928226570?text=" + quote(L["wa_text"])
+    tenancy = "".join(f'<option value="{esc_attr(v)}">{t}</option>' for v, t in zip(TENANCY_VALUES, L["f_tenancy_opts"]))
+    tenant = "".join(f'<option value="{esc_attr(v)}">{t}</option>' for v, t in zip(TENANT_VALUES, L["f_tenant_opts"]))
+    cards = lambda items: '<div class="rgx-cards">' + "".join(f'<div class="rgx-card"><h3>{t}</h3><p>{p}</p></div>' for t, p in items) + "</div>"
+    lis = lambda items: '<ul class="rgx-list">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in L["faq"])
+    priv = {"nl": "/nl/", "fr": "/fr/", "de": "/de/", "es": "/es/"}.get(code)
+    priv_href = "/politica-de-privacidade/" if code == "es" else "/en/privacy-policy/"
+    url = SITE + L["path"]
+    author_src = (ROOT / L["template"]).read_text(encoding="utf-8")
+    m = re.search(r'<div class="ar-author"[^>]*>.*?</div></div>', author_src, re.S)
+    author = m.group(0) if m else ""
+    return f"""<main id="main" class="rgx"{dir_attr}>
+<nav class="rgx-crumb" aria-label="Breadcrumb"><a href="{LANG_DIR[code]}">{HOME_LABEL[code]}</a><span>&rsaquo;</span>{L['crumb']}</nav>
+<section class="rgx-hero">
+  <div class="rgx-hero-inner">
+    <div>
+      <span class="rgx-eyebrow">{L['eyebrow']}</span>
+      <h1>{L['h1']}</h1>
+      <p class="rgx-sub">{L['sub']}</p>
+      <div class="rgx-actions"><a href="#rg-form" class="rgx-btn rgx-btn-primary">{L['cta']}</a><a href="{wa}" class="rgx-btn rgx-btn-ghost" rel="noopener" target="_blank">{L['wa']}</a></div>
+      <div class="rgx-trust">{''.join(f'<div>{t}</div>' for t in L['trust'])}</div>
+    </div>
+    <div id="rg-form" class="rgx-card-form">
+      <h2>{L['f_title']}</h2>
+      <p class="rgx-fsub">{L['f_intro']}</p>
+      <form name="rent-guarantee-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="{L['thanks']}">
+        <input type="hidden" name="form-name" value="rent-guarantee-quote"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="utm_term" value="">
+        <input type="hidden" name="ramo" value="Rent guarantee"><input type="hidden" name="lang" value="{code.split('-')[0].upper()}">
+        <input type="hidden" name="source" value="landing:{L['path'].strip('/')}">
+        <input type="hidden" name="source_url" value="{url}">
+        <p style="display:none"><label>Bot: <input name="bot-field"></label></p>
+        <div class="rgx-grid2">
+          <div class="rgx-f"><label for="rg-name">{L['f_name']} *</label><input type="text" id="rg-name" name="name" autocomplete="name" required></div>
+          <div class="rgx-f"><label for="rg-email">{L['f_email']} *</label><input type="email" id="rg-email" name="email" autocomplete="email" required></div>
+          <div class="rgx-f"><label for="rg-phone">{L['f_phone']} *</label><input type="tel" id="rg-phone" name="phone" autocomplete="tel" required></div>
+          <div class="rgx-f"><label for="rg-loc">{L['f_loc']}</label><input type="text" id="rg-loc" name="property_location" placeholder="{esc_attr(L['f_loc_ph'])}"></div>
+          <div class="rgx-f"><label for="rg-rent">{L['f_rent']}</label><input type="number" id="rg-rent" name="monthly_rent" min="0" max="100000" step="1" inputmode="numeric"></div>
+          <div class="rgx-f"><label for="rg-tenancy">{L['f_tenancy']}</label><select id="rg-tenancy" name="tenancy_status"><option value="">{L['f_select']}</option>{tenancy}</select></div>
+          <div class="rgx-f full"><label for="rg-tenant">{L['f_tenant']}</label><select id="rg-tenant" name="tenant_employment"><option value="">{L['f_select']}</option>{tenant}</select></div>
+          <div class="rgx-f full"><label for="rg-msg">{L['f_msg']}</label><textarea id="rg-msg" name="message" rows="3" placeholder="{esc_attr(L['f_msg_ph'])}"></textarea></div>
+        </div>
+        <label class="rgx-ok" for="rg-consent"><input type="checkbox" id="rg-consent" name="consent" value="yes" required> <span>{L['f_consent']} *</span></label>
+        <button type="submit" class="rgx-submit">{L['f_submit']}</button>
+        <p class="rgx-micro">{L['f_privacy']} <a href="{priv_href}">{L['f_privacy_link']}</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<div class="rgx-author">{author}</div>
+<section class="rgx-sec"><h2>{L['hnw_h']}</h2><p>{L['hnw_p']}</p></section>
+<section class="rgx-sec tint"><div class="rgx-in"><h2>{L['cover_h']}</h2><p>{L['cover_intro']}</p>{cards(L['cover'])}</div></section>
+<section class="rgx-sec"><h2>{L['excess_h']}</h2><p>{L['excess_p']}</p></section>
+<section class="rgx-sec tint"><div class="rgx-in"><h2>{L['claim_h']}</h2>{lis(L['claim'])}</div></section>
+<section class="rgx-sec"><h2>{L['new_h']}</h2>{cards(L['new_cards'])}<p style="margin-top:18px;">{L['new_note']}</p></section>
+<section class="rgx-sec tint"><div class="rgx-in"><h2>{L['tenant_h']}</h2><p>{L['tenant_p']}</p>{lis(L['tenant'])}</div></section>
+<section class="rgx-sec"><h2>{L['docs_h']}</h2>{cards(L['docs'])}</section>
+<section class="rgx-sec tint"><div class="rgx-in"><h2>{L['elig_h']}</h2>{cards(L['elig'])}</div></section>
+<section class="rgx-sec"><h2>{L['cost_h']}</h2>{lis(L['cost'])}</section>
+<section class="rgx-sec tint"><div class="rgx-in"><h2>{L['insurer_h']}</h2><p>{L['insurer_p']}</p></div></section>
+<section class="rgx-sec" id="faq"><h2>{L['faq_h']}</h2><div class="rgx-faq">{faq}</div></section>
+<section class="rgx-sec"><p class="rgx-note">{L['disclaimer']}</p><p style="margin-top:22px;"><a href="#rg-form" class="rgx-btn rgx-btn-primary">{L['cta_bottom']}</a></p></section>
+</main>"""
+
+
+def build_generic(code):
+    L = I18N[code]
+    build(
+        L["template"], L["path"], lang_code=L["html_lang"], current=code, home_note=None,
+        title=L["title"], desc=L["desc"], path=L["path"], main=render_generic(code, L), extra_head=RGX_CSS,
+        jsonld=graph(L["html_lang"], L["path"], L["title"], L["desc"], L["crumb"],
+                     [(HOME_LABEL[code], LANG_DIR[code]), (L["crumb"], L["path"])], L["faq"]),
+    )
+
+
 def main():
     build(
         "seguros/casa-desocupada/index.html", PT_PATH,
@@ -553,6 +715,10 @@ def main():
         jsonld=graph("en-GB", EN_PATH, EN_TITLE, EN_DESC, "Rent guarantee insurance",
                      [("Home", "/en/"), ("Rent guarantee insurance", EN_PATH)], EN_FAQ),
     )
+
+
+    for code in I18N:
+        build_generic(code)
 
 
 if __name__ == "__main__":
