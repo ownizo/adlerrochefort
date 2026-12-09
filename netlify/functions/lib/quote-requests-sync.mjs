@@ -72,6 +72,8 @@ const RAMO_BY_PRODUCT = {
   "professional-liability": "profissional",
   "event-liability": "profissional",
   "business-multirisk": "empresarial",
+  // Dez. 2026: mesmo ramo que o pedido do MCP (mcp-catalog.mjs).
+  "rent-guarantee": "perda_rendas",
 };
 
 // Field names already in use, across the PT/EN/NL/DE/FR/market-cluster forms
