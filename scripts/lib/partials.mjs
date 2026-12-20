@@ -100,7 +100,7 @@ CHROME.en.cookie = `<!-- COOKIE CONSENT BANNER -->
   <div class="cookie-banner-content">
     <div class="cookie-banner-text">
       <strong>This site uses cookies</strong>
-      <p>We use cookies to improve your browsing experience. By continuing, you agree to our <a href="/en/privacy-policy/">Privacy Policy</a>.</p>
+      <p>We use essential cookies for the site to work. With your consent, we also use analytics cookies (Google Analytics) to measure traffic. You can accept or reject them. More in our <a href="/en/privacy-policy/">Privacy Policy</a>.</p>
     </div>
     <div class="cookie-banner-actions">
       <button class="cookie-btn cookie-btn-reject" onclick="respondCookies(false)">Reject</button>
@@ -114,7 +114,7 @@ CHROME.nl.cookie = `<!-- COOKIE CONSENT BANNER -->
   <div class="cookie-banner-content">
     <div class="cookie-banner-text">
       <strong>Deze site gebruikt cookies</strong>
-      <p>We gebruiken cookies om uw surfervaring te verbeteren. Door verder te gaan, gaat u akkoord met ons <a href="/politica-de-privacidade/">privacybeleid</a>.</p>
+      <p>We gebruiken noodzakelijke cookies om de site te laten werken. Met uw toestemming gebruiken we ook analytische cookies (Google Analytics) om verkeer te meten. U kunt deze accepteren of weigeren. Meer in ons <a href="/politica-de-privacidade/">privacybeleid</a>.</p>
     </div>
     <div class="cookie-banner-actions">
       <button class="cookie-btn cookie-btn-reject" onclick="respondCookies(false)">Weigeren</button>

@@ -12,6 +12,9 @@
     if (/[?&]nao-contar=1\b/.test(q)) window.localStorage.setItem("ar_analytics_optout", "1");
     if (/[?&]contar=1\b/.test(q)) window.localStorage.removeItem("ar_analytics_optout");
     if (window.localStorage && window.localStorage.getItem("ar_analytics_optout") === "1") return;
+    // Visitors who rejected cookies in the banner are not counted either
+    // (see the privacy policy, section 11).
+    if (window.localStorage && window.localStorage.getItem("cookie_consent") === "rejected") return;
   } catch (_) {}
 
   var sessionKey = "ar_metrics_session_id";

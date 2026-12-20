@@ -834,7 +834,7 @@ const COOKIE_BANNER = `<div class="cookie-banner" id="cookieBanner">
   <div class="cookie-banner-content">
     <div class="cookie-banner-text">
       <strong>Diese Website verwendet Cookies</strong>
-      <p>Wir verwenden Cookies, um Ihr Nutzungserlebnis zu verbessern. Mit der weiteren Nutzung stimmen Sie unserer <a href="/en/privacy-policy">Datenschutzerklärung</a> zu.</p>
+      <p>Wir verwenden notwendige Cookies, damit die Website funktioniert. Mit Ihrer Einwilligung setzen wir außerdem Analyse-Cookies (Google Analytics) zur Messung des Traffics ein. Sie können diese akzeptieren oder ablehnen. Mehr dazu in unserer <a href="/en/privacy-policy">Datenschutzerklärung</a>.</p>
     </div>
     <div class="cookie-banner-actions">
       <button class="cookie-btn cookie-btn-reject" onclick="respondCookies(false)">Ablehnen</button>
