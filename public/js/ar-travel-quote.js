@@ -364,21 +364,36 @@
   ]);
   document.body.appendChild(modal);
   var lastFocus = null;
+  // Phone back button closes the checkout window instead of leaving the page.
+  var histLen = 0;
+  function loadFrame(src) {
+    try { frame.contentWindow.location.replace(src); } catch (e) { frame.src = src; }
+  }
   function openCheckout(embedUrl, url) {
     lastFocus = document.activeElement;
-    frame.src = embedUrl;
+    loadFrame(embedUrl);
+    try {
+      var st = Object.assign({}, history.state || {}, { tqCheckout: true });
+      history.pushState(st, '');
+      histLen = history.length;
+    } catch (e) { histLen = 0; }
     newTab.href = url;
     modal.classList.add('tq-open');
     document.documentElement.style.overflow = 'hidden';
     closeBtn.focus();
   }
-  function closeCheckout() {
+  function closeCheckout(fromHistory) {
+    if (!modal.classList.contains('tq-open')) return;
     modal.classList.remove('tq-open');
-    frame.src = 'about:blank';
+    loadFrame('about:blank');
     document.documentElement.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+    var len = histLen;
+    histLen = 0;
+    if (fromHistory !== true && len && history.state && history.state.tqCheckout && history.length === len) history.back();
   }
-  closeBtn.addEventListener('click', closeCheckout);
+  closeBtn.addEventListener('click', function () { closeCheckout(); });
+  window.addEventListener('popstate', function () { closeCheckout(true); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('tq-open')) closeCheckout(); });
 
   // ---------- events from the HelloSafe checkout (sale confirmed) ----------
