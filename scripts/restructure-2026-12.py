@@ -27,7 +27,8 @@ importing-registering-a-boat-portugal luxury-car-insurance-portugal water-damage
 massage-spa-therapist-liability-insurance-portugal yoga-instructor-liability-insurance-portugal
 family-liability-cover-portugal personal-fraud-and-extortion-cover-portugal uk-owners-spain-90-180-rule-holiday-home-insurance
 art-jewellery-cover-beyond-agreed-value home-insurance-madeira marinas-yachts-portugal-spain
-real-estate-partnerships-commissions'''.split())
+real-estate-partnerships-commissions
+april-international-health-insurance-portugal earthquake-cover-algarve-buildings portuguese-vs-international-health-insurance'''.split())  # last three: restored the same day, they had impressions
 KEEP_PT = set('''seguro-saude-doencas-preexistentes-portugal seguro-responsabilidade-civil-terapeuticas-nao-convencionais
 seguro-carros-classicos-alto-valor-portugal-espanha responsabilidade-civil-massagistas arte-joias-alem-do-valor-acordado
 subseguro-portugal claims-made-rc-profissional allianz-care-vs-cigna-global-seguro-saude-internacional
