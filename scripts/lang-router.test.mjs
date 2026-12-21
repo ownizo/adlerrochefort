@@ -57,8 +57,8 @@ test("explicit ar_lang=pt cookie keeps the visitor on / with the query string in
   assert.equal(res, undefined);
 });
 
-test("Spanish (incl. Latin American) and Italian browsers land on /es/ and /it/", async () => {
-  for (const [al, seg] of [["es-ES,es;q=0.9", "es"], ["es-MX", "es"], ["es-AR,es;q=0.8", "es"], ["es-419", "es"], ["ca-ES", "es"], ["it-IT,it;q=0.9", "it"]]) {
+test("Spanish (incl. Latin American) browsers land on /es/; retired languages fall through to /en/", async () => {
+  for (const [al, seg] of [["es-ES,es;q=0.9", "es"], ["es-MX", "es"], ["es-AR,es;q=0.8", "es"], ["es-419", "es"], ["ca-ES", "es"], ["it-IT,it;q=0.9", "en"], ["fr-FR", "en"]]) {
     const res = await langRouter(request("https://adlerrochefort.com/", { "accept-language": al }), {});
     assert.equal(res.headers.get("location"), `https://adlerrochefort.com/${seg}/`, al);
   }

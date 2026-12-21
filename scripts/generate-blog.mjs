@@ -32,13 +32,16 @@ import { grid, clusteredHome, topicHubLayout, breadcrumbHtml, pagination, metaHe
 
 const PER_PAGE = 12;
 const data = JSON.parse(await readFile(join(ROOT, 'data', 'articles.json'), 'utf8'));
-const CATEGORIES = data.categories.pt;
-const EN_CATEGORIES = data.categories.en;
+// December 2026: the blog keeps a short list of articles, so the category and
+// cluster pages are retired (data/retired-pages.json) and the indexes are a
+// plain list. The copy below stays for reference; nothing is generated from it.
+const CATEGORIES = [];
+const EN_CATEGORIES = [];
 // New PT strategic taxonomy (Private Clients / Riscos Profissionais / Empresas
 // / Guias de Seguros) — separate from CATEGORIES so every existing
 // /blog/categoria/{slug}/ URL keeps working unchanged. See data/articles.json
 // for the article -> cluster assignment (each PT article's `cluster` field).
-const CLUSTERS = data.clusters.pt;
+const CLUSTERS = [];
 
 const byDateDesc = (a, b) => (b.published || '').localeCompare(a.published || '');
 const ptArticles = data.articles.pt.filter((a) => a.status === 'published').sort(byDateDesc);
@@ -334,11 +337,6 @@ const ptPages = await buildListing({
   lang: 'pt',
   cta: CTA_PT,
   collectionName: 'Insights',
-  page1Body: clusteredHome({
-    featured: featuredArticle,
-    clusters: clusterPreview,
-    viewAllHref: '/blog/pagina/2/',
-  }),
 });
 
 // ---------------------------------------------------------------------------

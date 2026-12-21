@@ -56,7 +56,9 @@ function walk(dir, acc = []) {
 }
 
 const retired = retiredPaths();
-const isRetired = (u) => retired.has(norm(u));
+// Whole trees retired in December 2026 (language folders), as path prefixes.
+const prefixes = JSON.parse(readFileSync(join(ROOT, 'data', 'retired-pages.json'), 'utf8')).prefixes || [];
+const isRetired = (u) => retired.has(norm(u)) || prefixes.some((p) => norm(u).startsWith(p));
 const report = { pages: [], sitemap: [], llms: [], links: new Map() };
 
 // 1. Pages
@@ -69,6 +71,13 @@ for (const path of retired) {
     const dir = join(PUB, path);
     if (readdirSync(dir).length === 0) rmSync(dir, { recursive: true });
   }
+}
+
+for (const prefix of prefixes) {
+  const dir = join(PUB, prefix);
+  if (!existsSync(dir)) continue;
+  report.pages.push(prefix);
+  if (!CHECK) rmSync(dir, { recursive: true });
 }
 
 // 2. Sitemaps

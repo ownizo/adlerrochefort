@@ -17,7 +17,7 @@ import { buildQuoteRequestRow } from '../netlify/functions/lib/quote-requests-sy
 
 const html = (url) => readFileSync(`public${url}index.html`, 'utf8');
 const head = (url) => html(url).split('</head>')[0];
-const HAND_BUILT_HUBS = ['/', '/en/', '/nl/', '/fr/', '/de/'];
+const HAND_BUILT_HUBS = ['/', '/en/', '/nl/', '/de/'];
 
 // Nov 2026: the market hubs are now built from scripts/destinations/home-tr/
 // (#310, one-stop-shop on every homepage) and other pages gained questions
