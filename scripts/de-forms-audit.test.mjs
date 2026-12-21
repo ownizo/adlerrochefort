@@ -67,7 +67,9 @@ test('the backend renders the "firma" field with an English label in the notific
 // Oct 2026 (owner decision): long DE forms replaced by an information section
 // (scripts/apply-quote-info.mjs). Pages carrying <!-- ar-quote-info --> no longer
 // have a wizard to audit; the checks below apply only where one remains.
-const replaced = (html) => html.includes('<!-- ar-quote-info -->');
+// Dec 2026: sales pages (scripts/build-sales-pages.py) carry the shared short form;
+// scripts/sales-pages.test.mjs checks them.
+const replaced = (html) => html.includes('<!-- ar-quote-info -->') || html.includes('<!-- ar-sales: ');
 const DEDICATED_WIZARD_PATHS = live([
   'public/de/autoversicherung-portugal/index.html',
   'public/de/berufshaftpflicht-freiberufler-portugal/index.html',
@@ -153,6 +155,7 @@ test('every DE form\'s consent checkbox uses a field name the backend recognizes
 // same ramo promised 48-72h, and the notification email said 24h too.
 test('the DE Therapeuten & Wellness page makes no fixed response-time promise and carries the risk-analysis note', () => {
   const html = readFileSync('public/de/berufshaftpflicht-therapeuten-wellness-portugal/index.html', 'utf8');
+  if (replaced(html)) return;
   assert.match(html, /Antwortzeiten variieren/, 'the page must carry the response-time note');
   assert.doesNotMatch(html, /\b(24|48 bis 72) (Arbeits)?[Ss]tunden/, 'no fixed response-time promise may survive on the page');
 
@@ -207,6 +210,7 @@ test('no two DE forms anywhere in public/ share a form-name, apart from the deli
   const counts = new Map();
   for (const path of [...SHARED_FORM_PATHS, ...DEDICATED_WIZARD_PATHS, ...SINGLE_PAGE_FORM_PATHS]) {
     const html = stripQuick(readFileSync(path, 'utf8'));
+    if (replaced(html)) continue;
     for (const m of html.matchAll(/name="form-name" value="([^"]+)"/g)) {
       counts.set(m[1], (counts.get(m[1]) || 0) + 1);
     }

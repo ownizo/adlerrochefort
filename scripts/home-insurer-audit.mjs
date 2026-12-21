@@ -73,6 +73,9 @@ const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/
 // The only place property insurers may be named on a property page: the institutional block.
 const INSTITUTIONAL = /<section[^>]*class="[^"]*(?:ar-partners-inst|partners-section)[^"]*"[\s\S]*?<\/section>/g;
 
+export const SALES_MARK = /<!-- ar-sales: /;
+const SALES_REASON = 'página de venda com valores reais e requisitos — decisão de Hugo, 21 dez. 2026';
+
 function region(html, idx) {
   const before = html.slice(0, idx);
   if (/<title>[^<]*$/.test(before)) return 'title';
@@ -102,11 +105,14 @@ export function classifyPage(rel, html) {
       // "Allianz Care" etc. never match; Liberty Seguros (motor) is out of scope too
       let cls;
       if (scope === 'health') cls = 'PERMITIDA';
+      // Sales pages (scripts/build-sales-pages.py): Hugo asked for real figures and
+      // eligibility limits on 21 Dec 2026. Insurer names stay forbidden there.
+      else if (re === CONDITIONS && SALES_MARK.test(html)) cls = 'PERMITIDA';
       else if (scope === 'motor' || scope === 'professional') cls = HOME_CTX.test(ctx) ? 'PROIBIDA' : 'PERMITIDA';
       else if (re === CONDITIONS) cls = scope === 'property' ? 'PROIBIDA' : 'REVISAO';
       else if (scope === 'property') cls = 'PROIBIDA';
       else cls = 'REVISAO';
-      const reason = cls === 'PERMITIDA' ? (scope === 'health' ? 'seguro de saúde — modelo editorial próprio, fora do âmbito' : scope === 'motor' ? 'automóvel (clássicos/luxo) — fora do âmbito habitação' : scope === 'professional' ? 'RC profissional — fora do âmbito habitação' : undefined) : undefined;
+      const reason = cls === 'PERMITIDA' ? (scope === 'health' ? 'seguro de saúde — modelo editorial próprio, fora do âmbito' : scope === 'motor' ? 'automóvel (clássicos/luxo) — fora do âmbito habitação' : scope === 'professional' ? 'RC profissional — fora do âmbito habitação' : SALES_MARK.test(html) ? SALES_REASON : undefined) : undefined;
       hits.push({ term: m[0], kind: re === BRANDS ? 'brand' : 'condition', where, cls, ctx: ctx.slice(0, 360), ...(reason ? { reason } : {}) });
     }
   }
@@ -160,6 +166,7 @@ function scanSources() {
         const byCtx = SRC_CTX_ALLOW.find(([r]) => r.test(ctx));
         let cls = 'PROIBIDA', reason;
         if (allow) { cls = 'PERMITIDA'; reason = allow[1]; }
+        else if (re === CONDITIONS && rel.startsWith('scripts/sales/')) { cls = 'PERMITIDA'; reason = SALES_REASON; }
         else if (health) { cls = 'PERMITIDA'; reason = 'saúde — fora do âmbito'; }
         else if (byCtx && !HOME_CTX.test(ctx.replace(byCtx[0], ''))) { cls = 'PERMITIDA'; reason = byCtx[1]; }
         hits.push({ term: m[0], kind: re === BRANDS ? 'brand' : 'condition', line, cls, ...(reason ? { reason } : {}), ctx });

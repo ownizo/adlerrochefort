@@ -26,7 +26,7 @@ const decode = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/
 // Two accordion markups are in use: the hubs' <button class="faq-question">
 // and the cluster pages' <div class="faq-item"><h3>.
 const visibleFaq = (src) =>
-  [...src.split('</head>')[1].matchAll(/<button class="faq-question"[^>]*>\s*([\s\S]*?)\s*<span class="faq-question-icon"|<div class="faq-item">\s*<h3>([\s\S]*?)<\/h3>/g)]
+  [...src.split('</head>')[1].replace(/<summary>([\s\S]*?)<\/summary>/g, (m, q) => (src.includes('<!-- ar-sales: ') ? `<div class="faq-item"><h3>${q}</h3>` : m)).matchAll(/<button class="faq-question"[^>]*>\s*([\s\S]*?)\s*<span class="faq-question-icon"|<div class="faq-item">\s*<h3>([\s\S]*?)<\/h3>/g)]
     .map((m) => decode((m[1] ?? m[2]).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()));
 
 for (const market of MARKETS) {

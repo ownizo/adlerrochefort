@@ -27,7 +27,9 @@ function sharedFormPages(market) {
   // Nov 2026 (#310, one-stop-shop on every homepage): the hub carries the
   // "<key>-free-analysis" hero form instead, checked separately below.
   // Retired pages are deleted on every build and are not checked.
-  return market.pages.filter((p) => !p.wizard && p.url !== hubUrl(market) && !isRetired(p.url));
+  return market.pages.filter((p) => !p.wizard && p.url !== hubUrl(market) && !isRetired(p.url)
+    // Dec 2026: sales pages have their own short form, see sales-pages.test.mjs.
+    && !readFileSync(`public${p.url}index.html`, 'utf8').includes('<!-- ar-sales: '));
 }
 
 function formBlock(url) {

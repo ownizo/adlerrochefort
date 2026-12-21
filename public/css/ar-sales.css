@@ -1,0 +1,87 @@
+/* Sales pages (scripts/build-sales-pages.py), December 2026. Self-contained:
+   every selector is scoped to .ars, on top of ar-theme.css. */
+.ars{--o:#FF6300;--ink:#161616;--ink2:rgba(22,22,22,.68);--line:rgba(0,0,0,.1);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);padding:0 16px 40px;box-sizing:border-box}
+.ars *,.ars *:before,.ars *:after{box-sizing:border-box}
+html body .ars p,html body .ars li,html body .ars td,html body .ars th{font-size:16px;line-height:1.6;margin:0;color:inherit;text-align:left;font-family:inherit}
+.ars a{color:#B84700;text-underline-offset:3px}
+.ars-crumb{max-width:1180px;margin:14px auto 10px;font-size:13px;color:var(--ink2)}
+.ars-crumb a{color:inherit;text-decoration:none}
+.ars-crumb span{margin:0 8px}
+html body .ars .ars-hero{background:#292929;color:#fff;border-radius:40px;padding:64px 48px;margin:0 auto}
+.ars-hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+html body .ars p.ars-eyebrow{font-size:13px;font-weight:600;color:#FF8A3D;margin:0 0 18px}
+html body .ars h1{font-size:clamp(30px,4.1vw,50px);line-height:1.08;letter-spacing:-.035em;margin:0 0 20px;color:#fff;text-align:left;text-wrap:balance}
+html body .ars p.ars-sub{font-size:18px;line-height:1.6;color:rgba(255,255,255,.82);margin:0 0 28px;max-width:56ch}
+.ars-prices{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 30px}
+.ars-price{border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:16px 20px;flex:1 1 230px;min-width:0}
+html body .ars .ars-price span{display:block;font-size:14px;color:rgba(255,255,255,.72);line-height:1.45}
+html body .ars .ars-price strong{display:block;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.02em;color:#fff;margin:4px 0}
+html body .ars a.ars-btn{display:inline-block;background:var(--o);color:#161616;font-weight:600;font-size:16px;border-radius:999px;padding:15px 28px;text-decoration:none}
+html body .ars a.ars-btn:hover{background:#FF8A3D}
+.ars-trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 0;padding:0;list-style:none}
+html body .ars .ars-trust li{font-size:13.5px;color:rgba(255,255,255,.7)}
+html body .ars .arsf.ars-form{background:#fff;color:var(--ink);border:0;border-radius:28px;padding:28px;margin:0}
+html body .ars .ars-form h2{font-size:23px;line-height:1.2;margin:0 0 8px;color:var(--ink);text-align:left}
+html body .ars .ars-form p.arsf-sub{font-size:14.5px;color:var(--ink2);margin:0 0 18px}
+.ars-form .f{margin:0 0 13px}
+html body .ars .ars-form label{display:block;font-size:13.5px;font-weight:600;margin:0 0 5px;color:var(--ink);text-transform:none;letter-spacing:0}
+html body .ars .ars-form input:not([type=checkbox]),html body .ars .ars-form textarea{display:block;width:100%;font:400 16px/1.4 'Inter',sans-serif;padding:12px 14px;border:1px solid #CFCBC7;border-radius:12px;background:#fff;color:var(--ink);margin:0}
+html body .ars .ars-form textarea{min-height:92px;resize:vertical}
+html body .ars .ars-form :is(input,textarea,button):focus-visible,html body .ars a:focus-visible{outline:3px solid #FF8A3D;outline-offset:2px}
+html body .ars .ars-form label.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;line-height:1.45;margin:0 0 12px}
+html body .ars .ars-form label.ok input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0}
+html body .ars .ars-form button{width:100%;border:0;border-radius:999px;background:var(--o);color:#161616;font:600 16px/1 'Inter',sans-serif;padding:17px 20px;cursor:pointer;margin:4px 0 0}
+html body .ars .ars-form button:hover{background:#FF8A3D}
+html body .ars .ars-author{display:flex;gap:14px;align-items:center;max-width:1180px;margin:16px auto;background:#fff;border-radius:20px;padding:16px 22px}
+.ars-author img{width:48px;height:48px;border-radius:50%;flex:0 0 auto}
+html body .ars .ars-author p{font-size:14px;line-height:1.5;color:var(--ink2)}
+.ars-in{max-width:1180px;margin:0 auto}
+html body .ars .ars-block{background:#fff;border-radius:40px;padding:56px 48px;margin:16px auto;border:0}
+html body .ars .ars-block.alt{background:#F6F5F3}
+html body .ars h2{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.03em;margin:0 0 16px;color:var(--ink);text-align:left;text-wrap:balance}
+html body .ars h3{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink);text-align:left}
+html body .ars p.lead{font-size:17px;max-width:68ch;margin:0 0 22px;color:var(--ink2)}
+html body .ars p.after{font-size:15.5px;max-width:74ch;margin:20px 0 0;color:var(--ink2)}
+.ars-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.ars ul.tick{list-style:none;margin:0;padding:0}
+html body .ars ul.tick li{position:relative;padding:11px 0 11px 34px;border-top:1px solid var(--line)}
+.ars ul.tick li:before{content:"";position:absolute;left:4px;top:17px;width:14px;height:8px;border-left:2.5px solid #2E7D4F;border-bottom:2.5px solid #2E7D4F;transform:rotate(-45deg)}
+.ars ul.tick.no li:before{content:"×";border:0;transform:none;top:8px;left:4px;width:auto;height:auto;font-size:22px;line-height:1.3;color:#B3261E}
+.ars-tw{overflow-x:auto}
+.ars table{width:100%;border-collapse:collapse;margin:0;background:none}
+html body .ars :is(td,th){padding:13px 18px 13px 0;border:0;border-top:1px solid var(--line);vertical-align:top;background:none;font-variant-numeric:tabular-nums}
+html body .ars thead th{border-top:0;font-size:14px;font-weight:600;color:var(--ink2)}
+html body .ars tbody th{font-weight:500;width:42%}
+.ars-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.ars-ex>div{border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;background:#fff}
+html body .ars .ars-ex p{color:var(--ink2);font-size:15.5px}
+html body .ars .ars-ex p.v{margin-top:auto;padding-top:18px;font-size:21px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+html body .ars p.note{font-size:13.5px;line-height:1.55;color:var(--ink2);margin:22px 0 0;max-width:86ch}
+.ars details{border-top:1px solid var(--line)}
+.ars details:last-of-type{border-bottom:1px solid var(--line)}
+html body .ars summary{cursor:pointer;font-size:17px;font-weight:600;line-height:1.4;padding:17px 34px 17px 0;list-style:none;position:relative}
+.ars summary::-webkit-details-marker{display:none}
+.ars summary:after{content:"+";position:absolute;right:6px;top:13px;font-size:24px;font-weight:400}
+.ars details[open] summary:after{content:"–"}
+html body .ars details p{padding:0 34px 18px 0;color:var(--ink2);max-width:74ch}
+.ars-links{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+html body .ars .ars-links a{display:block;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;color:var(--ink);text-decoration:none;background:#fff}
+html body .ars .ars-links a:hover{border-color:var(--o)}
+.ars-rel{margin-top:36px}
+html body .ars .ars-end{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;background:#292929;color:#fff;border-radius:40px;padding:44px 48px;margin:16px auto}
+html body .ars .ars-end h2{color:#fff;margin:0}
+/* inserted into existing pages (international health) */
+html body .ars-gate{background:#fff;border:2px solid #FF6300;border-radius:24px;padding:26px 28px;margin:18px auto;max-width:1180px;font-family:'Inter',sans-serif;color:#161616;text-align:left}
+html body .ars-gate h2{font-size:23px;line-height:1.25;margin:0 0 10px;color:#161616;text-align:left}
+html body .ars-gate p{font-size:16px;line-height:1.6;margin:0 0 14px;color:rgba(22,22,22,.78);max-width:78ch;text-align:left}
+html body .ars-gate table{width:100%;border-collapse:collapse;margin:6px 0 12px}
+html body .ars-gate :is(td,th){font-size:15px;line-height:1.5;text-align:left;padding:10px 14px 10px 0;border:0;border-top:1px solid rgba(0,0,0,.1);background:none;color:#161616;font-weight:400}
+html body .ars-gate td:last-child{white-space:nowrap;font-weight:600}
+html body .ars-gate .row{display:flex;flex-wrap:wrap;gap:12px}
+html body .ars-gate a.b1,html body .ars-gate a.b2{display:inline-block;border-radius:999px;padding:13px 24px;font-size:15.5px;font-weight:600;text-decoration:none;color:#161616}
+html body .ars-gate a.b1{background:#FF6300}
+html body .ars-gate a.b2{border:1px solid #161616}
+@media(max-width:900px){.ars-hero-in{grid-template-columns:minmax(0,1fr);gap:36px}.ars-two{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-width:640px){.ars{padding:0 10px 30px}html body .ars .ars-hero{border-radius:28px;padding:34px 20px 22px}html body .ars .ars-block,html body .ars .ars-end{border-radius:28px;padding:36px 20px}html body .ars .arsf.ars-form{padding:22px 18px;border-radius:22px}
+ .ars table.wide thead{display:none}.ars table.wide,.ars table.wide tbody,.ars table.wide tr{display:block}html body .ars table.wide tr{border-top:1px solid var(--line);padding:12px 0}html body .ars table.wide :is(td,th){display:block;width:auto;border:0;padding:2px 0}html body .ars table.wide td:before{content:attr(data-h) ": ";color:var(--ink2)}
+ html body .ars-gate{padding:22px 18px}}
