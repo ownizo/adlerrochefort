@@ -71,7 +71,7 @@ html body .ars .ars-links a:hover{border-color:var(--o)}
 html body .ars .ars-end{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;background:#292929;color:#fff;border-radius:40px;padding:44px 48px;margin:16px auto}
 html body .ars .ars-end h2{color:#fff;margin:0}
 /* inserted into existing pages (international health) */
-html body .ars-gate{background:#fff;border:2px solid #FF6300;border-radius:24px;padding:26px 28px;margin:18px auto;max-width:1180px;font-family:'Inter',sans-serif;color:#161616;text-align:left}
+html body .ars-gate{background:#fff;border:2px solid #FF6300;border-radius:24px;padding:26px 28px;margin:18px auto;box-sizing:border-box;width:calc(100% - 32px);max-width:1180px;font-family:'Inter',sans-serif;color:#161616;text-align:left}
 html body .ars-gate h2{font-size:23px;line-height:1.25;margin:0 0 10px;color:#161616;text-align:left}
 html body .ars-gate p{font-size:16px;line-height:1.6;margin:0 0 14px;color:rgba(22,22,22,.78);max-width:78ch;text-align:left}
 html body .ars-gate table{width:100%;border-collapse:collapse;margin:6px 0 12px}

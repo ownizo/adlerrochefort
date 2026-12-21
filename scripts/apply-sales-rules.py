@@ -5,7 +5,7 @@
 - Homes: no minimum rebuild value any more (the old 700.000 EUR threshold)."""
 import glob, os, re
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public'))
-CSS = '<link rel="stylesheet" href="/css/ar-sales.css?v=20261221">'
+CSS = '<link rel="stylesheet" href="/css/ar-sales.css?v=20261221b">'
 rd = lambda f: open(f, encoding='utf-8').read()
 def wr(f, s): open(f, 'w', encoding='utf-8').write(s)
 def put(f, key, block, after):

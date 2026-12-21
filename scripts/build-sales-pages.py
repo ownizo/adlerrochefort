@@ -17,7 +17,7 @@ from ui import UI, FORM
 O = 'https://adlerrochefort.com'
 LANGS = ['pt', 'en', 'es', 'de', 'nl']
 HL = dict(pt='pt-PT', en='en-GB', es='es', de='de', nl='nl')
-CSS = '<link rel="stylesheet" href="/css/ar-sales.css?v=20261221">'
+CSS = '<link rel="stylesheet" href="/css/ar-sales.css?v=20261221b">'
 D = dict(pt='/destinos/', en='/en/destinations/', es='/es/destinos/', de='/de/destinationen/', nl='/nl/bestemmingen/')
 DP = [('lisboa','Lisboa'),('cascais-sintra','Cascais, Sintra'),('comporta-melides','Comporta, Melides'),('quinta-do-lago-vale-do-lobo-vilamoura','Quinta do Lago, Vale do Lobo, Vilamoura'),('porto-douro','Porto, Douro'),('madeira','Madeira')]
 DS = [('marbella-benahavis-sotogrande','Marbella, Sotogrande'),('mallorca','Mallorca'),('ibiza','Ibiza'),('barcelona-costa-brava-sitges','Barcelona, Costa Brava, Sitges'),('javea-moraira-altea','Jávea, Moraira, Altea'),('madrid','Madrid')]
