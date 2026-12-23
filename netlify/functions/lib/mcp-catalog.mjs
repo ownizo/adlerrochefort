@@ -524,17 +524,116 @@ export const ABOUT_TOOL = {
 };
 
 // -----------------------------------------------------------------------------
-// Variante sem saúde (adlerrochefort.com/mcp/chatgpt).
+// Variante sem saúde e com dados mínimos (/mcp e /mcp/chatgpt).
 //
 // A revisão da OpenAI recusou a app do ChatGPT por incluir pedidos de cotação
 // de seguros de saúde ("healthcare workflow"). Esta variante retira os produtos
-// de saúde, as seguradoras só de saúde e a certificação de saúde. O endpoint
-// /mcp (Claude e restantes diretórios) mantém o catálogo completo.
+// de saúde, as seguradoras só de saúde e a certificação de saúde. O catálogo
+// completo fica em /mcp/completo.
 // -----------------------------------------------------------------------------
 
 const HEALTH_ONLY_INSURERS = new Set(["Allianz Care", "Médis", "MGEN", "ASISA", "Cigna Global", "APRIL International"]);
 
-export const PRODUCTS_NO_HEALTH = PRODUCTS.filter((p) => p.ramo !== "saude");
+// Dados mínimos no /mcp público (23 dez. 2026). O scan da OpenAI bloqueia
+// ferramentas que peçam identificadores oficiais (NIF/NIE/DNI, carta de
+// condução) ou mais dados do que uma primeira análise exige. Esses dados são
+// pedidos depois, por email, pela Adler & Rochefort. /mcp/completo não muda.
+const omit = (props, keys) => Object.fromEntries(Object.entries(props).filter(([k]) => !keys.includes(k)));
+const omitIn = (schema, keys, extra = {}) => ({ ...schema, properties: { ...omit(schema.properties, keys), ...extra } });
+
+const LOCALIDADE = (what) => s(`Localidade e código postal ${what} (sem rua nem número).`);
+const JEWEL_KEYS = ["incluir_joias", "joias_valor_total", "joias_pecas_principais"];
+const HOME_OMIT = ["morada_imovel", "referencia_catastral", "tem_anexos", "joias_pecas_principais"];
+const homeBlock = (description, extraOmit = []) =>
+  obj({ localidade_imovel: LOCALIDADE("do imóvel"), ...omit(HOME_RISK, [...HOME_OMIT, ...extraOmit]) }, description);
+
+const DRIVER_MIN = obj(
+  {
+    idade: n("Idade."),
+    anos_experiencia_conducao: n("Anos de experiência de condução."),
+    relacao_com_tomador: DRIVER.properties.relacao_com_tomador,
+  },
+  "Um condutor, sem nome nem documentos."
+);
+
+const LATER_NOTICE = "Any further details or documents needed to finalise the proposal are requested later by email, directly by Adler & Rochefort, not in this conversation.";
+
+const MINIMAL = {
+  habitacao_alto_valor: {
+    description:
+      "Submits a quote request for high-value home insurance in Portugal or Spain (main residence or holiday home) to Adler & Rochefort, an ASF-registered insurance agent, and returns a request code. Optional fields describe the risk to be priced: town, property type, size, year built, security, occupancy, building and contents values, optional jewellery value, claims history and current insurer. Only name, email and privacy consent are required, plus the country. No price is returned: the proposal is prepared by a person.",
+    properties: (p) => ({
+      localidade_imovel: LOCALIDADE("do imóvel"),
+      ...omit(p, [...HOME_OMIT, "nif", "data_nascimento", "profissao"]),
+    }),
+  },
+  automovel_classico: {
+    description:
+      "Submits a quote request for classic and collector car insurance (own damage; liability is a separate policy) in Portugal or Spain, and returns a request code. Optional fields describe the risk to be priced: each vehicle, town and type of garage, age and driving experience of the drivers, claims history and, for Spain, the cover option (parking only, or parking and driving) and excess. Only name, email and privacy consent are required, plus the country. No price is returned.",
+    properties: (p) => ({
+      localidade_garagem: LOCALIDADE("onde os veículos ficam guardados"),
+      ...omit(p, ["nif", "morada_tomador", "morada_guarda"]),
+      veiculos: { ...p.veiculos, items: omitIn(p.veiculos.items, ["matricula"]) },
+      condutores: arr(DRIVER_MIN, "Condutores."),
+    }),
+  },
+  automovel_alto_valor: {
+    description:
+      "Submits a quote request for agreed-value own-damage insurance on recent high-value cars, and returns a request code. Portugal: up to EUR 200,000 the policy requires home insurance, described in the optional `habitacao` block; above that it is standalone. Spain: from EUR 200,000. Liability is always a separate policy. Optional fields describe the risk to be priced: vehicles, town and type of garage, age and driving experience of the drivers, residence and claims history. Only name, email and privacy consent are required, plus the country. No price is returned.",
+    properties: (p) => ({
+      localidade_garagem: LOCALIDADE("onde o veículo fica guardado"),
+      ...omit(p, ["nif", "empresa_nome_nif", "morada_tomador", "morada_guarda"]),
+      veiculos: {
+        ...p.veiculos,
+        items: omitIn(p.veiculos.items, ["matricula", "numero_quadro_vin", "matricula_estrangeira_dav", "data_matricula_no_pais"], {
+          matricula_nacional: b("A matrícula é do país do risco?"),
+        }),
+      },
+      condutores: arr(DRIVER_MIN, "Condutor designado e condutores adicionais."),
+      habitacao: homeBlock("Só PT, veículos até 200.000 €: dados da habitação a segurar."),
+    }),
+  },
+  joias_relogios: {
+    description:
+      "Submits a quote request for jewellery and watch insurance (all risks), and returns a request code. Spain: standalone policy. Portugal: jewellery is insured only together with home insurance, described in the `habitacao` block. Optional fields describe the risk to be priced: town, each item with category and value, loss history and security measures. Only name, email and privacy consent are required, plus the country. No price is returned.",
+    properties: (p) => ({
+      localidade_risco: LOCALIDADE("onde os bens ficam guardados"),
+      ...omit(p, ["nif", "profissao", "morada_risco", "segurado_adicional", "pessoal_servico"]),
+      habitacao: homeBlock("Só PT: dados da habitação a segurar em conjunto com as joias.", JEWEL_KEYS),
+    }),
+  },
+  rc_profissional: {
+    description:
+      "Submits a quote request for professional liability insurance in Portugal or Spain, and returns a request code. Covers massage therapists, therapists, yoga, Pilates and tai chi instructors, doctors, lawyers, psychologists, IT professionals and other activities. Optional fields describe the professional activity to be priced: training, places of work, turnover, staff, limit wanted, claims history and activity-specific details. Minimum limit EUR 250,000. Only name, email, privacy consent, country and activity are required. No price is returned.",
+    properties: (p) => ({
+      ...omit(p, ["nif", "morada", "empresa_nome_nif"]),
+      medico: omitIn(p.medico, ["numero_ordem"]),
+      advogado: omitIn(p.advogado, ["numero_cedula"], { sociedade: s("Exerce sozinho ou em sociedade.") }),
+      psicologo: omitIn(p.psicologo, ["numero_cedula"]),
+    }),
+  },
+  perda_rendas: {
+    description:
+      "Submits a quote request for landlord rent guarantee insurance in Portugal, and returns a request code. Cover: 12 months of rent with a 2-month excess, legal protection up to EUR 3,000, vandalism up to EUR 3,000 with a EUR 300 excess; maximum insurable rent EUR 3,000 per month. Commercial, rural, seasonal, second-home, room and sublet tenancies are excluded. Optional fields describe the risk to be priced: town, rent, tenancy dates, and the type of employment and income of tenants and guarantor, without names or identification. Only name, email and privacy consent of the landlord are required. No price is returned.",
+    properties: (p) => ({
+      localidade_imovel: LOCALIDADE("do imóvel"),
+      ...omit(p, ["nif", "data_nascimento", "morada_senhorio", "morada_imovel"]),
+      inquilinos: arr({ ...omitIn(p.inquilinos.items, ["nif", "nome_completo", "atividade_setor"]), description: "Um inquilino, sem nome nem identificação." }, "Inquilinos."),
+      fiador: { ...omitIn(p.fiador, ["nif", "nome_completo", "relacao_inquilino"]), description: "Fiador, se existir, sem nome nem identificação." },
+    }),
+  },
+};
+
+export const PRODUCTS_NO_HEALTH = PRODUCTS.filter((p) => p.ramo !== "saude").map((p) => {
+  const m = MINIMAL[p.produto];
+  if (!m) throw new Error(`mcp-catalog: ${p.produto} sem versão de dados mínimos`);
+  return {
+    ...p,
+    description: m.description,
+    notices: [...p.notices.filter((x) => !/will later ask/.test(x)), LATER_NOTICE],
+    properties: m.properties(p.properties),
+  };
+});
 
 export const ABOUT_NO_HEALTH = {
   ...ABOUT,
@@ -544,8 +643,8 @@ export const ABOUT_NO_HEALTH = {
 };
 
 export const SERVER_INSTRUCTIONS_NO_HEALTH =
-  "Adler & Rochefort is an insurance agent registered with the Portuguese supervisor ASF (no. 425591790/3) and authorised in Spain (LPS). " +
-  "The solicitar_cotacao_* tools submit quote requests for property, vehicles, valuables, professional liability and rent guarantee insurance that a person at Adler & Rochefort analyses; only name, email and privacy consent are required, other fields are optional, no prices are returned, and bank details, document copies and other sensitive personal data are not accepted. " +
-  "Each request returns a code; consultar_estado_pedido returns its stage from the code and the client's email. " +
-  "comparar_seguro_viagem returns live travel insurance prices from the HelloSafe marketplace; detalhes_oferta_viagem and link_compra_seguro_viagem give cover details and a HelloSafe purchase link. " +
+  "Insurance quote requests in Portugal and Spain, and travel insurance comparison, from Adler & Rochefort, an insurance agent registered with the Portuguese supervisor ASF (no. 425591790/3). " +
+  "The solicitar_cotacao_* tools submit a request for home, car, jewellery, professional liability or rent guarantee insurance. A person prepares the proposal, so no price is returned. Name, email and privacy consent are required; the other fields describe the risk and are optional. " +
+  "Each request returns a code. consultar_estado_pedido returns the stage of a request from its code and email. " +
+  "comparar_seguro_viagem returns live travel insurance prices from the HelloSafe marketplace; detalhes_oferta_viagem returns the cover of an offer and link_compra_seguro_viagem returns its HelloSafe purchase link. " +
   "sobre_adler_rochefort returns the company's registration and credentials.";

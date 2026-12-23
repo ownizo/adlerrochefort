@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PRODUCTS, productInputSchema, STATUS_STEPS } from "./mcp-catalog.mjs";
+import { PRODUCTS, PRODUCTS_NO_HEALTH, productInputSchema, STATUS_STEPS } from "./mcp-catalog.mjs";
 import { buildMcpRow, sanitize, statusView, generateCodigo, isCodigo, RequestError, computeAlerts } from "./mcp-requests.mjs";
 
 const byProduto = (p) => PRODUCTS.find((x) => x.produto === p);
@@ -89,4 +89,30 @@ test("clássico PT posterior a 2000 gera alerta sem bloquear", () => {
   assert.ok(a.some((x) => x.includes("posterior a 2000")));
   assert.equal(computeAlerts(prod, { pais: "PT", veiculos: [{ ano: 2000 }] }).some((x) => x.includes("2000")), false);
   assert.equal(computeAlerts(prod, { pais: "ES", veiculos: [{ ano: 2003 }] }).some((x) => x.includes("2000")), false);
+});
+
+test("/mcp público não pede identificadores oficiais, moradas completas nem dados de terceiros", () => {
+  const keys = [];
+  const walk = (x) => {
+    for (const [k, v] of Object.entries(x?.properties || {})) { keys.push(k); walk(v); }
+    if (x?.items) walk(x.items);
+  };
+  assert.equal(PRODUCTS_NO_HEALTH.length, 6);
+  for (const p of PRODUCTS_NO_HEALTH) {
+    const schema = productInputSchema(p);
+    walk(schema);
+    for (const r of schema.required) assert.ok(schema.properties[r], r);
+    assert.ok(!/\b(NIF|NIE|DNI|NIPC|CIF|VIN|passaporte|passport|licen[cs]e)\b|carta de condução|cédula/i.test(JSON.stringify(schema) + p.description), p.tool);
+    assert.ok(!/passport|\bID\b|IBAN|licence/i.test(p.notices.join(" ")), p.tool);
+  }
+  for (const bad of ["nif", "empresa_nome_nif", "numero_carta", "numero_cedula", "numero_ordem", "numero_quadro_vin", "matricula", "data_nascimento", "nacionalidade", "referencia_catastral"]) assert.ok(!keys.includes(bad), bad);
+  assert.ok(!keys.some((k) => k.startsWith("morada")));
+});
+
+test("/mcp público descarta um NIF enviado na mesma pelo assistente", () => {
+  const p = PRODUCTS_NO_HEALTH.find((x) => x.produto === "automovel_classico");
+  const row = buildMcpRow(p, { ...contact, pais: "PT", nif: "123", condutores: [{ idade: 45, numero_carta: "L-1" }], veiculos: [{ ano: 2003 }] }, { codigo: "AR-EEEEEE" });
+  assert.equal(row.dados_comuns.nif, undefined);
+  assert.deepEqual(row.dados_risco.condutores, [{ idade: 45 }]);
+  assert.match(row.notas_internas, /posterior a 2000/);
 });
