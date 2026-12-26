@@ -93,6 +93,7 @@ test('RC pillar "Antes de preencher" boxes never name a capital figure', () => {
   const failures = [];
   for (const path of RC_PILLAR_PATHS_WITH_BOX) {
     const html = readFileSync(path, 'utf8');
+    if (html.includes('<!-- ar-sales: ')) continue; // Dec 2026: see sales-pages.test.mjs
     const box = html.match(/<h3>Antes de preencher<\/h3>\s*(?:<p>.*?<\/p>\s*)+<\/div>/s)?.[0];
     if (!box) { failures.push(`${path}: missing "Antes de preencher" box`); continue; }
     if (/\b\d[\d.]*\s*€/.test(box)) failures.push(`${path}: box names a capital figure`);
@@ -122,7 +123,7 @@ test('every RC pillar wizard collects the complete common field set, with no cap
     const html = readFileSync(path, 'utf8');
     // Oct 2026 (owner decision): wizards replaced by an information section
     // (scripts/apply-quote-info.mjs); only pages that still have one are audited.
-    if (html.includes('<!-- ar-quote-info -->')) continue;
+    if (html.includes('<!-- ar-quote-info -->') || html.includes('<!-- ar-sales: ')) continue;
     const dom = new JSDOM(html);
     const form = dom.window.document.querySelector('form[data-wizard]');
     if (!form) { failures.push(`${path}: no data-wizard form`); continue; }

@@ -28,7 +28,7 @@ const CAT_ZORG = { name: 'Zorg', url: '/nl/verzekeringen-portugal/#zorg' };
 // ---------------------------------------------------------------------------
 const EVENREDIGHEID_TOTAAL_VERLIES = {
   slug: 'evenredigheidsregel-totaal-verlies-portugal',
-  ctaRoutesTo: '/nl/woonverzekering-portugal/?source=blog%3Aevenredigheidsregel-totaal-verlies-portugal#offerte',
+  ctaRoutesTo: '/nl/woonverzekering-portugal/?source=blog%3Aevenredigheidsregel-totaal-verlies-portugal#pedido',
   url: '/nl/evenredigheidsregel-totaal-verlies-portugal/',
   title: 'De evenredigheidsregel bij totaal verlies in Portugal | Adler & Rochefort',
   description:
@@ -137,7 +137,7 @@ const EVENREDIGHEID_TOTAAL_VERLIES = {
 // ---------------------------------------------------------------------------
 const AARDBEVING = {
   slug: 'aardbevingsdekking-portugal',
-  ctaRoutesTo: '/nl/woonverzekering-portugal/?source=blog%3Aaardbevingsdekking-portugal#offerte',
+  ctaRoutesTo: '/nl/woonverzekering-portugal/?source=blog%3Aaardbevingsdekking-portugal#pedido',
   url: '/nl/aardbevingsdekking-portugal/',
   title: 'Aardbevingsdekking in Portugal: wat het dekt en waarom het in de Algarve telt | Adler & Rochefort',
   description:
@@ -433,7 +433,7 @@ const SCHADE_BETWISTEN = {
 // ---------------------------------------------------------------------------
 const VVE = {
   slug: 'vve-verzekering-portugal',
-  ctaRoutesTo: '/nl/woonverzekering-portugal/?source=blog%3Avve-verzekering-portugal#offerte',
+  ctaRoutesTo: '/nl/woonverzekering-portugal/?source=blog%3Avve-verzekering-portugal#pedido',
   url: '/nl/vve-verzekering-portugal/',
   title: 'VvE-verzekering in Portugal: waar de gebouwenpolis eindigt en u begint | Adler & Rochefort',
   description:

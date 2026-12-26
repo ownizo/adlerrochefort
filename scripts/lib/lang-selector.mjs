@@ -87,7 +87,7 @@ const CATALOG = [
 ];
 
 /** The hand-built language sections, always offered. */
-const STATIC_KEYS = new Set(['pt', 'en', 'nl', 'fr', 'de']);
+const STATIC_KEYS = new Set(['pt', 'en', 'nl', 'de']);
 
 /** Every catalogued language, registered or not — for tooling only. */
 export const LANG_CATALOG = CATALOG;

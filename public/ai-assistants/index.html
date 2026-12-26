@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adler &amp; Rochefort for AI assistants — MCP server for insurance quotes</title>
-<meta name="description" content="Public MCP server of Adler & Rochefort, ASF-registered insurance agent in Portugal and Spain: request insurance quotes, track their status and compare live travel insurance prices from any AI assistant.">
+<meta name="description" content="Public MCP server of Adler & Rochefort, ASF-registered insurance agent in Portugal and Spain: request insurance quotes and track their status from any AI assistant.">
 <link rel="canonical" href="https://adlerrochefort.com/ai-assistants/">
 <link rel="icon" href="/images/favicon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
@@ -27,6 +27,7 @@
   .note { border-left:3px solid var(--gold); padding:8px 14px; background:#fff; }
   footer { font-size:.85rem; color:#5b6678; max-width:860px; margin:0 auto; padding:0 20px 40px; }
 </style>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 <header><a href="/">ADLER &amp; ROCHEFORT</a></header>
@@ -49,9 +50,6 @@
       <tr><td><code>solicitar_cotacao_joias_relogios</code></td><td>Quote request for jewellery and watches (standalone in Spain; with home insurance in Portugal).</td><td>Portugal, Spain</td></tr>
       <tr><td><code>solicitar_cotacao_rc_profissional</code></td><td>Quote request for professional liability: therapists, yoga and Pilates instructors, doctors, lawyers, psychologists, IT and more.</td><td>Portugal, Spain</td></tr>
       <tr><td><code>solicitar_cotacao_perda_rendas</code></td><td>Quote request for landlord rent guarantee insurance: up to 12 months of unpaid rent, eviction handled by the insurer's lawyers. <a href="/en/rent-guarantee-insurance-portugal/">Product page</a>.</td><td>Portugal</td></tr>
-      <tr><td><code>comparar_seguro_viagem</code></td><td>Live travel insurance quotes from several insurers (HelloSafe marketplace), for travellers resident in any country.</td><td>Any</td></tr>
-      <tr><td><code>detalhes_oferta_viagem</code></td><td>Full cover details of one travel insurance offer: guarantees, excesses, IPID and policy terms.</td><td>Any</td></tr>
-      <tr><td><code>link_compra_seguro_viagem</code></td><td>Purchase link for the chosen travel offer. The traveller enters their details and pays on HelloSafe; nothing is charged by the tool.</td><td>Any</td></tr>
       <tr><td><code>consultar_estado_pedido</code></td><td>Returns the current stage of a request and a progress bar, using the request code and the client's email.</td><td>—</td></tr>
       <tr><td><code>sobre_adler_rochefort</code></td><td>Registration, insurers we work with, languages and certifications.</td><td>—</td></tr>
     </tbody>
@@ -64,20 +62,51 @@
     <li>The client can ask their assistant for the status at any time. Stages: request received, waiting for information from the client, under analysis, waiting for the insurer's reply, proposal sent, waiting for documents to issue the policy, policy issued.</li>
     <li>If we need more information, the client receives one email listing exactly what is missing.</li>
   </ol>
-  <p>Travel insurance works differently: <code>comparar_seguro_viagem</code> returns live prices and the traveller buys directly from HELLO SAFE SAS (HelloSafe), insurance broker, ORIAS 21008038, which handles payment, personal data and after-sales service. Adler &amp; Rochefort is paid a commission by HelloSafe; the traveller pays the same price.</p>
-  <p class="note">For every other product the server never quotes prices, never collects bank details, copies of documents or other sensitive personal data, and never sells insurance on the spot. Documents are requested later, directly by Adler &amp; Rochefort.</p>
+  <p class="note">The server never quotes prices, never collects bank details, copies of documents or other sensitive personal data, and never sells insurance on the spot. Documents are requested later, directly by Adler &amp; Rochefort.</p>
 
   <h2>Example prompts</h2>
   <ul>
     <li>"I need insurance for my villa in Lagos, Portugal — it's our main home, built in 2015, about 400 m²."</li>
     <li>"Get me a quote to insure a 2023 Porsche 911 GT3 worth €250,000 in Marbella."</li>
-    <li>"Compare travel insurance for two adults living in Portugal going to Japan from 3 to 17 March."</li>
     <li>"What's the status of my insurance request AR-7K3P9Q? My email is …"</li>
   </ul>
 
   <h2>Data and privacy</h2>
   <p>Data sent through the server is used only to prepare the requested proposal, under our <a href="/politica-de-privacidade/">privacy policy</a>. Fields that a tool does not declare are discarded on receipt. Contact: <a href="mailto:insurance@adlerrochefort.com">insurance@adlerrochefort.com</a>.</p>
+<!-- ar-lead --><div class="ars" style="max-width:760px;margin:40px auto"><div class="arsf ars-form" id="pedido" data-arqc="sales_page" data-thanks="Thank you. We have your request and will reply by email. The analysis can take up to 7 working days." data-err="Sending failed. Please try again or message us on WhatsApp: +351 928 226 570.">
+      <h2>Ask for your quote</h2>
+      <p class="arsf-sub">A name and an email are enough to start. The analysis can take up to 7 working days.</p>
+      <form name="quote-blog" method="POST" action="/en/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="quote-blog"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="utm_term" value=""><input type="hidden" name="tipo-seguro" value="Private client (high-value home, art, cars)"><input type="hidden" name="source" value="sales:ai-assistants"><input type="hidden" name="source_url" value="https://adlerrochefort.com/ai-assistants/"><input type="hidden" name="subject" value="EN — Ask for a quote">
+        <p style="display:none"><label>Bot: <input name="bot-field"></label></p>
+        <div class="f"><label for="ars-n">Full name *</label><input id="ars-n" type="text" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="ars-e">Email *</label><input id="ars-e" type="email" name="email" autocomplete="email" required></div>
+        <div class="f"><label for="ars-p">Phone / WhatsApp</label><input id="ars-p" type="tel" name="phone" autocomplete="tel"></div>
+        <div class="f"><label for="ars-m">What would you like to insure?</label><textarea id="ars-m" name="message" placeholder="E.g. health cover for a couple in Cascais, or a home in Marbella"></textarea></div>
+        
+        <label class="ok"><input type="checkbox" name="rgpd" value="yes" required> <span>I agree to my details being used to prepare this quote, under the GDPR. *</span></label>
+        <button type="submit">Get my quote</button>
+      </form>
+    </div></div>
 </main>
 <footer>Adler &amp; Rochefort is a trading name of Ownizo, Unipessoal Lda. (NIPC 517169029), Av. do Atlântico 16, Escritório 5.07, 1990-019 Lisboa. Registered with ASF under no. 425591790/3.</footer>
+<script id="ar-quick-contact-js">
+(function(){
+  document.addEventListener('submit', function(e){
+    var f = e.target; if (!f || !f.closest || !f.closest('.arsf[data-arqc]')) return;
+    if (!window.fetch || !window.URLSearchParams) return; // native POST fallback
+    e.preventDefault();
+    var box = f.closest('.arsf'), btn = f.querySelector('button'); if (btn) btn.disabled = true;
+    if (window.ArAttribution) window.ArAttribution.fill(f);
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status);
+        var p = document.createElement('p'); p.className = 'arsf-done'; p.setAttribute('role','status'); p.textContent = box.getAttribute('data-thanks');
+        f.replaceWith(p);
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: f.getAttribute('name'), form_location: box.getAttribute('data-arqc') });
+      })
+      .catch(function(){ if (btn) btn.disabled = false; alert(box.getAttribute('data-err')); });
+  }, false);
+})();
+</script>
 </body>
 </html>

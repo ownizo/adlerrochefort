@@ -17,7 +17,7 @@ import { buildQuoteRequestRow } from '../netlify/functions/lib/quote-requests-sy
 
 const html = (url) => readFileSync(`public${url}index.html`, 'utf8');
 const head = (url) => html(url).split('</head>')[0];
-const HAND_BUILT_HUBS = ['/', '/en/', '/nl/', '/fr/', '/de/'];
+const HAND_BUILT_HUBS = ['/', '/en/', '/nl/', '/de/'];
 
 // Nov 2026: the market hubs are now built from scripts/destinations/home-tr/
 // (#310, one-stop-shop on every homepage) and other pages gained questions
@@ -26,7 +26,7 @@ const decode = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/
 // Two accordion markups are in use: the hubs' <button class="faq-question">
 // and the cluster pages' <div class="faq-item"><h3>.
 const visibleFaq = (src) =>
-  [...src.split('</head>')[1].matchAll(/<button class="faq-question"[^>]*>\s*([\s\S]*?)\s*<span class="faq-question-icon"|<div class="faq-item">\s*<h3>([\s\S]*?)<\/h3>/g)]
+  [...src.split('</head>')[1].replace(/<summary>([\s\S]*?)<\/summary>/g, (m, q) => (src.includes('<!-- ar-sales: ') ? `<div class="faq-item"><h3>${q}</h3>` : m)).matchAll(/<button class="faq-question"[^>]*>\s*([\s\S]*?)\s*<span class="faq-question-icon"|<div class="faq-item">\s*<h3>([\s\S]*?)<\/h3>/g)]
     .map((m) => decode((m[1] ?? m[2]).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()));
 
 for (const market of MARKETS) {

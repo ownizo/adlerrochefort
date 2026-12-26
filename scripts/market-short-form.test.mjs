@@ -27,7 +27,9 @@ function sharedFormPages(market) {
   // Nov 2026 (#310, one-stop-shop on every homepage): the hub carries the
   // "<key>-free-analysis" hero form instead, checked separately below.
   // Retired pages are deleted on every build and are not checked.
-  return market.pages.filter((p) => !p.wizard && p.url !== hubUrl(market) && !isRetired(p.url));
+  return market.pages.filter((p) => !p.wizard && p.url !== hubUrl(market) && !isRetired(p.url)
+    // Dec 2026: sales pages have their own short form, see sales-pages.test.mjs.
+    && !readFileSync(`public${p.url}index.html`, 'utf8').includes('<!-- ar-sales: '));
 }
 
 function formBlock(url) {
@@ -49,7 +51,8 @@ for (const market of MARKETS) {
 
   test(`${market.key}: all ${pages.length} pages sharing "${market.formName}" carry the same form shape — no per-page exception`, () => {
     const shapes = pages.map((p) => {
-      const names = [...formBlock(p.url).matchAll(/\bname="([a-z_]+)"/g)].map((m) => m[1]);
+      const names = [...formBlock(p.url).matchAll(/\bname="([a-z_]+)"/g)].map((m) => m[1])
+        .filter((n) => n !== 'confirmacao'); // per-product declaration (home not let, international cover)
       return JSON.stringify([...new Set(names)].sort());
     });
     assert.equal(new Set(shapes).size, 1, `pages sharing one form-name diverged: ${pages.map((p) => p.url).join(', ')}`);

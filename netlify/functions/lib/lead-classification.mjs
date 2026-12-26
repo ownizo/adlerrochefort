@@ -167,6 +167,11 @@ const BRANCH_CLASSIFICATION = {
   // Formulário curto dos artigos (scripts/apply-short-blog-forms.mjs, out. 2026).
   'Saúde internacional (expatriados)': { entityType: 'individual', product: 'health' },
   'Private Clients (casa de elevado valor, arte, automóveis)': { entityType: 'individual', product: 'private-clients' },
+  // Dez. 2026: opções da página inicial que ficavam só no email.
+  'Património Privado': { entityType: 'individual', product: 'private-clients' },
+  'Arte, joias e relógios': { entityType: 'individual', product: 'private-clients' },
+  'Art, jewellery & watches': { entityType: 'individual', product: 'private-clients' },
+  'Family office': { entityType: 'individual', product: 'private-clients' },
   'Automóvel': { entityType: 'individual', product: 'auto' },
   'TVDE (Uber, Bolt, Free Now)': { entityType: 'individual', product: 'tvde' },
   'Frota de empresa': { entityType: 'business', product: 'fleet' },
@@ -180,7 +185,9 @@ const BRANCH_CLASSIFICATION = {
     product: 'professional-liability',
     classify: classifyProfessionalIndemnityBranch,
   },
-  'Riscos Cibernéticos': { entityType: 'business', product: 'cyber' },
+  // Dez. 2026 (decisão do Hugo): os pedidos de ciber entram no CRM. A pessoa de
+  // contacto fica registada como cliente; a empresa vai na mensagem.
+  'Riscos Cibernéticos': { entityType: 'individual', product: 'cyber' },
   'Vida e Crédito Habitação': { entityType: 'individual', product: 'life' },
   'Acidentes de Trabalho': { entityType: 'business', product: 'workers-comp' },
   'Outro': { entityType: 'ambiguous', product: 'other' },
@@ -203,7 +210,7 @@ const BRANCH_CLASSIFICATION = {
     product: 'professional-liability',
     classify: classifyProfessionalIndemnityBranch,
   },
-  'Cyber': { entityType: 'business', product: 'cyber' },
+  'Cyber': { entityType: 'individual', product: 'cyber' },
   'Life & mortgage protection': { entityType: 'individual', product: 'life' },
   "Workers' compensation": { entityType: 'business', product: 'workers-comp' },
   'Other': { entityType: 'ambiguous', product: 'other' },
@@ -306,7 +313,6 @@ const FORM_CLASSIFICATION = {
   // conteúdo real de cada página: NIF, Algarve, NIF/D7, seguro decenal,
   // etc. `market: 'EN'` seria uma confusão entre língua e mercado). ──────
   'relocation-services': { entityType: 'individual', market: 'PT', language: 'EN', product: 'relocation' },
-  'fiscal-representation': { entityType: 'individual', market: 'PT', language: 'EN', product: 'fiscal-representation' },
   // Mesmo produto que private-clients-review (PT) — ambos são o cluster de
   // património/coleções/valores para clientes privados, só muda o formulário
   // de entrada; ver secção 8 do pedido.

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { live } from './lib/retired.mjs';
 
 // PT blog articles whose CTA routes straight to the private-clients pillar's own form.
 const PRIVATE_CLIENTS_ARTICLE_PATHS = [
@@ -14,7 +15,7 @@ const PRIVATE_CLIENTS_ARTICLE_PATHS = [
 
 test('PT private-clients blog CTAs link straight to the pillar form, with the short article form and the response-time note', () => {
   const failures = [];
-  for (const path of PRIVATE_CLIENTS_ARTICLE_PATHS) {
+  for (const path of live(PRIVATE_CLIENTS_ARTICLE_PATHS)) {
     const html = readFileSync(path, 'utf8');
     // Oct 2026: the short article form (scripts/apply-short-blog-forms.mjs) is back by
     // decision of the owner; the old long generic form must not return.

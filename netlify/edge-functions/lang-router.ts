@@ -42,7 +42,7 @@ export default async (request: Request, _context: Context) => {
   // was also set by default on a first visit to any English page, so it is no
   // longer read: it pinned Spanish and Italian visitors to /en/.
   const cookie = request.headers.get("cookie") || "";
-  const pref = cookie.match(/(?:^|;\s*)ar_lang=(pt|en|es|it|de|nl|fr|pl|se|dk|il|zh)(?:;|$)/i);
+  const pref = cookie.match(/(?:^|;\s*)ar_lang=(pt|en|es|de|nl)(?:;|$)/i);
   if (pref) {
     const seg = pref[1].toLowerCase();
     if (seg === "pt") return; // explicit PT -> stay on the PT homepage.
@@ -54,13 +54,8 @@ export default async (request: Request, _context: Context) => {
   const primary = accept.split(",")[0].trim().toLowerCase(); // e.g. "en-gb", "de"
   const lang = primary.split("-")[0]; // e.g. "en", "de"
 
-  // Localized expat landings. A visitor whose browser is in one of the eleven
-  // languages the site is actually written in gets that language's homepage;
-  // every other non-PT language falls through to English.
-  //
-  // The keys are language codes, not market segments, which is why Swedish is
-  // "sv" and Danish is "da" even though the pages live at /se/ and /dk/. A key
-  // of "se" would match Northern Sami and never match a Stockholm browser.
+  // Localized landings. December 2026: the site keeps five languages; every
+  // other non-Portuguese browser falls through to English.
   const landing: Record<string, string> = {
     // Spanish, including every Latin American variant (es-MX, es-AR, es-CO,
     // es-419 ...), and the other languages of Spain, whose speakers read the
@@ -69,24 +64,8 @@ export default async (request: Request, _context: Context) => {
     ca: "/es/",
     gl: "/es/",
     eu: "/es/",
-    it: "/it/",
     de: "/de/",
     nl: "/nl/",
-    fr: "/fr/",
-    pl: "/pl/",
-    sv: "/se/",
-    da: "/dk/",
-    // Chinese. The primary tag is matched on its language subtag, so zh-CN,
-    // zh-Hans, zh-SG and zh-TW all land here. The pages are Simplified
-    // Chinese; sending a Traditional-Chinese browser to them is still a better
-    // answer than English, and the selector is one click away either way.
-    zh: "/zh/",
-    // Hebrew. The language subtag is "he", so he, he-IL and the legacy "iw"
-    // that some older browsers still send would all need to be matched here —
-    // "il" would never appear as a language tag at all, which is why the market
-    // segment /il/ is on the value side of this pair and not the key side.
-    he: "/il/",
-    iw: "/il/",
     en: "/en/",
   };
 

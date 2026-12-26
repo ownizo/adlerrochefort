@@ -43,5 +43,8 @@ function load() {
 
 const RETIRED = load();
 
-export const isRetired = (pathOrUrl) => RETIRED.has(norm(pathOrUrl));
+const PREFIXES = JSON.parse(readFileSync(join(ROOT, 'data', 'retired-pages.json'), 'utf8')).prefixes || [];
+
+export const isRetired = (pathOrUrl) =>
+  RETIRED.has(norm(pathOrUrl)) || PREFIXES.some((p) => norm(pathOrUrl).startsWith(p));
 export const live = (list) => list.filter((p) => !isRetired(p));

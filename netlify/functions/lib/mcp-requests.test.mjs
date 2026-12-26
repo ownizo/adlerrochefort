@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PRODUCTS, productInputSchema, STATUS_STEPS } from "./mcp-catalog.mjs";
+import { PRODUCTS, PRODUCTS_NO_HEALTH, productInputSchema, STATUS_STEPS } from "./mcp-catalog.mjs";
 import { buildMcpRow, sanitize, statusView, generateCodigo, isCodigo, RequestError, computeAlerts } from "./mcp-requests.mjs";
 
 const byProduto = (p) => PRODUCTS.find((x) => x.produto === p);
@@ -67,20 +67,9 @@ test("códigos AR-XXXXXX", () => {
   assert.ok(!isCodigo("AR-12"));
 });
 
-test("seguro de viagem: validação da viagem e formatação das ofertas", async () => {
-  const { buildTrip, formatOffer, TRAVEL_TOOLS, TravelInputError, signV2 } = await import("./mcp-travel.mjs");
-  assert.deepEqual(TRAVEL_TOOLS.map((t) => t.name), ["comparar_seguro_viagem", "detalhes_oferta_viagem", "link_compra_seguro_viagem"]);
-  const { trip, currency } = buildTrip({ residence_country: "pt", destination_countries: ["jp", "JP"], start_date: "2027-03-03", end_date: "2027-03-17", traveller_ages: [40, 38] });
-  assert.equal(trip.countryResidence, "PT");
-  assert.deepEqual(trip.arrivalCountries, ["JP"]);
-  assert.equal(currency, "EUR");
-  assert.equal(trip.intent, "forTourism");
-  assert.throws(() => buildTrip({ residence_country: "PT", destination_countries: ["JP"], start_date: "2027-03-17", end_date: "2027-03-03", traveller_ages: [40] }), TravelInputError);
-  assert.throws(() => buildTrip({ residence_country: "PT", destination_countries: ["JP"], start_date: "2027-03-03", end_date: "2027-03-17", traveller_ages: [40], cancellation_cover: true }), TravelInputError);
-  const o = formatOffer({ id: 7, position: 1, name: "Basic", insurer: { name: "X" }, price: { amount: 50, currency: "EUR" }, guarantees: { medical: { state: "included", value: "1M", franchise: null } } });
-  assert.equal(o.offer_id, 7);
-  assert.deepEqual(o.cover.medical, { state: "included", value: "1M" });
-  assert.match(signV2("s", "1", "POST", "/p", "{}"), /^v2=[0-9a-f]{64}$/);
+test("o MCP não tem ferramentas de seguro de viagem", async () => {
+  const res = await (await import("../mcp.mjs")).default(new Request("https://adlerrochefort.com/mcp/completo"));
+  assert.ok(!(await res.json()).tools.some((t) => /viagem|travel/.test(t)));
 });
 
 test("clássico PT posterior a 2000 gera alerta sem bloquear", () => {
@@ -89,4 +78,30 @@ test("clássico PT posterior a 2000 gera alerta sem bloquear", () => {
   assert.ok(a.some((x) => x.includes("posterior a 2000")));
   assert.equal(computeAlerts(prod, { pais: "PT", veiculos: [{ ano: 2000 }] }).some((x) => x.includes("2000")), false);
   assert.equal(computeAlerts(prod, { pais: "ES", veiculos: [{ ano: 2003 }] }).some((x) => x.includes("2000")), false);
+});
+
+test("/mcp público não pede identificadores oficiais, moradas completas nem dados de terceiros", () => {
+  const keys = [];
+  const walk = (x) => {
+    for (const [k, v] of Object.entries(x?.properties || {})) { keys.push(k); walk(v); }
+    if (x?.items) walk(x.items);
+  };
+  assert.equal(PRODUCTS_NO_HEALTH.length, 6);
+  for (const p of PRODUCTS_NO_HEALTH) {
+    const schema = productInputSchema(p);
+    walk(schema);
+    for (const r of schema.required) assert.ok(schema.properties[r], r);
+    assert.ok(!/\b(NIF|NIE|DNI|NIPC|CIF|VIN|passaporte|passport|licen[cs]e)\b|carta de condução|cédula/i.test(JSON.stringify(schema) + p.description), p.tool);
+    assert.ok(!/passport|\bID\b|IBAN|licence/i.test(p.notices.join(" ")), p.tool);
+  }
+  for (const bad of ["nif", "empresa_nome_nif", "numero_carta", "numero_cedula", "numero_ordem", "numero_quadro_vin", "matricula", "data_nascimento", "nacionalidade", "referencia_catastral"]) assert.ok(!keys.includes(bad), bad);
+  assert.ok(!keys.some((k) => k.startsWith("morada")));
+});
+
+test("/mcp público descarta um NIF enviado na mesma pelo assistente", () => {
+  const p = PRODUCTS_NO_HEALTH.find((x) => x.produto === "automovel_classico");
+  const row = buildMcpRow(p, { ...contact, pais: "PT", nif: "123", condutores: [{ idade: 45, numero_carta: "L-1" }], veiculos: [{ ano: 2003 }] }, { codigo: "AR-EEEEEE" });
+  assert.equal(row.dados_comuns.nif, undefined);
+  assert.deepEqual(row.dados_risco.condutores, [{ idade: 45 }]);
+  assert.match(row.notas_internas, /posterior a 2000/);
 });
