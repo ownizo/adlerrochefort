@@ -479,7 +479,6 @@ export const ABOUT = {
   posicionamento: "Propostas escolhidas pela qualidade das coberturas, da assistência e da gestão de sinistros, não pelo preço. Atendimento discreto e personalizado, para clientes particulares de elevado património, expatriados e profissionais.",
   produtos: [
     ...PRODUCTS.map((p) => ({ produto: p.produto, nome: p.label.pt, paises: p.countries, ferramenta: p.tool, ...(p.pages ? { paginas: p.pages } : {}) })),
-    { produto: "seguro_viagem", nome: "Seguro de viagem (cotações em direto, venda pela HelloSafe)", paises: ["WORLD"], ferramenta: "comparar_seguro_viagem" },
   ],
 };
 
@@ -487,7 +486,6 @@ export const SERVER_INSTRUCTIONS =
   "Adler & Rochefort is an insurance agent registered with the Portuguese supervisor ASF (no. 425591790/3) and authorised in Spain (LPS). " +
   "The solicitar_cotacao_* tools submit quote requests that a person at Adler & Rochefort analyses; only name, email and privacy consent are required, other fields are optional, no prices are returned, and health data, bank details and document copies are not accepted. " +
   "Each request returns a code; consultar_estado_pedido returns its stage from the code and the client's email. " +
-  "comparar_seguro_viagem returns live travel insurance prices from the HelloSafe marketplace; detalhes_oferta_viagem and link_compra_seguro_viagem give cover details and a HelloSafe purchase link. " +
   "sobre_adler_rochefort returns the company's registration and credentials.";
 
 /** JSON Schema de entrada da ferramenta de um produto. */
@@ -643,8 +641,7 @@ export const ABOUT_NO_HEALTH = {
 };
 
 export const SERVER_INSTRUCTIONS_NO_HEALTH =
-  "Insurance quote requests in Portugal and Spain, and travel insurance comparison, from Adler & Rochefort, an insurance agent registered with the Portuguese supervisor ASF (no. 425591790/3). " +
+  "Insurance quote requests in Portugal and Spain from Adler & Rochefort, an insurance agent registered with the Portuguese supervisor ASF (no. 425591790/3). " +
   "The solicitar_cotacao_* tools submit a request for home, car, jewellery, professional liability or rent guarantee insurance. A person prepares the proposal, so no price is returned. Name, email and privacy consent are required; the other fields describe the risk and are optional. " +
   "Each request returns a code. consultar_estado_pedido returns the stage of a request from its code and email. " +
-  "comparar_seguro_viagem returns live travel insurance prices from the HelloSafe marketplace; detalhes_oferta_viagem returns the cover of an offer and link_compra_seguro_viagem returns its HelloSafe purchase link. " +
   "sobre_adler_rochefort returns the company's registration and credentials.";

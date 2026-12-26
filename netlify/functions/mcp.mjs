@@ -36,7 +36,6 @@ import {
   statusView,
   sendMcpLeadToCrm,
 } from "./lib/mcp-requests.mjs";
-import { TRAVEL_TOOLS, TravelInputError, atlasConfigured } from "./lib/mcp-travel.mjs";
 
 // /mcp (e /mcp/chatgpt) sem produtos de saúde, exigência da revisão da app do ChatGPT.
 // /mcp/completo mantém o catálogo completo, com saúde.
@@ -51,8 +50,6 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization, MCP-Protocol-Version, Mcp-Session-Id",
 };
 
-const travelByName = new Map(TRAVEL_TOOLS.map((t) => [t.name, t]));
-
 function buildTools(products) {
   return [
     ...products.map((p) => ({
@@ -62,7 +59,6 @@ function buildTools(products) {
       inputSchema: productInputSchema(p),
       annotations: { title: p.label.en, readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     })),
-    ...TRAVEL_TOOLS.map(({ name, title, description, inputSchema, annotations }) => ({ name, title, description, inputSchema, annotations })),
     { ...STATUS_TOOL, annotations: { title: STATUS_TOOL.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
     { ...ABOUT_TOOL, annotations: { title: ABOUT_TOOL.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   ];
@@ -202,15 +198,6 @@ async function handle(msg, ctx) {
       const args = msg.params?.arguments ?? {};
       try {
         if (ctx.v.productByTool.has(name)) return ok(await callQuoteTool(ctx.v.productByTool.get(name), args, ctx.agent, ctx.selftest));
-        if (travelByName.has(name)) {
-          try {
-            const r = await travelByName.get(name).run(args, ctx);
-            return ok({ ...text(r.text), ...(r.structured ? { structuredContent: r.structured } : {}), ...(r.isError ? { isError: true } : {}) });
-          } catch (err) {
-            if (err instanceof TravelInputError) return ok(toolError(err.message));
-            throw err;
-          }
-        }
         if (name === STATUS_TOOL.name) return ok(await callStatusTool(args));
         if (name === ABOUT_TOOL.name) return ok(text(ctx.v.about));
         return fail(-32602, `Unknown tool: ${name}`);
@@ -245,7 +232,6 @@ export default async (req) => {
       name: "Adler & Rochefort MCP",
       description: "Servidor MCP público para pedidos de cotação de seguros (Portugal e Espanha) e consulta do estado dos pedidos. Use POST (Streamable HTTP, JSON-RPC).",
       tools: v.tools.map((t) => t.name),
-      travel_quotes_configured: atlasConfigured(),
     });
   }
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);

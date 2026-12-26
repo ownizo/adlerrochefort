@@ -313,7 +313,6 @@ const FORM_CLASSIFICATION = {
   // conteúdo real de cada página: NIF, Algarve, NIF/D7, seguro decenal,
   // etc. `market: 'EN'` seria uma confusão entre língua e mercado). ──────
   'relocation-services': { entityType: 'individual', market: 'PT', language: 'EN', product: 'relocation' },
-  'fiscal-representation': { entityType: 'individual', market: 'PT', language: 'EN', product: 'fiscal-representation' },
   // Mesmo produto que private-clients-review (PT) — ambos são o cluster de
   // património/coleções/valores para clientes privados, só muda o formulário
   // de entrada; ver secção 8 do pedido.

@@ -25,3 +25,9 @@ test('related lists and cards never link to their own page', () => {
   }
   assert.deepEqual(bad, []);
 });
+test('travel insurance is one comparator page per language, and fiscal representation is gone', () => {
+  const hubs = ['seguros/seguro-viagem/', 'en/travel-insurance/', 'es/seguro-de-viaje/', 'de/reiseversicherung/', 'nl/reisverzekering/'];
+  for (const h of hubs) assert.match(readFileSync(join(PUB, h, 'index.html'), 'utf8'), /id="tq"[\s\S]*ar-travel-quote\.js/, h);
+  assert.deepEqual(pages.filter((p) => hubs.some((h) => p.startsWith(h) && p !== h + 'index.html')), []);
+  assert.deepEqual(pages.filter((p) => /fiscal representation|representação fiscal/i.test(readFileSync(join(PUB, p), 'utf8'))), []);
+});
