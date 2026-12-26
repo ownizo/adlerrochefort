@@ -5,8 +5,7 @@ indicative ones already published in /en/blog/health-insurance-expats-portugal/.
 Each item is a group of its own: {language: page}.
 """
 KIND='health'
-# Remove unreviewed once Hugo has read the eight guides.
-X=dict(date='2026-12-26',unreviewed=True,area=['PT'],tpl='/en/domestic-health-insurance-portugal/',bar='Get a health quote',covh='At a glance',exh='Which one fits you',
+X=dict(date='2026-12-26',area=['PT'],tpl='/en/domestic-health-insurance-portugal/',bar='Get a health quote',covh='At a glance',exh='Which one fits you',
  note='General information. The premium depends on age and plan, and acceptance depends on the insurer. Adler &amp; Rochefort is an intermediary and does not underwrite the risk.',
  cn='Limits, co-payments and waiting periods change with the plan and are set out in your quote.',
  ph='E.g. couple, 41 and 39, two children, living in Cascais')

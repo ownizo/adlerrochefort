@@ -39,7 +39,7 @@ lines = ["# Adler & Rochefort — full page index", "",
          "> Complete list of the public pages of adlerrochefort.com, by language, each with its own one-line description. "
          "For the short overview, read https://adlerrochefort.com/llms.txt. Adler & Rochefort is the trading name of Ownizo, "
          "Unipessoal Lda., an insurance intermediary registered with Portugal's ASF (no. 425591790/3), head office in Lisbon, "
-         "advising private clients, expatriates and international families on insurance in Portugal and Spain, and on "
+         "for expats and HNW and UHNW families in Portugal and Spain, with "
          "international health insurance worldwide.", ""]
 total = 0
 for l in ORDER:
