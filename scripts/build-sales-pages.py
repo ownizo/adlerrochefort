@@ -12,7 +12,7 @@ import json, os, re, sys, html
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'sales')); os.chdir(ROOT)
 sys.dont_write_bytecode = True
-import rc, jewels, homes, highvalue, classics, cyber
+import rc, jewels, homes, highvalue, classics, cyber, health_pt, luxury_pt
 from ui import UI, FORM
 O = 'https://adlerrochefort.com'
 LANGS = ['pt', 'en', 'es', 'de', 'nl']
@@ -23,7 +23,8 @@ DP = [('lisboa','Lisboa'),('cascais-sintra','Cascais, Sintra'),('comporta-melide
 DS = [('marbella-benahavis-sotogrande','Marbella, Sotogrande'),('mallorca','Mallorca'),('ibiza','Ibiza'),('barcelona-costa-brava-sitges','Barcelona, Costa Brava, Sitges'),('javea-moraira-altea','Jávea, Moraira, Altea'),('madrid','Madrid')]
 GROUPS = [(rc.P, rc.KIND, None), (jewels.SPAIN, 'private', None), (jewels.PORTUGAL, 'private', None),
           (homes.HPT, 'home', DP), (homes.HES, 'home', DS), (highvalue.VPT, 'private', DP), (highvalue.VES, 'private', DS),
-          (classics.CPT, 'private', None), (classics.CES, 'private', None), (cyber.CYBER, cyber.KIND, None)]
+          (classics.CPT, 'private', None), (classics.CES, 'private', None), (cyber.CYBER, cyber.KIND, None),
+          (health_pt.HEALTH, health_pt.KIND, None), (luxury_pt.LUX, luxury_pt.KIND, None)]
 
 def loc(s, l):
     """€1,234.50 -> 1.234,50 € (pt es de) or € 1.234,50 (nl); plain 3,000 -> 3.000."""
@@ -98,7 +99,7 @@ def main(l, d, kind, dest):
     <div><h2>{d.get('noh', u['no'])}</h2><ul class="tick no">{li(d['no'])}</ul></div>
   </div></section>
   <section class="ars-block alt"><div class="ars-in">
-    <h2>{u['cov']}</h2>
+    <h2>{d.get('covh', u['cov'])}</h2>
     <p class="lead">{d['ci']}</p>
     <div class="ars-tw"><table{' class="wide"' if wide else ''}>{head}<tbody>{rows}</tbody></table></div>
     <p class="after">{d['cn']}</p>

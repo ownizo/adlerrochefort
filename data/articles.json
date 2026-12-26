@@ -1719,7 +1719,7 @@
       {
         "slug": "marinas-iates-portugal-espanha",
         "lang": "pt",
-        "status": "published",
+        "status": "merged",
         "url": "/blog/marinas-iates-portugal-espanha/",
         "category": null,
         "cluster": "private-clients",
@@ -2347,7 +2347,7 @@
       {
         "slug": "family-liability-cover-portugal",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/family-liability-cover-portugal/",
         "category": "personal-family",
         "tag": "Liability",
@@ -2494,7 +2494,7 @@
       {
         "slug": "importing-registering-a-boat-portugal",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/importing-registering-a-boat-portugal/",
         "category": "marine",
         "tag": "Marine",
@@ -2746,7 +2746,7 @@
       {
         "slug": "personal-fraud-and-extortion-cover-portugal",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/personal-fraud-and-extortion-cover-portugal/",
         "category": "personal-family",
         "tag": "Fraud",
@@ -3462,7 +3462,7 @@
       {
         "slug": "medical-evacuation-repatriation-cover-residents-travel-constantly",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/medical-evacuation-repatriation-cover-residents-travel-constantly/",
         "category": "health-insurance",
         "tag": "Travel · Health",
@@ -6171,7 +6171,7 @@
       {
         "slug": "marinas-yachts-portugal-spain",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/marinas-yachts-portugal-spain/",
         "category": "home-property",
         "tag": "Marine & Private Clients",
@@ -6507,7 +6507,7 @@
       {
         "slug": "portugal-d7-d8-visa-travel-insurance-repatriation",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/portugal-d7-d8-visa-travel-insurance-repatriation/",
         "category": "moving-to-portugal",
         "tag": "Visas · Travel",
@@ -6528,7 +6528,7 @@
       {
         "slug": "schengen-visa-travel-insurance-portugal-spain",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/schengen-visa-travel-insurance-portugal-spain/",
         "category": "personal-family",
         "tag": "Visas · Travel",
@@ -6591,7 +6591,7 @@
       {
         "slug": "travel-insurance-vs-international-health-insurance-frequent-travellers",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/travel-insurance-vs-international-health-insurance-frequent-travellers/",
         "category": "health-insurance",
         "tag": "Travel · Health",
@@ -6612,7 +6612,7 @@
       {
         "slug": "annual-multi-trip-travel-insurance-second-home-owners",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/annual-multi-trip-travel-insurance-second-home-owners/",
         "category": "personal-family",
         "tag": "Second homes · Travel",
@@ -6633,7 +6633,7 @@
       {
         "slug": "travel-insurance-jewellery-watches-limits",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/travel-insurance-jewellery-watches-limits/",
         "category": "valuables-collections",
         "tag": "Valuables · Travel",
@@ -6654,7 +6654,7 @@
       {
         "slug": "golf-travel-insurance-portugal-spain",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/golf-travel-insurance-portugal-spain/",
         "category": "personal-family",
         "tag": "Golf · Travel",
@@ -6675,7 +6675,7 @@
       {
         "slug": "medicare-coverage-portugal-spain-travel-insurance",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/medicare-coverage-portugal-spain-travel-insurance/",
         "category": "health-insurance",
         "tag": "US · Travel",
@@ -6696,7 +6696,7 @@
       {
         "slug": "ghic-vs-travel-insurance-spain-portugal",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/ghic-vs-travel-insurance-spain-portugal/",
         "category": "personal-family",
         "tag": "UK · Travel",
@@ -6717,7 +6717,7 @@
       {
         "slug": "early-booking-summer-2027-travel-insurance-villas-premium-trips",
         "lang": "en",
-        "status": "published",
+        "status": "merged",
         "url": "/en/blog/early-booking-summer-2027-travel-insurance-villas-premium-trips/",
         "category": "personal-family",
         "tag": "Travel · Planning",
