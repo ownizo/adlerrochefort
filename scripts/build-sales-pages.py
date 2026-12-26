@@ -40,6 +40,9 @@ def author(l, d):
     a = UI[l]['author']
     b = re.sub(r'21(\.?) (' + MONTH[l] + r') 2026', lambda m: f'{int(day[-2:])}{m[1]} {m[2]} 2026', a)
     assert day == '2026-12-21' or a != b, l
+    if d.get('unreviewed'):   # not yet read by Hugo: name the adviser, claim no review
+        b = re.sub(r'^.*?(?=<strong>)', '', b)
+        b, n = re.subn(r',[^,·]*' + MONTH[l] + r' 2026', '', b); assert n == 1, l
     return b
 att = lambda s: html.escape(re.sub(r'<[^>]+>', '', s), quote=True)
 
@@ -128,7 +131,7 @@ def ld(l, d):
     url = O + d['u']
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'Person', '@id': O + '/#hugo-goncalves', 'name': 'Hugo Gonçalves', 'jobTitle': 'Founder & Risk Management Specialist', 'worksFor': {'@id': O + '/#organization'}, 'image': O + '/images/hugo-goncalves-640.jpg', 'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of Hertfordshire'}},
-        {'@type': 'WebPage', '@id': url, 'url': url, 'name': d['t'], 'inLanguage': HL[l], 'reviewedBy': {'@id': O + '/#hugo-goncalves'}, 'dateModified': d.get('date', '2026-12-21')},
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': d['t'], 'inLanguage': HL[l], **({} if d.get('unreviewed') else {'reviewedBy': {'@id': O + '/#hugo-goncalves'}}), 'dateModified': d.get('date', '2026-12-21')},
         {'@type': 'Service', 'name': strip(d['h']), 'description': strip(d['d']), 'url': url, 'provider': {'@type': 'InsuranceAgency', '@id': O + '/#organization', 'name': 'Adler & Rochefort', 'url': O + '/'}, 'areaServed': d.get('area', ['PT', 'ES'])},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': UI[l]['home'][0], 'item': O + UI[l]['home'][1]}, {'@type': 'ListItem', 'position': 2, 'name': d['b'], 'item': url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': strip(q), 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in d['faq']]},
