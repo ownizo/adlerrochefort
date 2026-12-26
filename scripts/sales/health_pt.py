@@ -1,7 +1,6 @@
 """Domestic health insurance in Portugal: Médis, Allianz, ASISA, MGEN (owner's rules, 2026)."""
 KIND='health'
-# Remove unreviewed once Hugo has read the five pages.
-X=dict(date='2026-12-26',unreviewed=True,area=['PT'])
+X=dict(date='2026-12-26',area=['PT'])
 HEALTH={
 'pt':dict(X,covh='O que distingue as seguradoras',u='/seguros/saude-domestico-portugal/',tpl='/seguros/rc-massagistas/',b='Seguro de saúde em Portugal',
  t='Seguro de Saúde em Portugal: Médis, Allianz, ASISA e MGEN',
@@ -104,3 +103,20 @@ HEALTH={
  ph='Bijv. stel, 41 en 39 jaar, twee kinderen, wonend in Lagos',
  rel=[('/nl/kanker-zorgverzekering-portugal/','Kanker en zorgverzekering'),('/nl/internationale-zorgverzekering/binnenlands-of-internationaal/','Binnenlands of internationaal?'),('/nl/internationale-zorgverzekering/','Internationale zorgverzekering')]),
 }
+
+# One column per insurer, and the medical network (Hugo, 26 Dec 2026: ASISA and MGEN use AdvanceCare).
+_N={'pt':('Rede de médicos e hospitais','Quais são os médicos e hospitais?','Depende da seguradora. A ASISA e a MGEN usam a rede {a}. Para as outras, pesquise no {m} e na {z}.','guia Médis','rede Allianz'),
+ 'en':('Doctors and hospitals','Which doctors and hospitals can I use?','It depends on the insurer. ASISA and MGEN use the {a} network. For the others, search the {m} and the {z}.','Médis guide','Allianz network'),
+ 'es':('Médicos y hospitales','¿Qué médicos y hospitales puedo usar?','Depende de la aseguradora. ASISA y MGEN usan la red {a}. Para las otras, busque en la {m} y en la {z}.','guía Médis','red Allianz'),
+ 'de':('Ärzte und Kliniken','Welche Ärzte und Kliniken kann ich nutzen?','Das hängt vom Versicherer ab. ASISA und MGEN nutzen das Netz von {a}. Für die anderen suchen Sie im {m} und im {z}.','Médis-Verzeichnis','Allianz-Netz'),
+ 'nl':('Artsen en ziekenhuizen','Bij welke artsen en ziekenhuizen kan ik terecht?','Dat hangt van de verzekeraar af. ASISA en MGEN gebruiken het netwerk van {a}. Voor de andere zoekt u in de {m} en het {z}.','Médis-gids','Allianz-netwerk')}
+_A=lambda u,t:f'<a href="{u}" rel="noopener">{t}</a>'
+for _l,_d in HEALTH.items():
+    r,q,a,m,z=_N[_l]
+    _d['ch']=['','Médis','Allianz','ASISA','MGEN']
+    _d['cov']=[(c[0],c[1],c[1],c[1],c[2]) for c in _d['cov']]
+    _d['cov'].insert(4,(r,'Médis','Allianz','AdvanceCare','AdvanceCare'))
+    _d['faq']=_d['faq']+[(q,a.format(a=_A('https://rede-prestadores.advancecare.pt/','AdvanceCare'),m=_A('https://www.medis.pt/guia-medis/',m),z=_A('https://www.allianz.pt/servicos/ajuda/saude/rede-medica-saude.html',z)))]
+_G=[('/en/blog/allianz-april-medis-health-insurance-portugal-2026/','Allianz, Médis, ASISA and MGEN compared'),('/en/blog/health-insurance-cost-portugal-2026/','What it costs, by age'),('/en/blog/medis-health-insurance-portugal/','Médis'),('/en/blog/allianz-health-insurance-portugal/','Allianz'),('/en/blog/mgen-health-insurance-portugal/','MGEN: over 65'),('/en/blog/pre-existing-conditions-health-insurance-portugal/','Pre-existing conditions')]
+HEALTH['en']['rel']=HEALTH['en']['rel'][:1]+_G+HEALTH['en']['rel'][1:]
+HEALTH['pt']['rel']=[('/blog/allianz-april-medis-seguro-saude-portugal-2026/','Allianz, Médis, ASISA e MGEN comparadas'),('/blog/seguro-saude-expatriados-portugal/','Para quem se muda para Portugal')]+HEALTH['pt']['rel']

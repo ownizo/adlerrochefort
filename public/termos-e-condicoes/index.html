@@ -241,6 +241,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 
@@ -433,6 +434,21 @@
     <li><strong>Email:</strong> <a href="mailto:insurance@adlerrochefort.com">insurance@adlerrochefort.com</a></li><li><strong>Telefone:</strong> <a href="tel:+351928226570">+351 928 226 570</a></li>
     <li><strong>Morada:</strong> Avenida do Atlântico 16, Escritório 5.07, 1990-019 Lisboa</li>
   </ul>
+<!-- ar-lead --><div class="ars" style="max-width:760px;margin:40px auto"><div class="arsf ars-form" id="pedido" data-arqc="sales_page" data-thanks="Obrigado. Recebemos o seu pedido e respondemos por email. A análise pode levar até 7 dias úteis." data-err="Não foi possível enviar. Tente de novo ou fale connosco pelo WhatsApp: +351 928 226 570.">
+      <h2>Peça a sua proposta</h2>
+      <p class="arsf-sub">Nome e email chegam para começar. A análise pode levar até 7 dias úteis.</p>
+      <form name="cotacao-blog" method="POST" action="/obrigado/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="cotacao-blog"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="utm_term" value=""><input type="hidden" name="tipo-seguro" value="Private Clients (casa de elevado valor, arte, automóveis)"><input type="hidden" name="source" value="sales:termos-e-condicoes"><input type="hidden" name="source_url" value="https://adlerrochefort.com/termos-e-condicoes/"><input type="hidden" name="subject" value="PT — Peça uma proposta">
+        <p style="display:none"><label>Bot: <input name="bot-field"></label></p>
+        <div class="f"><label for="ars-n">Nome *</label><input id="ars-n" type="text" name="nome" autocomplete="name" required></div>
+        <div class="f"><label for="ars-e">Email *</label><input id="ars-e" type="email" name="email" autocomplete="email" required></div>
+        <div class="f"><label for="ars-p">Telefone / WhatsApp</label><input id="ars-p" type="tel" name="telefone" autocomplete="tel"></div>
+        <div class="f"><label for="ars-m">O que pretende segurar?</label><textarea id="ars-m" name="mensagem" placeholder="Ex.: saúde para um casal em Cascais, ou uma casa em Marbella"></textarea></div>
+        
+        <label class="ok"><input type="checkbox" name="rgpd" value="sim" required> <span>Aceito que os meus dados sejam usados para preparar esta proposta, ao abrigo do RGPD. *</span></label>
+        <button type="submit">Pedir a minha proposta</button>
+      </form>
+    </div></div>
 </main>
 
 <footer>
@@ -586,5 +602,23 @@
 <script defer src="/js/ar-livro.js"></script>
 <script defer src="/js/insurance-chat-widget.js" data-lang="pt"></script>
 <script defer src="/js/ar-attribution.js"></script>
+<script id="ar-quick-contact-js">
+(function(){
+  document.addEventListener('submit', function(e){
+    var f = e.target; if (!f || !f.closest || !f.closest('.arsf[data-arqc]')) return;
+    if (!window.fetch || !window.URLSearchParams) return; // native POST fallback
+    e.preventDefault();
+    var box = f.closest('.arsf'), btn = f.querySelector('button'); if (btn) btn.disabled = true;
+    if (window.ArAttribution) window.ArAttribution.fill(f);
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status);
+        var p = document.createElement('p'); p.className = 'arsf-done'; p.setAttribute('role','status'); p.textContent = box.getAttribute('data-thanks');
+        f.replaceWith(p);
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: f.getAttribute('name'), form_location: box.getAttribute('data-arqc') });
+      })
+      .catch(function(){ if (btn) btn.disabled = false; alert(box.getAttribute('data-err')); });
+  }, false);
+})();
+</script>
 </body>
 </html>

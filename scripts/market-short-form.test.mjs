@@ -51,7 +51,8 @@ for (const market of MARKETS) {
 
   test(`${market.key}: all ${pages.length} pages sharing "${market.formName}" carry the same form shape — no per-page exception`, () => {
     const shapes = pages.map((p) => {
-      const names = [...formBlock(p.url).matchAll(/\bname="([a-z_]+)"/g)].map((m) => m[1]);
+      const names = [...formBlock(p.url).matchAll(/\bname="([a-z_]+)"/g)].map((m) => m[1])
+        .filter((n) => n !== 'confirmacao'); // per-product declaration (home not let, international cover)
       return JSON.stringify([...new Set(names)].sort());
     });
     assert.equal(new Set(shapes).size, 1, `pages sharing one form-name diverged: ${pages.map((p) => p.url).join(', ')}`);

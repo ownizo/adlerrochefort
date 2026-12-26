@@ -7,8 +7,8 @@ const walk = (d) => readdirSync(d).flatMap((n) => (statSync(`${d}/${n}`).isDirec
 const PAGES = walk('public').filter((f) => f.endsWith('index.html')).map((f) => ({ f, url: f.slice(6, -10), html: readFileSync(f, 'utf8') })).filter((p) => p.html.includes('<!-- ar-sales: '));
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').trim();
 
-test('57 sales pages: one H1, one form the backend handles, consent required', () => {
-  assert.equal(PAGES.length, 57);
+test('65 sales pages: one H1, one form the backend handles, consent required', () => {
+  assert.equal(PAGES.length, 65);
   for (const { url, html } of PAGES) {
     assert.equal((html.match(/<h1\b/g) || []).length, 1, url);
     const forms = [...html.matchAll(/<form name="([^"]+)"/g)].map((m) => m[1]);

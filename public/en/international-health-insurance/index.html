@@ -102,7 +102,7 @@
 .ar-simhub-form{display:inline-block;border:1.5px solid #292929;color:#292929 !important;border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none}
 .ar-simhub-small{font-size:12.5px !important;color:#5b5b5b !important;margin:10px 0 0 !important}
 </style>
-<link rel="stylesheet" href="/css/ar-sales.css?v=20261221b">
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 
@@ -361,7 +361,7 @@
     </div>
   </div>
 </section>
-<!-- ar-ipmi-gate --><aside class="ars-gate"><h2>This is international cover. If you live in Portugal or Spain, you may not need it.</h2><p>It is a complete product, valid worldwide, and it costs more than a national policy. Usually from €200 a month per person (indicative). The price depends on age, country and cover. Cigna examples for a 20-year-old living in Indonesia, December 2026, excluding the USA, no deductible:</p><table><tbody><tr><td>Silver, hospital only</td><td>€113.58 a month</td></tr><tr><td>Silver with out-patient and medical evacuation</td><td>€204.42 a month</td></tr><tr><td>Gold with all modules</td><td>€380.71 a month</td></tr><tr><td>Platinum with all modules</td><td>€515.22 a month</td></tr></tbody></table><p>Acceptance depends on nationality, country of residence and the medical questionnaire.</p><div class="row"><a class="b1" href="#ar-quote-form">Get a quote for my country</a><a class="b2" href="/en/health-insurance-portugal-spain/">I want a national policy</a></div></aside><!-- /ar-ipmi-gate -->
+<!-- ar-ipmi-gate --><aside class="ars-gate ars-gate2"><h2>Please note: this is not domestic health insurance</h2><p>This is international cover, for people living outside their country of nationality. The premium is far higher than for a domestic plan. If you live in Portugal and want to be treated there, a domestic plan is usually enough.</p><table><thead><tr><td></td><th scope="col">Domestic</th><th scope="col">International</th></tr></thead><tbody><tr><th scope="row">Where you are treated</th><td data-h="Domestic">In Portugal</td><td data-h="International">In any country within the area you choose</td></tr><tr><th scope="row">Who can join</th><td data-h="Domestic">Residents with a NIF and an address in Portugal</td><td data-h="International">People living outside their country of nationality</td></tr><tr><th scope="row">Premium</th><td data-h="Domestic">€50 to €250 a month, per adult aged 30 to 60</td><td data-h="International">€5,241 to €14,027 a year, in one quote for a person aged 64, Europe only</td></tr><tr><th scope="row">Repatriation</th><td data-h="Domestic">Not included</td><td data-h="International">Included or optional, depending on the plan</td></tr></tbody></table><p>Indicative figures. In Spain, for now, we only offer international health insurance.</p><div class="row"><a class="b1" href="/en/domestic-health-insurance-portugal/">I live in Portugal: see domestic</a><a class="b2" href="#ar-quote-form">I want international cover</a></div></aside><!-- /ar-ipmi-gate -->
 
 
 
@@ -1136,7 +1136,8 @@
       <div class="ar-field"><label for="ihq-email">Email *</label><input id="ihq-email" type="email" name="email" autocomplete="email" placeholder="Where we send your quotes" required></div>
       <div class="ar-field"><label for="ihq-phone">WhatsApp</label><input id="ihq-phone" type="tel" name="phone" autocomplete="tel" placeholder="Optional, with country code"></div>
     </div>
-    <button type="submit" class="ar-btn ar-btn-primary">Compare both plans</button>
+    <label class="ar-intl-ok" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:14px;line-height:1.5;font-weight:500;text-transform:none;letter-spacing:0"><input type="checkbox" name="confirmacao" value="sim" required style="width:18px;height:18px;margin:2px 0 0;flex:0 0 auto"> <span>I understand this is international insurance, with a far higher premium than domestic cover. *</span></label>
+<button type="submit" class="ar-btn ar-btn-primary">Compare both plans</button>
     <p class="ar-form-smallprint">Your details are used only to prepare your quotation, under the GDPR. See our <a href="/en/privacy-policy/">privacy policy</a>.</p>
   </form>
   <div class="ar-trust-strip">

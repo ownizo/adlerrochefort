@@ -12,19 +12,20 @@ import json, os, re, sys, html
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'sales')); os.chdir(ROOT)
 sys.dont_write_bytecode = True
-import rc, jewels, homes, highvalue, classics, cyber, health_pt, luxury_pt
+import rc, jewels, homes, highvalue, classics, cyber, health_pt, luxury_pt, health_guides
 from ui import UI, FORM
 O = 'https://adlerrochefort.com'
 LANGS = ['pt', 'en', 'es', 'de', 'nl']
 HL = dict(pt='pt-PT', en='en-GB', es='es', de='de', nl='nl')
-CSS = '<link rel="stylesheet" href="/css/ar-sales.css?v=20261221b">'
+CSS = '<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">'
 D = dict(pt='/destinos/', en='/en/destinations/', es='/es/destinos/', de='/de/destinationen/', nl='/nl/bestemmingen/')
 DP = [('lisboa','Lisboa'),('cascais-sintra','Cascais, Sintra'),('comporta-melides','Comporta, Melides'),('quinta-do-lago-vale-do-lobo-vilamoura','Quinta do Lago, Vale do Lobo, Vilamoura'),('porto-douro','Porto, Douro'),('madeira','Madeira')]
 DS = [('marbella-benahavis-sotogrande','Marbella, Sotogrande'),('mallorca','Mallorca'),('ibiza','Ibiza'),('barcelona-costa-brava-sitges','Barcelona, Costa Brava, Sitges'),('javea-moraira-altea','Jávea, Moraira, Altea'),('madrid','Madrid')]
 GROUPS = [(rc.P, rc.KIND, None), (jewels.SPAIN, 'private', None), (jewels.PORTUGAL, 'private', None),
           (homes.HPT, 'home', DP), (homes.HES, 'home', DS), (highvalue.VPT, 'private', DP), (highvalue.VES, 'private', DS),
           (classics.CPT, 'private', None), (classics.CES, 'private', None), (cyber.CYBER, cyber.KIND, None),
-          (health_pt.HEALTH, health_pt.KIND, None), (luxury_pt.LUX, luxury_pt.KIND, None)]
+          (health_pt.HEALTH, health_pt.KIND, None), (luxury_pt.LUX, luxury_pt.KIND, None),
+          *[(g, health_guides.KIND, None) for g in health_guides.GUIDES]]
 
 def loc(s, l):
     """€1,234.50 -> 1.234,50 € (pt es de) or € 1.234,50 (nl); plain 3,000 -> 3.000."""
@@ -160,7 +161,7 @@ def build(group, kind, dest):
         if d.get('bar'): s = re.sub(r'(<div class="asf-top-bar">.*?<a href="[^"]*">).*?(</a>)', lambda m: m[1] + d['bar'] + m[2], s, count=1, flags=re.S)
         s = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^>]*>\n?', '', s)
         alts = ''.join(f'<link rel="alternate" hreflang="{HL[k]}" href="{O}{v}">\n' for k, v in urls.items())
-        alts += f'<link rel="alternate" hreflang="x-default" href="{O}{urls["en"]}">\n'
+        alts += f'<link rel="alternate" hreflang="x-default" href="{O}{urls.get("en") or next(iter(urls.values()))}">\n'
         s = re.sub(r'(<link rel="canonical"[^>]*>\n?)', lambda m: m.group(1).rstrip('\n') + '\n' + alts, s, count=1)
         s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, flags=re.S)
         s = re.sub(r'<link rel="stylesheet" href="/css/ar-sales\.css[^>]*>\n?', '', s)
