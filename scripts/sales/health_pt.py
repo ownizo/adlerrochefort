@@ -1,6 +1,7 @@
 """Domestic health insurance in Portugal: Médis, Allianz, ASISA, MGEN (owner's rules, 2026)."""
 KIND='health'
-X=dict(date='2026-12-26',area=['PT'])
+# Remove unreviewed once Hugo has read the five pages.
+X=dict(date='2026-12-26',unreviewed=True,area=['PT'])
 HEALTH={
 'pt':dict(X,covh='O que distingue as seguradoras',u='/seguros/saude-domestico-portugal/',tpl='/seguros/rc-massagistas/',b='Seguro de saúde em Portugal',
  t='Seguro de Saúde em Portugal: Médis, Allianz, ASISA e MGEN',
