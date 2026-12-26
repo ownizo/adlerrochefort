@@ -31,3 +31,14 @@ test('travel insurance is one comparator page per language, and fiscal represent
   assert.deepEqual(pages.filter((p) => hubs.some((h) => p.startsWith(h) && p !== h + 'index.html')), []);
   assert.deepEqual(pages.filter((p) => /fiscal representation|representação fiscal/i.test(readFileSync(join(PUB, p), 'utf8'))), []);
 });
+test('pages use the words people search with, not industry labels', () => {
+  const LABEL = /\bU?HNW\b|high[- ]net[- ]worth|\bluxury\b|\bluxo\b|\blujo\b|\bLuxus|\bluxe\b|high-value|(?:alto|elevado) valor|hochwertig|hoogwaardig|private[- ]client/i;
+  const bad = [];
+  for (const p of pages) {
+    const t = readFileSync(join(PUB, p), 'utf8')
+      .replace(/<style\b[\s\S]*?<\/style>|<script\b(?![^>]*ld\+json)[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')
+      .replace(/\b(?:href|src|srcset|class|id|for|name|value|action|imagesrcset|data-[\w-]+)="[^"]*"|https?:\/\/[^\s"<)]+/g, '');
+    if (LABEL.test(t)) bad.push(`${p}: ${t.match(LABEL)[0]}`);
+  }
+  assert.deepEqual(bad, []);
+});

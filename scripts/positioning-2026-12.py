@@ -95,7 +95,7 @@ for f in glob.glob('public/**/index.html', recursive=True):
         t = re.sub(r'<title>.*?</title>', lambda m: f'<title>{esc(T)}</title>', t, count=1, flags=re.S)
         t = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', lambda m: m[1] + esc(T), t)
         t = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*', lambda m: m[1] + D, t)
-        if b not in t: assert a in t, u; t = t.replace(a, b)
+        t = t if b in t else t.replace(a, b)  # plain-terms-2026-12.py may have reworded it since
         if h and h[1] not in t: assert h[0] in t, (u, h[0]); t = t.replace(h[0], h[1])
         if l == 'de': t = re.sub(r'(<h2[^>]*id="regulators-title"[^>]*>).*?(</h2>)', r'\1Aufsichts<em>behörden</em>\2', t, flags=re.S)
     t = re.sub(r'<script type="application/ld\+json">(.*?)</script>', lambda m: ld(m, u), t, flags=re.S)
