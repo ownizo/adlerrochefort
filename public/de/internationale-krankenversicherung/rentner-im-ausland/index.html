@@ -92,6 +92,7 @@
 .ipmi-note{font-size:13px;line-height:1.7;color:#6B6763;margin-top:12px}
 </style>
 <style id="ar-allianz-badge-style">.ar-allianz-badge{max-width:1100px;margin:12px auto 0;padding:0 24px}.ar-allianz-badge-inner{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #EBE9E8;border-radius:16px;padding:12px 18px}.ar-allianz-badge img{width:84px;height:auto;flex:0 0 84px;display:block}.ar-allianz-badge p{margin:0;font-size:14px;line-height:1.5;color:#292929}.ar-allianz-badge--boxed{max-width:none;padding:0;margin:-12px 0 26px}@media(max-width:560px){.ar-allianz-badge img{width:64px;flex-basis:64px}}</style>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body data-market="spain" data-page-type="commercial_product" data-product="health_insurance">
 
@@ -349,6 +350,8 @@
     </div>
   </div>
 </section>
+<!-- ar-ipmi-gate --><aside class="ars-gate ars-gate2"><h2>Bitte beachten: Das ist keine inländische Krankenversicherung</h2><p>Es ist ein internationaler Tarif für Menschen, die außerhalb des Landes ihrer Staatsangehörigkeit leben. Die Prämie liegt weit über der einer inländischen Versicherung. Wenn Sie in Portugal leben und dort behandelt werden möchten, reicht meist der inländische Tarif.</p><table><thead><tr><td></td><th scope="col">Inländisch</th><th scope="col">International</th></tr></thead><tbody><tr><th scope="row">Wo Sie behandelt werden</th><td data-h="Inländisch">In Portugal</td><td data-h="International">In jedem Land des gewählten Geltungsbereichs</td></tr><tr><th scope="row">Wer beitreten kann</th><td data-h="Inländisch">Wer NIF und Adresse in Portugal hat</td><td data-h="International">Wer außerhalb des Landes seiner Staatsangehörigkeit lebt</td></tr><tr><th scope="row">Prämie</th><td data-h="Inländisch">50 € bis 250 € im Monat, je Erwachsenem zwischen 30 und 60</td><td data-h="International">5.241 € bis 14.027 € im Jahr, in einem Angebot für eine Person von 64 Jahren, nur Europa</td></tr><tr><th scope="row">Rücktransport</th><td data-h="Inländisch">Nicht enthalten</td><td data-h="International">Enthalten oder wählbar, je nach Tarif</td></tr></tbody></table><p>Beträge zur Orientierung. In Spanien bieten wir derzeit nur internationale Krankenversicherungen an.</p><div class="row"><a class="b1" href="/de/inlaendische-krankenversicherung-portugal/">Ich lebe in Portugal: zum inländischen Tarif</a><a class="b2" href="#ar-quote-form">Ich möchte den internationalen</a></div></aside>
+
 
 <!-- IPMI-AUTHOR -->
 <div class="ipmi-author">
@@ -969,7 +972,8 @@
       <div class="ar-field"><label for="ihq-email">E-Mail *</label><input id="ihq-email" type="email" name="email" autocomplete="email" placeholder="Für Ihre Angebote" required></div>
       <div class="ar-field"><label for="ihq-phone">WhatsApp</label><input id="ihq-phone" type="tel" name="phone" autocomplete="tel" placeholder="Optional, mit Ländervorwahl"></div>
     </div>
-    <button type="submit" class="ar-btn ar-btn-primary">Beide Tarife vergleichen</button>
+    <label class="ar-intl-ok" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:14px;line-height:1.5;font-weight:500;text-transform:none;letter-spacing:0"><input type="checkbox" name="confirmacao" value="sim" required style="width:18px;height:18px;margin:2px 0 0;flex:0 0 auto"> <span>Mir ist klar, dass es eine internationale Versicherung ist und die Prämie weit über der einer inländischen liegt. *</span></label>
+<button type="submit" class="ar-btn ar-btn-primary">Beide Tarife vergleichen</button>
     <p class="ar-form-smallprint">Ihre Angaben werden nur zur Erstellung Ihres Angebots verwendet, gemäß DSGVO.</p>
   </form>
   <div class="ar-trust-strip">

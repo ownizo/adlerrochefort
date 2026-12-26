@@ -254,6 +254,7 @@
 .ipmi-x .ipmi-sim .ipmi-sim-btn{display:inline-block;background:#FF6300;color:#fff;border-radius:999px;padding:13px 26px;font-weight:600;text-decoration:none}
 .ipmi-x .ipmi-sim .ipmi-sim-small{font-size:12.5px;color:var(--muted);margin:14px 0 0}
 </style>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 
@@ -505,6 +506,8 @@
     <a class="ipmi-btn" href="#ipmi-pedido">Get a written quote</a>
     <a class="ipmi-btn-sim" href="/go/april" target="_blank" rel="sponsored nofollow noopener" data-ar-sim="april:hero" aria-label="Simulate now with APRIL (opens in a new tab)">Simulate now with APRIL<span aria-hidden="true"> &#8599;</span></a>
   </header>
+<!-- ar-ipmi-gate --><aside class="ars-gate ars-gate2"><h2>Please note: this is not domestic health insurance</h2><p>This is international cover, for people living outside their country of nationality. The premium is far higher than for a domestic plan. If you live in Portugal and want to be treated there, a domestic plan is usually enough.</p><table><thead><tr><td></td><th scope="col">Domestic</th><th scope="col">International</th></tr></thead><tbody><tr><th scope="row">Where you are treated</th><td data-h="Domestic">In Portugal</td><td data-h="International">In any country within the area you choose</td></tr><tr><th scope="row">Who can join</th><td data-h="Domestic">Residents with a NIF and an address in Portugal</td><td data-h="International">People living outside their country of nationality</td></tr><tr><th scope="row">Premium</th><td data-h="Domestic">€50 to €250 a month, per adult aged 30 to 60</td><td data-h="International">€5,241 to €14,027 a year, in one quote for a person aged 64, Europe only</td></tr><tr><th scope="row">Repatriation</th><td data-h="Domestic">Not included</td><td data-h="International">Included or optional, depending on the plan</td></tr></tbody></table><p>Indicative figures. In Spain, for now, we only offer international health insurance.</p><div class="row"><a class="b1" href="/en/domestic-health-insurance-portugal/">I live in Portugal: see domestic</a><a class="b2" href="#ipmi-pedido">I want international cover</a></div></aside>
+
   <div class="ipmi-author"><picture><source srcset="/images/hugo-goncalves-avatar.webp" type="image/webp"><img src="/images/hugo-goncalves-avatar.jpg" alt="Hugo Gonçalves" width="48" height="48" loading="lazy" decoding="async"></picture><p>Written and reviewed by <strong>Hugo Gonçalves</strong>, Founder &amp; Risk Management Specialist at Adler &amp; Rochefort. Degree in Business Management (University of Hertfordshire) and ongoing training at the Chartered Insurance Institute (CII), London.</p></div>
   <section class="ipmi-facts" aria-labelledby="ipmi-facts">
     <h2 id="ipmi-facts">Key facts</h2>
@@ -1107,7 +1110,8 @@
       <div class="ar-field"><label for="ihq-email">Email *</label><input id="ihq-email" type="email" name="email" autocomplete="email" placeholder="Where we send your quotes" required></div>
       <div class="ar-field"><label for="ihq-phone">WhatsApp</label><input id="ihq-phone" type="tel" name="phone" autocomplete="tel" placeholder="Optional, with country code"></div>
     </div>
-    <button type="submit" class="ar-btn ar-btn-primary">Request my quote</button>
+    <label class="ar-intl-ok" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:14px;line-height:1.5;font-weight:500;text-transform:none;letter-spacing:0"><input type="checkbox" name="confirmacao" value="sim" required style="width:18px;height:18px;margin:2px 0 0;flex:0 0 auto"> <span>I understand this is international insurance, with a far higher premium than domestic cover. *</span></label>
+<button type="submit" class="ar-btn ar-btn-primary">Request my quote</button>
     <p class="ar-form-smallprint">Your details are used only to prepare your quotation, under the GDPR. See our <a href="/en/privacy-policy/">privacy policy</a>.</p>
   </form>
   <div class="ar-trust-strip">

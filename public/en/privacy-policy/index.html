@@ -244,6 +244,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 
@@ -611,6 +612,21 @@
     <li><strong>Phone:</strong> <a href="tel:+351928226570">+351 928 226 570</a></li>
     <li><strong>Address:</strong> Avenida do Atlântico 16, Office 5.07, 1990-019 Lisbon, Portugal</li>
   </ul>
+<!-- ar-lead --><div class="ars" style="max-width:760px;margin:40px auto"><div class="arsf ars-form" id="pedido" data-arqc="sales_page" data-thanks="Thank you. We have your request and will reply by email. The analysis can take up to 7 working days." data-err="Sending failed. Please try again or message us on WhatsApp: +351 928 226 570.">
+      <h2>Ask for your quote</h2>
+      <p class="arsf-sub">A name and an email are enough to start. The analysis can take up to 7 working days.</p>
+      <form name="quote-blog" method="POST" action="/en/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="quote-blog"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="utm_term" value=""><input type="hidden" name="tipo-seguro" value="Private client (high-value home, art, cars)"><input type="hidden" name="source" value="sales:en/privacy-policy"><input type="hidden" name="source_url" value="https://adlerrochefort.com/en/privacy-policy/"><input type="hidden" name="subject" value="EN — Ask for a quote">
+        <p style="display:none"><label>Bot: <input name="bot-field"></label></p>
+        <div class="f"><label for="ars-n">Full name *</label><input id="ars-n" type="text" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="ars-e">Email *</label><input id="ars-e" type="email" name="email" autocomplete="email" required></div>
+        <div class="f"><label for="ars-p">Phone / WhatsApp</label><input id="ars-p" type="tel" name="phone" autocomplete="tel"></div>
+        <div class="f"><label for="ars-m">What would you like to insure?</label><textarea id="ars-m" name="message" placeholder="E.g. health cover for a couple in Cascais, or a home in Marbella"></textarea></div>
+        
+        <label class="ok"><input type="checkbox" name="rgpd" value="yes" required> <span>I agree to my details being used to prepare this quote, under the GDPR. *</span></label>
+        <button type="submit">Get my quote</button>
+      </form>
+    </div></div>
 </main>
 
 <footer>
@@ -731,5 +747,23 @@
 <script defer src="/js/ar-livro.js"></script>
 <script defer src="/js/insurance-chat-widget.js" data-lang="en"></script>
 <script defer src="/js/ar-attribution.js"></script>
+<script id="ar-quick-contact-js">
+(function(){
+  document.addEventListener('submit', function(e){
+    var f = e.target; if (!f || !f.closest || !f.closest('.arsf[data-arqc]')) return;
+    if (!window.fetch || !window.URLSearchParams) return; // native POST fallback
+    e.preventDefault();
+    var box = f.closest('.arsf'), btn = f.querySelector('button'); if (btn) btn.disabled = true;
+    if (window.ArAttribution) window.ArAttribution.fill(f);
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status);
+        var p = document.createElement('p'); p.className = 'arsf-done'; p.setAttribute('role','status'); p.textContent = box.getAttribute('data-thanks');
+        f.replaceWith(p);
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: f.getAttribute('name'), form_location: box.getAttribute('data-arqc') });
+      })
+      .catch(function(){ if (btn) btn.disabled = false; alert(box.getAttribute('data-err')); });
+  }, false);
+})();
+</script>
 </body>
 </html>

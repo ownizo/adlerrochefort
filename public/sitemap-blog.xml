@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://adlerrochefort.com/blog/allianz-april-medis-seguro-saude-portugal-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://adlerrochefort.com/blog/allianz-april-medis-seguro-saude-portugal-2026/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://adlerrochefort.com/en/blog/allianz-april-medis-health-insurance-portugal-2026/" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://adlerrochefort.com/blog/allianz-care-vs-cigna-global-seguro-saude-internacional/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -46,9 +54,19 @@
   </url>
   <url>
     <loc>https://adlerrochefort.com/blog/seguro-saude-doencas-preexistentes-portugal/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://adlerrochefort.com/blog/seguro-saude-doencas-preexistentes-portugal/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://adlerrochefort.com/en/blog/pre-existing-conditions-health-insurance-portugal/" />
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adlerrochefort.com/blog/seguro-saude-expatriados-portugal/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://adlerrochefort.com/blog/seguro-saude-expatriados-portugal/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://adlerrochefort.com/en/blog/health-insurance-expats-portugal/" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://adlerrochefort.com/blog/subseguro-portugal/</loc>
@@ -57,7 +75,21 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://adlerrochefort.com/en/blog/allianz-april-medis-health-insurance-portugal-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://adlerrochefort.com/blog/allianz-april-medis-seguro-saude-portugal-2026/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://adlerrochefort.com/en/blog/allianz-april-medis-health-insurance-portugal-2026/" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://adlerrochefort.com/en/blog/allianz-care-vs-cigna-global-portugal-spain/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adlerrochefort.com/en/blog/allianz-health-insurance-portugal/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -87,7 +119,15 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://adlerrochefort.com/en/blog/health-insurance-cost-portugal-2026/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://adlerrochefort.com/en/blog/health-insurance-expats-portugal/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://adlerrochefort.com/blog/seguro-saude-expatriados-portugal/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://adlerrochefort.com/en/blog/health-insurance-expats-portugal/" />
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -123,7 +163,27 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://adlerrochefort.com/en/blog/medis-health-insurance-portugal/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adlerrochefort.com/en/blog/mgen-health-insurance-portugal/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://adlerrochefort.com/en/blog/portuguese-vs-international-health-insurance/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adlerrochefort.com/en/blog/pre-existing-conditions-health-insurance-portugal/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://adlerrochefort.com/blog/seguro-saude-doencas-preexistentes-portugal/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://adlerrochefort.com/en/blog/pre-existing-conditions-health-insurance-portugal/" />
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

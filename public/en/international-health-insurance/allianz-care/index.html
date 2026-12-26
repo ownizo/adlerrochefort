@@ -242,6 +242,7 @@
 .ipmi-x .ar-cta-form-wrap h2{font-family:'Ubuntu',Georgia,serif;font-weight:500}
 </style>
 <style id="ar-allianz-badge-style">.ar-allianz-badge{max-width:1100px;margin:12px auto 0;padding:0 24px}.ar-allianz-badge-inner{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #EBE9E8;border-radius:16px;padding:12px 18px}.ar-allianz-badge img{width:84px;height:auto;flex:0 0 84px;display:block}.ar-allianz-badge p{margin:0;font-size:14px;line-height:1.5;color:#292929}.ar-allianz-badge--boxed{max-width:none;padding:0;margin:-12px 0 26px}@media(max-width:560px){.ar-allianz-badge img{width:64px;flex-basis:64px}}</style>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 
@@ -492,6 +493,8 @@
     <p class="ipmi-meta">EU-regulated insurance broker · ASF no. 425591790/3 · Lisbon · Reviewed 18 October 2026</p>
     <a class="ipmi-btn" href="#ipmi-pedido">Get a written quote</a>
   </header>
+<!-- ar-ipmi-gate --><aside class="ars-gate ars-gate2"><h2>Please note: this is not domestic health insurance</h2><p>This is international cover, for people living outside their country of nationality. The premium is far higher than for a domestic plan. If you live in Portugal and want to be treated there, a domestic plan is usually enough.</p><table><thead><tr><td></td><th scope="col">Domestic</th><th scope="col">International</th></tr></thead><tbody><tr><th scope="row">Where you are treated</th><td data-h="Domestic">In Portugal</td><td data-h="International">In any country within the area you choose</td></tr><tr><th scope="row">Who can join</th><td data-h="Domestic">Residents with a NIF and an address in Portugal</td><td data-h="International">People living outside their country of nationality</td></tr><tr><th scope="row">Premium</th><td data-h="Domestic">€50 to €250 a month, per adult aged 30 to 60</td><td data-h="International">€5,241 to €14,027 a year, in one quote for a person aged 64, Europe only</td></tr><tr><th scope="row">Repatriation</th><td data-h="Domestic">Not included</td><td data-h="International">Included or optional, depending on the plan</td></tr></tbody></table><p>Indicative figures. In Spain, for now, we only offer international health insurance.</p><div class="row"><a class="b1" href="/en/domestic-health-insurance-portugal/">I live in Portugal: see domestic</a><a class="b2" href="#ipmi-pedido">I want international cover</a></div></aside>
+
   <div class="ipmi-author"><picture><source srcset="/images/hugo-goncalves-avatar.webp" type="image/webp"><img src="/images/hugo-goncalves-avatar.jpg" alt="Hugo Gonçalves" width="48" height="48" loading="lazy" decoding="async"></picture><p>Written and reviewed by <strong>Hugo Gonçalves</strong>, Founder &amp; Risk Management Specialist at Adler &amp; Rochefort. Degree in Business Management (University of Hertfordshire) and ongoing training at the Chartered Insurance Institute (CII), London.</p></div>
 <!-- allianz-badge --><div class="ar-allianz-badge ar-allianz-badge--boxed"><div class="ar-allianz-badge-inner"><picture><source srcset="/images/allianz-certified-health-solutions-advisor-2026.webp" type="image/webp"><img src="/images/allianz-certified-health-solutions-advisor-2026.png" alt="Allianz Certified Health Solutions Advisor 2026" width="176" height="185" loading="lazy" decoding="async"></picture><p>Certified by Allianz: Adler &amp; Rochefort is an <strong>Allianz Certified Health Solutions Advisor 2026</strong>.</p></div></div>
 
@@ -1087,7 +1090,8 @@
       <div class="ar-field"><label for="ihq-email">Email *</label><input id="ihq-email" type="email" name="email" autocomplete="email" placeholder="Where we send your quotes" required></div>
       <div class="ar-field"><label for="ihq-phone">WhatsApp</label><input id="ihq-phone" type="tel" name="phone" autocomplete="tel" placeholder="Optional, with country code"></div>
     </div>
-    <button type="submit" class="ar-btn ar-btn-primary">Request my quote</button>
+    <label class="ar-intl-ok" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:14px;line-height:1.5;font-weight:500;text-transform:none;letter-spacing:0"><input type="checkbox" name="confirmacao" value="sim" required style="width:18px;height:18px;margin:2px 0 0;flex:0 0 auto"> <span>I understand this is international insurance, with a far higher premium than domestic cover. *</span></label>
+<button type="submit" class="ar-btn ar-btn-primary">Request my quote</button>
     <p class="ar-form-smallprint">Your details are used only to prepare your quotation, under the GDPR. See our <a href="/en/privacy-policy/">privacy policy</a>.</p>
   </form>
   <div class="ar-trust-strip">

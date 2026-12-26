@@ -54,7 +54,7 @@ P={
  lim=['Osteopatía, actos médicos y de enfermería, incluidos los primeros auxilios','Actividades que no figuren en la póliza','Reclamaciones en EE. UU. o Canadá'],
  faq=[('Doy clases en gimnasios que no son míos. ¿Estoy cubierto?','Sí. Las lesiones de alumnos causadas por su negligencia están cubiertas aunque el local no sea suyo.'),('¿Puedo quitar coberturas y pagar menos?','No. Es un paquete cerrado y el importe indicado ya es la prima mínima.'),('El estudio quiere figurar en mi póliza. ¿Se puede?','No. Cada profesional necesita su propia póliza.'),('Estoy empezando. ¿Qué facturación indico?','La que prevé para los próximos 12 meses. Si aumenta, nos avisa y se actualiza la póliza.'),('¿Se puede pagar en varios plazos?','En España la prima mínima se paga en un único recibo anual.')],
  ph='Ej.: doy clases de pilates en un gimnasio de Madrid, facturación prevista 5.000 €',
- rel=[('/es/seguro-responsabilidad-civil-espana/','Responsabilidad civil en España'),('/es/seguro-responsabilidad-profesional-portugal/','Responsabilidad profesional en Portugal')]),
+ rel=[('/es/seguro-responsabilidad-profesional-portugal/','Responsabilidad profesional en Portugal')]),
 'de':dict(u='/de/berufshaftpflicht-therapeuten-wellness-portugal/',b='Haftpflicht für Massage, Yoga und Pilates',
  t='Haftpflicht für Massage, Yoga, Pilates und Tai Chi | Ab 299,75 €',
  d='Haftpflicht für Masseure und Lehrer für Yoga, Pilates und Tai Chi. Portugal ab 299,75 € im Jahr, Spanien ab 266,48 €.',
@@ -90,5 +90,5 @@ P={
  lim=['Osteopathie, medische en verpleegkundige handelingen, ook eerste hulp','Activiteiten die niet in de polis staan','Claims in de VS of Canada'],
  faq=[('Ik geef les in studio’s die niet van mij zijn. Ben ik gedekt?','Ja. Letsel van leerlingen door uw nalatigheid is ook gedekt buiten een eigen locatie.'),('Kan ik onderdelen weglaten en minder betalen?','Nee. Het is een vast pakket en de genoemde prijs is al de minimumpremie.'),('De studio wil op mijn polis staan. Kan dat?','In Spanje niet. Iedere docent heeft een eigen polis nodig.'),('Ik begin net. Welke omzet geef ik op?','Wat u de komende 12 maanden verwacht. Groeit die, dan meldt u het en passen we de polis aan.')],
  ph='Bijv.: ik geef pilates in twee studio’s in Lissabon, verwachte omzet € 8.000',
- rel=[('/nl/aansprakelijkheidsverzekering-spanje/','Aansprakelijkheid in Spanje'),('/nl/zzp-beroepsaansprakelijkheid-portugal/','Andere beroepen')]),
+ rel=[('/nl/zzp-beroepsaansprakelijkheid-portugal/','Andere beroepen')]),
 }

@@ -180,7 +180,9 @@ const BRANCH_CLASSIFICATION = {
     product: 'professional-liability',
     classify: classifyProfessionalIndemnityBranch,
   },
-  'Riscos Cibernéticos': { entityType: 'business', product: 'cyber' },
+  // Dez. 2026 (decisão do Hugo): os pedidos de ciber entram no CRM. A pessoa de
+  // contacto fica registada como cliente; a empresa vai na mensagem.
+  'Riscos Cibernéticos': { entityType: 'individual', product: 'cyber' },
   'Vida e Crédito Habitação': { entityType: 'individual', product: 'life' },
   'Acidentes de Trabalho': { entityType: 'business', product: 'workers-comp' },
   'Outro': { entityType: 'ambiguous', product: 'other' },
@@ -203,7 +205,7 @@ const BRANCH_CLASSIFICATION = {
     product: 'professional-liability',
     classify: classifyProfessionalIndemnityBranch,
   },
-  'Cyber': { entityType: 'business', product: 'cyber' },
+  'Cyber': { entityType: 'individual', product: 'cyber' },
   'Life & mortgage protection': { entityType: 'individual', product: 'life' },
   "Workers' compensation": { entityType: 'business', product: 'workers-comp' },
   'Other': { entityType: 'ambiguous', product: 'other' },

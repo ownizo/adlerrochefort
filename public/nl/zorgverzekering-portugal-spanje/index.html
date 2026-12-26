@@ -83,6 +83,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://adlerrochefort.com/nl/"}, {"@type": "ListItem", "position": 2, "name": "Zorgverzekering voor internationale gezinnen in Portugal en Spanje", "item": "https://adlerrochefort.com/nl/zorgverzekering-portugal-spanje/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Zorgverzekering Portugal & Spanje · Eerst internationaal", "url": "https://adlerrochefort.com/nl/zorgverzekering-portugal-spanje/", "inLanguage": "nl", "publisher": {"@type": "InsuranceAgency", "name": "Adler & Rochefort", "url": "https://adlerrochefort.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Heb ik een adres in Portugal nodig voor een lokale polis?", "acceptedAnswer": {"@type": "Answer", "text": "Ja: een NIF en een adres in Portugal voor verzekeringnemer en alle verzekerden. Internationale polissen vereisen dat niet."}}, {"@type": "Question", "name": "En boven de 65?", "acceptedAnswer": {"@type": "Answer", "text": "Lokale Portugese polissen nemen boven de 65 meestal geen nieuwe leden aan; MGEN wel, voor huishoudens van twee of meer personen."}}, {"@type": "Question", "name": "Wat heeft u nodig voor een internationale offerte?", "acceptedAnswer": {"@type": "Answer", "text": "Naam, geboortedatum en nationaliteit van iedere persoon, en het land waar u gaat wonen."}}]}</script>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 
@@ -426,6 +427,21 @@
   </div>
 </section>
 </article>
+<!-- ar-lead --><div class="ars" style="max-width:760px;margin:40px auto"><div class="arsf ars-form" id="pedido" data-arqc="sales_page" data-thanks="Dank u. We hebben uw aanvraag ontvangen en antwoorden per e-mail. De beoordeling kan tot 7 werkdagen duren." data-err="Verzenden mislukt. Probeer opnieuw of stuur een WhatsApp: +351 928 226 570.">
+      <h2>Vraag uw offerte aan</h2>
+      <p class="arsf-sub">Naam en e-mail zijn genoeg om te beginnen. De beoordeling kan tot 7 werkdagen duren.</p>
+      <form name="lead-nl" method="POST" action="/nl/bedankt/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="lead-nl"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="utm_term" value=""><input type="hidden" name="lang" value="nl"><input type="hidden" name="insurance_type" value="Zorgverzekering"><input type="hidden" name="source" value="sales:nl/zorgverzekering-portugal-spanje"><input type="hidden" name="source_url" value="https://adlerrochefort.com/nl/zorgverzekering-portugal-spanje/"><input type="hidden" name="subject" value="NL — Offerte aanvragen">
+        <p style="display:none"><label>Bot: <input name="bot-field"></label></p>
+        <div class="f"><label for="ars-n">Naam *</label><input id="ars-n" type="text" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="ars-e">E-mail *</label><input id="ars-e" type="email" name="email" autocomplete="email" required></div>
+        <div class="f"><label for="ars-p">Telefoon / WhatsApp</label><input id="ars-p" type="tel" name="phone" autocomplete="tel"></div>
+        <div class="f"><label for="ars-m">Wat wilt u verzekeren?</label><textarea id="ars-m" name="message" placeholder="Bijv. een woning in Marbella, of zorgverzekering voor een stel"></textarea></div>
+        
+        <label class="ok"><input type="checkbox" name="toestemming" value="ja" required> <span>Ik ga akkoord met het gebruik van mijn gegevens voor deze offerte (AVG). *</span></label>
+        <button type="submit">Mijn offerte aanvragen</button>
+      </form>
+    </div></div>
 </main>
 
 <footer class="on-dark">

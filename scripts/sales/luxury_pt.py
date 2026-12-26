@@ -1,8 +1,7 @@
 """High-end cars in Portugal: placed through Innovarisk, own damage only. Owner's rules
 (21 Dec 2026): €200,000 or more, no hybrids, liability always a separate policy."""
 KIND='private'
-# Remove unreviewed once Hugo has read the five pages.
-X=dict(date='2026-12-26',unreviewed=True,area=['PT'])
+X=dict(date='2026-12-26',area=['PT'])
 def _d(l,**k): return dict(X,**k)
 LUX={
 'pt':_d('pt',u='/seguros/carros-luxo-portugal/',tpl='/seguros/carros-classicos-espanha/',b='Carros de luxo — Portugal',

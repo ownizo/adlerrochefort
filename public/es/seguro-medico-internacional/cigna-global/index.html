@@ -253,6 +253,7 @@
 .ipmi-x .ipmi-sim .ipmi-sim-btn{display:inline-block;background:#FF6300;color:#fff;border-radius:999px;padding:13px 26px;font-weight:600;text-decoration:none}
 .ipmi-x .ipmi-sim .ipmi-sim-small{font-size:12.5px;color:var(--muted);margin:14px 0 0}
 </style>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 
@@ -504,6 +505,8 @@
     <a class="ipmi-btn" href="#ipmi-pedido">Pedir propuesta por escrito</a>
     <a class="ipmi-btn-sim" href="/go/cigna" target="_blank" rel="sponsored nofollow noopener" data-ar-cigna="hero" aria-label="Simular ahora con Cigna (se abre en una nueva pestaña)">Simular ahora con Cigna<span aria-hidden="true"> &#8599;</span></a>
   </header>
+<!-- ar-ipmi-gate --><aside class="ars-gate ars-gate2"><h2>Atención: este no es un seguro de salud nacional</h2><p>Es un seguro internacional, para quien vive fuera del país de su nacionalidad. La prima es muy superior a la de un seguro nacional. Si vive en Portugal y quiere que le atiendan allí, el nacional suele bastar.</p><table><thead><tr><td></td><th scope="col">Nacional</th><th scope="col">Internacional</th></tr></thead><tbody><tr><th scope="row">Dónde le atienden</th><td data-h="Nacional">En Portugal</td><td data-h="Internacional">En cualquier país de la zona que elija</td></tr><tr><th scope="row">Quién puede contratarlo</th><td data-h="Nacional">Quien tiene NIF y dirección en Portugal</td><td data-h="Internacional">Quien vive fuera del país de su nacionalidad</td></tr><tr><th scope="row">Prima</th><td data-h="Nacional">De 50 € a 250 € al mes, por adulto de 30 a 60 años</td><td data-h="Internacional">De 5.241 € a 14.027 € al año, en una propuesta para una persona de 64 años, solo Europa</td></tr><tr><th scope="row">Repatriación</th><td data-h="Nacional">No incluida</td><td data-h="Internacional">Incluida u opcional, según el plan</td></tr></tbody></table><p>Importes orientativos. En España, por ahora, solo ofrecemos seguro de salud internacional.</p><div class="row"><a class="b1" href="/es/seguro-salud-domestico-portugal/">Vivo en Portugal: ver el nacional</a><a class="b2" href="#ipmi-pedido">Quiero el internacional</a></div></aside>
+
   <div class="ipmi-author"><picture><source srcset="/images/hugo-goncalves-avatar.webp" type="image/webp"><img src="/images/hugo-goncalves-avatar.jpg" alt="Hugo Gonçalves" width="48" height="48" loading="lazy" decoding="async"></picture><p>Escrito y revisado por <strong>Hugo Gonçalves</strong>, fundador y especialista en gestión de riesgos de Adler &amp; Rochefort. Licenciado en Administración de Empresas (University of Hertfordshire) y en formación continua en el Chartered Insurance Institute (CII), Londres.</p></div>
   <section class="ipmi-facts" aria-labelledby="ipmi-facts">
     <h2 id="ipmi-facts">Datos clave</h2>
@@ -1105,7 +1108,8 @@
       <div class="ar-field"><label for="ihq-email">Email *</label><input id="ihq-email" type="email" name="email" autocomplete="email" placeholder="Donde le enviamos las propuestas" required></div>
       <div class="ar-field"><label for="ihq-phone">WhatsApp</label><input id="ihq-phone" type="tel" name="phone" autocomplete="tel" placeholder="Opcional, con prefijo"></div>
     </div>
-    <button type="submit" class="ar-btn ar-btn-primary">Pedir propuesta</button>
+    <label class="ar-intl-ok" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:14px;line-height:1.5;font-weight:500;text-transform:none;letter-spacing:0"><input type="checkbox" name="confirmacao" value="sim" required style="width:18px;height:18px;margin:2px 0 0;flex:0 0 auto"> <span>Entiendo que es un seguro internacional, con una prima muy superior a la de un seguro nacional. *</span></label>
+<button type="submit" class="ar-btn ar-btn-primary">Pedir propuesta</button>
     <p class="ar-form-smallprint">Sus datos solo se usan para preparar la propuesta, conforme al RGPD. Consulte nuestra <a href="/en/privacy-policy/">política de privacidad</a>.</p>
   </form>
   <div class="ar-trust-strip">

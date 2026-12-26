@@ -252,6 +252,7 @@
 .ipmi-x .ipmi-sim .ipmi-sim-small{font-size:12.5px;color:var(--muted);margin:14px 0 0}
 </style>
 <style id="april-short-stay-css">.ipmi-x .ipmi-sec .ipmi-btn-sim{display:inline-block;background:#FF6300;color:#fff;border-radius:999px;padding:12px 24px;font-weight:600;text-decoration:none}.ipmi-x .ipmi-sec .ipmi-btn-sim:hover{background:#e65800}.ipmi-x .ipmi-hero .ipmi-btn-sim{margin:0 10px 10px 0}[dir=rtl] .ipmi-x .ipmi-hero .ipmi-btn-sim{margin:0 0 10px 10px}</style>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 
@@ -386,6 +387,8 @@
     <a class="ipmi-btn-sim" href="/go/april-temp" target="_blank" rel="sponsored nofollow noopener" data-ar-sim="april_temp:hero">Simular já com a APRIL<span aria-hidden="true"> &#8599;</span></a>
     <a class="ipmi-btn" href="#ipmi-pedido">Pergunte-nos qual a opção certa</a>
   </header>
+<!-- ar-ipmi-gate --><aside class="ars-gate ars-gate2"><h2>Atenção: este não é um seguro de saúde doméstico</h2><p>É um seguro internacional, para quem vive fora do país da sua nacionalidade. O prémio é muito superior ao de um seguro doméstico. Se vive e quer ser tratado em Portugal, o doméstico costuma bastar.</p><table><thead><tr><td></td><th scope="col">Doméstico</th><th scope="col">Internacional</th></tr></thead><tbody><tr><th scope="row">Onde é tratado</th><td data-h="Doméstico">Em Portugal</td><td data-h="Internacional">Em qualquer país da área que escolher</td></tr><tr><th scope="row">Quem pode aderir</th><td data-h="Doméstico">Quem tem NIF e morada em Portugal</td><td data-h="Internacional">Quem vive fora do país da sua nacionalidade</td></tr><tr><th scope="row">Prémio</th><td data-h="Doméstico">50 € a 250 € por mês, por adulto entre 30 e 60 anos</td><td data-h="Internacional">5.241 € a 14.027 € por ano, numa proposta para uma pessoa de 64 anos, só Europa</td></tr><tr><th scope="row">Repatriamento</th><td data-h="Doméstico">Não incluído</td><td data-h="Internacional">Incluído ou opcional, conforme o plano</td></tr></tbody></table><p>Valores indicativos. Em Espanha, por agora, só temos seguro de saúde internacional.</p><div class="row"><a class="b1" href="/seguros/saude-domestico-portugal/">Vivo em Portugal: ver o doméstico</a><a class="b2" href="#ipmi-pedido">Quero o internacional</a></div></aside>
+
   <div class="ipmi-author"><picture><source srcset="/images/hugo-goncalves-avatar.webp" type="image/webp"><img src="/images/hugo-goncalves-avatar.jpg" alt="Hugo Gonçalves" width="48" height="48" loading="lazy" decoding="async"></picture><p>Escrito e revisto por <strong>Hugo Gonçalves</strong>, fundador e especialista em gestão de risco da Adler &amp; Rochefort. Licenciado em Gestão de Empresas (University of Hertfordshire) e em formação contínua no Chartered Insurance Institute (CII), Londres.</p></div>
   <section class="ipmi-facts" aria-labelledby="ipmi-facts">
     <h2 id="ipmi-facts">Em resumo</h2>
@@ -1005,7 +1008,8 @@
       <div class="ar-field"><label for="ihq-email">Email *</label><input id="ihq-email" type="email" name="email" autocomplete="email" placeholder="Para onde enviamos as propostas" required></div>
       <div class="ar-field"><label for="ihq-phone">WhatsApp</label><input id="ihq-phone" type="tel" name="phone" autocomplete="tel" placeholder="Opcional, com indicativo"></div>
     </div>
-    <button type="submit" class="ar-btn ar-btn-primary">Pedir proposta</button>
+    <label class="ar-intl-ok" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:14px;line-height:1.5;font-weight:500;text-transform:none;letter-spacing:0"><input type="checkbox" name="confirmacao" value="sim" required style="width:18px;height:18px;margin:2px 0 0;flex:0 0 auto"> <span>Percebo que é um seguro internacional, com um prémio muito superior ao de um seguro doméstico. *</span></label>
+<button type="submit" class="ar-btn ar-btn-primary">Pedir proposta</button>
     <p class="ar-form-smallprint">Os seus dados servem apenas para preparar a proposta, nos termos do RGPD. Consulte a nossa <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
   </form>
   <div class="ar-trust-strip">

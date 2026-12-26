@@ -85,3 +85,18 @@ html body .ars-gate a.b2{border:1px solid #161616}
 @media(max-width:640px){.ars{padding:0 10px 30px}html body .ars .ars-hero{border-radius:28px;padding:34px 20px 22px}html body .ars .ars-block,html body .ars .ars-end{border-radius:28px;padding:36px 20px}html body .ars .arsf.ars-form{padding:22px 18px;border-radius:22px}
  .ars table.wide thead{display:none}.ars table.wide,.ars table.wide tbody,.ars table.wide tr{display:block}html body .ars table.wide tr{border-top:1px solid var(--line);padding:12px 0}html body .ars table.wide :is(td,th){display:block;width:auto;border:0;padding:2px 0}html body .ars table.wide td:before{content:attr(data-h) ": ";color:var(--ink2)}
  html body .ars-gate{padding:22px 18px}}
+/* 26 Dec 2026: domestic and international side by side, Spanish products */
+html body .ars-gate2 thead th{font-weight:600;border-top:0}html body .ars-gate2 tbody th{font-weight:600;width:24%}
+html body .ars-gate2 td,html body .ars-gate2 td:last-child{white-space:normal;font-weight:400;width:38%}html body .ars-gate2 thead th{width:38%}html body .ars-gate2 thead td,html body .ars-gate2 thead td:last-child{border-top:0;width:24%}
+html body .ar-spain{padding:0 16px;margin:32px auto;max-width:1248px;box-sizing:border-box;font-family:'Inter',sans-serif}
+html body .ar-spain-in{background:#fff;border-radius:24px;padding:36px 40px;color:#161616}
+html body .ar-spain h2{font-size:28px;line-height:1.2;font-weight:600;margin:0 0 8px;color:#161616;text-align:left}
+html body .ar-spain p{font-size:16px;line-height:1.6;margin:0 0 20px;color:rgba(22,22,22,.78);text-align:left}
+html body .ar-spain-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+html body .ar-spain-g a{display:block;background:#F7F4F1;border-radius:18px;padding:20px;text-decoration:none;color:#161616}
+html body .ar-spain-g a:hover,html body .ar-spain-g a:focus-visible{outline:2px solid #FF6300}
+html body .ar-spain-g strong{display:block;font-size:17px;margin-bottom:6px}html body .ar-spain-g span{font-size:14.5px;line-height:1.5;color:rgba(22,22,22,.78)}
+@media(max-width:900px){html body .ar-spain-g{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){html body .ar-spain-g{grid-template-columns:1fr}html body .ar-spain-in{padding:26px 20px}
+ html body .ars-gate2 :is(table,tbody,tr,td,th){display:block;width:auto!important}html body .ars-gate2 thead{display:none}html body .ars-gate2 tbody td{border-top:0!important;padding:2px 0 8px!important}
+ html body .ars-gate2 tbody td::before{content:attr(data-h) ": ";font-weight:600}}

@@ -244,6 +244,7 @@
 .ipmi-x .ar-cta-form-wrap h2{font-family:'Ubuntu',Georgia,serif;font-weight:500}
 </style>
 <style id="ar-allianz-badge-style">.ar-allianz-badge{max-width:1100px;margin:12px auto 0;padding:0 24px}.ar-allianz-badge-inner{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #EBE9E8;border-radius:16px;padding:12px 18px}.ar-allianz-badge img{width:84px;height:auto;flex:0 0 84px;display:block}.ar-allianz-badge p{margin:0;font-size:14px;line-height:1.5;color:#292929}.ar-allianz-badge--boxed{max-width:none;padding:0;margin:-12px 0 26px}@media(max-width:560px){.ar-allianz-badge img{width:64px;flex-basis:64px}}</style>
+<link rel="stylesheet" href="/css/ar-sales.css?v=20261226">
 </head>
 <body>
 
@@ -490,6 +491,8 @@
     <p class="ipmi-meta">EU-gereguleerde verzekeringsmakelaar · ASF nr. 425591790/3 · Lissabon · Gecontroleerd op 18 oktober 2026</p>
     <a class="ipmi-btn" href="#ipmi-pedido">Schriftelijke offerte aanvragen</a>
   </header>
+<!-- ar-ipmi-gate --><aside class="ars-gate ars-gate2"><h2>Let op: dit is geen binnenlandse zorgverzekering</h2><p>Dit is een internationale verzekering voor mensen die buiten het land van hun nationaliteit wonen. De premie ligt veel hoger dan bij een binnenlandse polis. Woont u in Portugal en wilt u daar behandeld worden, dan volstaat meestal de binnenlandse.</p><table><thead><tr><td></td><th scope="col">Binnenlands</th><th scope="col">Internationaal</th></tr></thead><tbody><tr><th scope="row">Waar u behandeld wordt</th><td data-h="Binnenlands">In Portugal</td><td data-h="Internationaal">In elk land binnen het gebied dat u kiest</td></tr><tr><th scope="row">Wie kan zich aanmelden</th><td data-h="Binnenlands">Wie een NIF en een adres in Portugal heeft</td><td data-h="Internationaal">Wie buiten het land van zijn nationaliteit woont</td></tr><tr><th scope="row">Premie</th><td data-h="Binnenlands">€ 50 tot € 250 per maand, per volwassene van 30 tot 60</td><td data-h="Internationaal">€ 5.241 tot € 14.027 per jaar, in een offerte voor één persoon van 64, alleen Europa</td></tr><tr><th scope="row">Repatriëring</th><td data-h="Binnenlands">Niet inbegrepen</td><td data-h="Internationaal">Inbegrepen of optioneel, afhankelijk van het plan</td></tr></tbody></table><p>Indicatieve bedragen. In Spanje bieden wij voorlopig alleen internationale zorgverzekeringen aan.</p><div class="row"><a class="b1" href="/nl/binnenlandse-zorgverzekering-portugal/">Ik woon in Portugal: bekijk de binnenlandse</a><a class="b2" href="#ipmi-pedido">Ik wil de internationale</a></div></aside>
+
   <div class="ipmi-author"><picture><source srcset="/images/hugo-goncalves-avatar.webp" type="image/webp"><img src="/images/hugo-goncalves-avatar.jpg" alt="Hugo Gonçalves" width="48" height="48" loading="lazy" decoding="async"></picture><p>Geschreven en gecontroleerd door <strong>Hugo Gonçalves</strong>, oprichter en risicomanagementspecialist van Adler &amp; Rochefort · Bachelor Bedrijfskunde (University of Hertfordshire) · Doorlopende opleiding bij het Chartered Insurance Institute (CII), Londen.</p></div>
 <!-- allianz-badge --><div class="ar-allianz-badge ar-allianz-badge--boxed"><div class="ar-allianz-badge-inner"><picture><source srcset="/images/allianz-certified-health-solutions-advisor-2026.webp" type="image/webp"><img src="/images/allianz-certified-health-solutions-advisor-2026.png" alt="Allianz Certified Health Solutions Advisor 2026" width="176" height="185" loading="lazy" decoding="async"></picture><p>Gecertificeerd door Allianz: Adler &amp; Rochefort is <strong>Allianz Certified Health Solutions Advisor 2026</strong>.</p></div></div>
 
@@ -1089,7 +1092,8 @@
       <div class="ar-field"><label for="ihq-email">E-mail *</label><input id="ihq-email" type="email" name="email" autocomplete="email" placeholder="Waar wij de offertes naartoe sturen" required></div>
       <div class="ar-field"><label for="ihq-phone">WhatsApp</label><input id="ihq-phone" type="tel" name="phone" autocomplete="tel" placeholder="Optioneel, met landcode"></div>
     </div>
-    <button type="submit" class="ar-btn ar-btn-primary">Offerte aanvragen</button>
+    <label class="ar-intl-ok" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:14px;line-height:1.5;font-weight:500;text-transform:none;letter-spacing:0"><input type="checkbox" name="confirmacao" value="sim" required style="width:18px;height:18px;margin:2px 0 0;flex:0 0 auto"> <span>Ik begrijp dat dit een internationale verzekering is, met een veel hogere premie dan een binnenlandse. *</span></label>
+<button type="submit" class="ar-btn ar-btn-primary">Offerte aanvragen</button>
     <p class="ar-form-smallprint">Uw gegevens worden alleen gebruikt om uw offerte voor te bereiden, volgens de AVG. Zie ons <a href="/en/privacy-policy/">privacybeleid</a>.</p>
   </form>
   <div class="ar-trust-strip">
