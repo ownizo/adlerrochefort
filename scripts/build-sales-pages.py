@@ -12,7 +12,7 @@ import json, os, re, sys, html
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'sales')); os.chdir(ROOT)
 sys.dont_write_bytecode = True
-import rc, jewels, homes, highvalue, classics
+import rc, jewels, homes, highvalue, classics, cyber
 from ui import UI, FORM
 O = 'https://adlerrochefort.com'
 LANGS = ['pt', 'en', 'es', 'de', 'nl']
@@ -23,7 +23,7 @@ DP = [('lisboa','Lisboa'),('cascais-sintra','Cascais, Sintra'),('comporta-melide
 DS = [('marbella-benahavis-sotogrande','Marbella, Sotogrande'),('mallorca','Mallorca'),('ibiza','Ibiza'),('barcelona-costa-brava-sitges','Barcelona, Costa Brava, Sitges'),('javea-moraira-altea','Jávea, Moraira, Altea'),('madrid','Madrid')]
 GROUPS = [(rc.P, rc.KIND, None), (jewels.SPAIN, 'private', None), (jewels.PORTUGAL, 'private', None),
           (homes.HPT, 'home', DP), (homes.HES, 'home', DS), (highvalue.VPT, 'private', DP), (highvalue.VES, 'private', DS),
-          (classics.CPT, 'private', None), (classics.CES, 'private', None)]
+          (classics.CPT, 'private', None), (classics.CES, 'private', None), (cyber.CYBER, cyber.KIND, None)]
 
 def loc(s, l):
     """€1,234.50 -> 1.234,50 € (pt es de) or € 1.234,50 (nl); plain 3,000 -> 3.000."""
@@ -31,6 +31,15 @@ def loc(s, l):
     sw = lambda n: n.replace(',', '_').replace('.', ',').replace('_', '.')
     s = re.sub(r'€(\d{1,3}(?:,\d{3})*(?:\.\d{2})?)', lambda m: ('€\u00a0' + sw(m[1])) if l == 'nl' else sw(m[1]) + '\u00a0€', s)
     return re.sub(r'(?<![\d.,])(\d{1,3}(?:,\d{3})+)(?![\d,])', lambda m: m[1].replace(',', '.'), s)
+MONTH = dict(pt='de dezembro de', en='December', es='de diciembre de', de='Dezember', nl='december')
+def author(l, d):
+    """Review line. The day follows the page's own review date (default 21 Dec 2026)."""
+    day = d.get('date', '2026-12-21')
+    assert day.startswith('2026-12-'), 'extend MONTH for reviews outside December 2026'
+    a = UI[l]['author']
+    b = re.sub(r'21(\.?) (' + MONTH[l] + r') 2026', lambda m: f'{int(day[-2:])}{m[1]} {m[2]} 2026', a)
+    assert day == '2026-12-21' or a != b, l
+    return b
 att = lambda s: html.escape(re.sub(r'<[^>]+>', '', s), quote=True)
 
 def form(l, d, kind):
@@ -83,10 +92,10 @@ def main(l, d, kind, dest):
     </div>
     {form(l, d, kind)}
   </div></section>
-  <div class="ars-author"><img src="/images/hugo-goncalves-avatar.jpg" alt="Hugo Gonçalves" width="48" height="48" loading="lazy"><p>{u['author']}</p></div>
+  <div class="ars-author"><img src="/images/hugo-goncalves-avatar.jpg" alt="Hugo Gonçalves" width="48" height="48" loading="lazy"><p>{author(l, d)}</p></div>
   <section class="ars-block"><div class="ars-in ars-two">
     <div><h2>{u['yes']}</h2><ul class="tick">{li(d['yes'])}</ul></div>
-    <div><h2>{u['no']}</h2><ul class="tick no">{li(d['no'])}</ul></div>
+    <div><h2>{d.get('noh', u['no'])}</h2><ul class="tick no">{li(d['no'])}</ul></div>
   </div></section>
   <section class="ars-block alt"><div class="ars-in">
     <h2>{u['cov']}</h2>
@@ -95,9 +104,9 @@ def main(l, d, kind, dest):
     <p class="after">{d['cn']}</p>
   </div></section>
   <section class="ars-block"><div class="ars-in">
-    <h2>{u['ex']}</h2>
+    <h2>{d.get('exh', u['ex'])}</h2>
     <div class="ars-ex">{ex}</div>
-    <p class="note">{u['note']}</p>
+    <p class="note">{d.get('note', u['note'])}</p>
   </div></section>
   <section class="ars-block alt"><div class="ars-in ars-two">
     <div><h2>{u['data']}</h2><ul class="tick">{li(d['data'])}</ul><p class="after">{u['data_s']}</p></div>
@@ -118,8 +127,8 @@ def ld(l, d):
     url = O + d['u']
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'Person', '@id': O + '/#hugo-goncalves', 'name': 'Hugo Gonçalves', 'jobTitle': 'Founder & Risk Management Specialist', 'worksFor': {'@id': O + '/#organization'}, 'image': O + '/images/hugo-goncalves-640.jpg', 'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of Hertfordshire'}},
-        {'@type': 'WebPage', '@id': url, 'url': url, 'name': d['t'], 'inLanguage': HL[l], 'reviewedBy': {'@id': O + '/#hugo-goncalves'}, 'dateModified': '2026-12-21'},
-        {'@type': 'Service', 'name': strip(d['h']), 'description': strip(d['d']), 'url': url, 'provider': {'@type': 'InsuranceAgency', '@id': O + '/#organization', 'name': 'Adler & Rochefort', 'url': O + '/'}, 'areaServed': ['PT', 'ES']},
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': d['t'], 'inLanguage': HL[l], 'reviewedBy': {'@id': O + '/#hugo-goncalves'}, 'dateModified': d.get('date', '2026-12-21')},
+        {'@type': 'Service', 'name': strip(d['h']), 'description': strip(d['d']), 'url': url, 'provider': {'@type': 'InsuranceAgency', '@id': O + '/#organization', 'name': 'Adler & Rochefort', 'url': O + '/'}, 'areaServed': d.get('area', ['PT', 'ES'])},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': UI[l]['home'][0], 'item': O + UI[l]['home'][1]}, {'@type': 'ListItem', 'position': 2, 'name': d['b'], 'item': url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': strip(q), 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in d['faq']]},
     ]}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
@@ -142,6 +151,9 @@ def build(group, kind, dest):
         s = meta(s, r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")', d['d'])
         s = meta(s, r'(<meta property="og:url" content=")[^"]*(")', url)
         s = meta(s, r'(<link rel="canonical" href=")[^"]*(")', url)
+        # wording a new page would otherwise inherit from its template
+        if d.get('kw'): s = meta(s, r'(<meta name="keywords" content=")[^"]*(")', d['kw'])
+        if d.get('bar'): s = re.sub(r'(<div class="asf-top-bar">.*?<a href="[^"]*">).*?(</a>)', lambda m: m[1] + d['bar'] + m[2], s, count=1, flags=re.S)
         s = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^>]*>\n?', '', s)
         alts = ''.join(f'<link rel="alternate" hreflang="{HL[k]}" href="{O}{v}">\n' for k, v in urls.items())
         alts += f'<link rel="alternate" hreflang="x-default" href="{O}{urls["en"]}">\n'
