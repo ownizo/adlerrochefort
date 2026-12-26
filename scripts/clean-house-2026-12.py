@@ -54,6 +54,7 @@ SUB = [
  ('We go through the mechanics in moving to Portugal with a pre-existing condition.', 'We go through the mechanics in <a href="/en/blog/pre-existing-conditions-health-insurance-portugal/">health insurance with a pre-existing condition</a>.'),
  ("For the wider picture on what shared policies miss, read what your condominium insurance doesn't cover, and see our <a href=\"/en/blog/home-insurance-loule-almancil/\">condominium insurance in the Algarve</a> page.", 'For the policy on your own home, see <a href="/en/home-insurance-quote/">high-value home insurance in Portugal</a>.'),
  ('This page is a conversion utility for reaching the right product, not a statement of what any specific policy covers, and not legal, tax or immigration advice.', 'The information on this page is general: it does not describe what any specific policy covers and is not legal, tax or immigration advice.'),
+ ('serial numbers, signatures, hull numbers and any', 'serial numbers, signatures and any'), ('>Portugal, a surf nation</a>', '>second homes in Portugal</a>'),
  ('We reply within a few working days', 'We reply within up to 7 working days'),
  # sentences that pointed at pages that no longer exist
  (', check the fiscal representation requirements that come with it', ', tell us, so that the dates of both policies match'), (' Health cover is rarely the only piece of admin waiting for you either — if you are buying property or registering a car before your residency comes through, you will also need to settle fiscal representation.', ''),
