@@ -167,6 +167,11 @@ const BRANCH_CLASSIFICATION = {
   // Formulário curto dos artigos (scripts/apply-short-blog-forms.mjs, out. 2026).
   'Saúde internacional (expatriados)': { entityType: 'individual', product: 'health' },
   'Private Clients (casa de elevado valor, arte, automóveis)': { entityType: 'individual', product: 'private-clients' },
+  // Dez. 2026: opções da página inicial que ficavam só no email.
+  'Património Privado': { entityType: 'individual', product: 'private-clients' },
+  'Arte, joias e relógios': { entityType: 'individual', product: 'private-clients' },
+  'Art, jewellery & watches': { entityType: 'individual', product: 'private-clients' },
+  'Family office': { entityType: 'individual', product: 'private-clients' },
   'Automóvel': { entityType: 'individual', product: 'auto' },
   'TVDE (Uber, Bolt, Free Now)': { entityType: 'individual', product: 'tvde' },
   'Frota de empresa': { entityType: 'business', product: 'fleet' },
