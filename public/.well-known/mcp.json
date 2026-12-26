@@ -1,7 +1,7 @@
 {
   "name": "adlerrochefort",
   "title": "Adler & Rochefort insurance quotes",
-  "description": "Request insurance quotes in Portugal and Spain (high-value homes, classic and high-value cars, jewellery and watches, professional liability, rent guarantee) from Adler & Rochefort, an ASF-registered insurance agent (no. 425591790/3), track each request's status, and compare live travel insurance prices (sold by HelloSafe).",
+  "description": "Request insurance quotes in Portugal and Spain (high-value homes, classic and high-value cars, jewellery and watches, professional liability, rent guarantee) from Adler & Rochefort, an ASF-registered insurance agent (no. 425591790/3), and track each request's status.",
   "version": "1.2.0",
   "websiteUrl": "https://adlerrochefort.com/ai-assistants/",
   "remotes": [
@@ -18,9 +18,6 @@
     "solicitar_cotacao_joias_relogios",
     "solicitar_cotacao_rc_profissional",
     "solicitar_cotacao_perda_rendas",
-    "comparar_seguro_viagem",
-    "detalhes_oferta_viagem",
-    "link_compra_seguro_viagem",
     "consultar_estado_pedido",
     "sobre_adler_rochefort"
   ],

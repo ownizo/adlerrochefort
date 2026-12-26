@@ -70,7 +70,6 @@ const FIELD_LABELS = {
   country: "Country",
   tax_residence_country: "Country of tax residence",
   has_nif: "Already has a NIF",
-  has_representative: "Already has a fiscal representative",
   review: "Would like to review",
   location: "Where the items are kept",
   valuation: "Current valuation",
@@ -826,15 +825,10 @@ export const HANDLED_FORMS = {
     intro: "A new submission was received from the Settle in Portugal landing page.",
     subjectPrefix: "New relocation enquiry",
   },
-  "fiscal-representation": {
-    heading: "New fiscal representation enquiry",
-    intro: "A new submission was received from the fiscal representation service page.",
-    subjectPrefix: "New fiscal representation enquiry",
-  },
   // Phase 12 (PT repositioning): the 2 "no quote CTA" blog pages — these are
   // not insurance leads, so they skip the quote:true path (no ramo, no SLA
-  // promise) and go through the same simple flow as relocation-services/
-  // fiscal-representation above.
+  // promise) and go through the same simple flow as relocation-services
+  // above.
   "adler-pro-interesse": {
     heading: "Novo contacto — Interesse na Adler Pro",
     intro: "Um visitante do blog demonstrou interesse na plataforma Adler Pro.",
